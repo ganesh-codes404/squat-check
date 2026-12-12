@@ -1,0 +1,5 @@
+{
+  "video": "samples/hard/no_lifter_in_frame.webm",
+  "error": "We couldn't analyse that video. We could not find a person in most of the video. Make sure your whole body is in frame and well lit.",
+  "analysisSeconds": 16.447
+}

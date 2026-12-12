@@ -1,0 +1,11 @@
+node_modules/
+dist/
+# Copyrighted inputs: keep out of the public repo (see README)
+source/
+samples/
+public/mediapipe/
+public/models/
+evidence/raw/
+*.log
+.DS_Store
+test-results/
