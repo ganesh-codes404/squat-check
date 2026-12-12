@@ -2,6 +2,7 @@
 // analysis (and the AI coach if a local model is running), then save the report and
 // screenshots of the overlay at each rep's bottom for manual verification.
 // Usage: npm run build && node scripts/e2e-run.mjs <video> <outDir> [--chrome] [--cpu] [--no-coach]
+//        E2E_URL=https://<user>.github.io/<repo>/ node scripts/e2e-run.mjs ...   (test the deployed site)
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -14,13 +15,17 @@ mkdirSync(outDir, { recursive: true });
 // Clear screenshots from an earlier run so a run with fewer reps leaves no stale images.
 for (const f of readdirSync(outDir)) if (f.endsWith('.png') || f === 'report.json') rmSync(resolve(outDir, f));
 
-const server = await preview({ preview: { port: 4173, strictPort: false }, logLevel: 'silent' });
-const url = server.resolvedUrls.local[0];
+// E2E_URL runs against a deployed copy (e.g. the GitHub Pages site) instead of a local preview of dist/.
+const server = process.env.E2E_URL ? null : await preview({ preview: { port: 4173, strictPort: false }, logLevel: 'silent' });
+const url = process.env.E2E_URL ?? server.resolvedUrls.local[0];
 const browser = await chromium.launch({
   channel: flags.has('--chrome') ? 'chrome' : undefined,
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
 });
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+// A public site needs the user's OK to call the local coach (Chrome's "local network access" prompt).
+if (process.env.E2E_URL) await context.grantPermissions(['local-network-access'], { origin: new URL(url).origin });
+const page = await context.newPage();
 page.on('console', (m) => { if (m.type() === 'error') console.log('[browser]', m.text().slice(0, 200)); });
 await page.addInitScript((coach) => { localStorage.setItem('coachEnabled', coach ? 'true' : 'false'); }, !flags.has('--no-coach'));
 await page.goto(url + (flags.has('--cpu') ? '?delegate=CPU' : ''));
@@ -36,7 +41,7 @@ if (err) {
   console.log('APP ERROR:', text);
   await page.screenshot({ path: `${outDir}/error.png`, fullPage: true });
   writeFileSync(`${outDir}/report.json`, JSON.stringify({ video, error: text, analysisSeconds }, null, 2));
-  await browser.close(); server.httpServer.close();
+  await browser.close(); server?.httpServer.close();
   process.exit(0);
 }
 
@@ -96,4 +101,4 @@ console.log(JSON.stringify({
   coach: data.coach.status === 'done' ? { seconds: data.coach.output.seconds, rejected: data.coach.output.rejected } : data.coach,
 }, null, 1));
 await browser.close();
-server.httpServer.close();
+server?.httpServer.close();

@@ -7,6 +7,8 @@ Each folder contains:
 - `results_page.jpg`: the full results page.
 - `rep{n}_{start|bottom|ascent}.jpg`: the video with the overlay at three moments of each rep.
 
+The deployed site (https://ganesh-codes404.github.io/squat-check/) was also run on the common sample with `E2E_URL=… npm run e2e`: the same 12 findings as below, and the coach answered once local-network access was allowed.
+
 The input videos aren't committed (third-party content). The difficult videos are made from the common sample with ffmpeg (commands below), so the right answer is known for each one.
 
 ## 1. Common sample ([`common_sample/`](common_sample/))
