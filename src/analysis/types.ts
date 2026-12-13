@@ -53,6 +53,8 @@ export interface Rep {
   bottom: number;
   end: number;
   complete: boolean;
+  /** the hips were seen going down to the bottom and back up from it (not cut off by the video) */
+  bottomConfirmed: boolean;
   depthThighLengths: number;
 }
 

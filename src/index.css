@@ -1,1 +1,254 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* ==========================================================================
+   TOKENS: the Mitsuhub / 3di-men design system (Print Lab variable names).
+   One set of semantic tokens, two hand-tuned themes. Components only use these.
+   ========================================================================== */
+:root {
+  --font-display: "Archivo Variable", "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+/* Dark: an engineering workstation at night. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161719; --bg-panel: #1B1C1F; --bg-raised: #212226; --bg-input: #26272B;
+  --border: #34363B; --border-soft: #2A2C30;
+  --text: #EEEBE4; --text-dim: #B4B6B9; --text-faint: #85888D;
+  --accent-1: #7650F5; --accent-ink: #A68CFF; --accent-hover: #8A68FF;
+  --accent-soft: rgba(118, 80, 245, .18);
+  --grid: rgba(238, 235, 228, .045); --grid-fine: rgba(238, 235, 228, .022);
+  --ok: #3ddc84; --ok-bg: #12291D; --warn: #f2b84b; --warn-bg: #2A2213; --bad: #f2566e; --bad-bg: #2B161C;
+  --video-bg: #0E0F10;
+}
+
+/* Light: an engineering journal, warm stone paper and graphite ink. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ECE9E3; --bg-panel: #F4F2ED; --bg-raised: #FBFAF7; --bg-input: #FFFFFF;
+  --border: #CFCBC2; --border-soft: #E0DCD4;
+  --text: #1C1D20; --text-dim: #45484D; --text-faint: #63666B;
+  --accent-1: #6A3FE8; --accent-ink: #5B32D6; --accent-hover: #5A30D8;
+  --accent-soft: rgba(106, 63, 232, .1);
+  --grid: rgba(28, 29, 32, .06); --grid-fine: rgba(28, 29, 32, .03);
+  --ok: #1B7F45; --ok-bg: #DCEFE2; --warn: #8F5A00; --warn-bg: #F6EAD2; --bad: #C2273F; --bad-bg: #F8DEE2;
+  --video-bg: #1C1D20;
+}
+
+/* Tailwind names for the tokens: bg-panel, text-ink-2, border-line, text-accent-ink, … */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--bg-panel);
+  --color-raised: var(--bg-raised);
+  --color-input: var(--bg-input);
+  --color-line: var(--border);
+  --color-line-soft: var(--border-soft);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-dim);
+  --color-ink-3: var(--text-faint);
+  --color-accent: var(--accent-1);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; } /* keep in-page jumps clear of the sticky top bar */
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 15px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }
+::selection { background: var(--accent-1); color: #fff; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-1); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-anim, .theme-anim * { transition: background-color .35s, color .35s, border-color .35s !important; }
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+@layer components {
+  /* Blueprint grid: a fine cell inside a heavier major cell. */
+  .blueprint {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid-fine) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  .blueprint-fade {
+    -webkit-mask-image: radial-gradient(120% 90% at 70% 40%, #000 35%, transparent 85%);
+    mask-image: radial-gradient(120% 90% at 70% 40%, #000 35%, transparent 85%);
+  }
+
+  /* Condensed uppercase display type. */
+  .display {
+    font-family: var(--font-display); font-stretch: 62%; font-weight: 800;
+    text-transform: uppercase; line-height: .9; letter-spacing: -.004em;
+  }
+  .display-outline { -webkit-text-stroke: 1.5px var(--text); color: transparent; }
+  .wordmark {
+    font-family: var(--font-display); font-stretch: 125%; font-weight: 800;
+    letter-spacing: .06em; line-height: 1; text-transform: uppercase;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim);
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent-1); flex: none; }
+  .mono-label { font-family: var(--font-mono); font-size: 11.5px; font-weight: 400; color: var(--text-faint); letter-spacing: .01em; }
+
+  /* Section head: a hairline rule, numbered mono label, sheet reference on the right. */
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 12.5px;
+  }
+  .sec-head .n { color: var(--accent-ink); }
+  .sec-head .name { color: var(--text); }
+  .sec-head .sheet { margin-left: auto; color: var(--text-faint); font-size: 12px; }
+
+  /* Buttons. The primary is chamfered: a machined corner, not a pill. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 44px; padding: 0 18px; border: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
+    font: 600 14px/1 var(--font-body);
+    transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .btn svg { width: 13px; height: 13px; transition: transform .35s var(--ease); }
+  .btn:hover svg.arrow { transform: translate(3px, -3px); }
+  .btn:disabled { cursor: default; opacity: .5; }
+  .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; }
+  .btn-lg { height: 52px; padding: 0 24px; font-size: 15px; }
+  .btn-primary {
+    background: var(--accent-1); color: #fff;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    padding-right: 26px;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--text); color: var(--bg); }
+  .btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+  .btn-ghost:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--text); }
+  .btn-danger { background: var(--bad); color: #fff; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); padding-right: 26px; }
+
+  /* Square toolbar toggle (Print Lab viewer toolbar). */
+  .tool {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+    font: 500 11.5px/1 var(--font-body); color: var(--text-dim); cursor: pointer;
+    background: color-mix(in srgb, var(--bg-panel) 90%, transparent); border: 1px solid var(--border);
+    transition: color .2s, border-color .2s;
+  }
+  .tool:hover { color: var(--text); }
+  .tool[aria-pressed="true"] { color: var(--text); border-color: var(--accent-1); }
+
+  /* Cards and fields. */
+  .card { background: var(--bg-raised); border: 1px solid var(--border-soft); border-radius: 4px; }
+  .field {
+    background: var(--bg-input); border: 1px solid var(--border); color: var(--text); border-radius: 2px;
+    padding: 7px 9px; font: 400 13px/1.3 var(--font-body);
+  }
+  .field:focus { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+
+  /* Result badges: square-cornered, mono. */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; border-radius: 2px; padding: 3px 8px;
+    font: 500 11px/1.2 var(--font-mono); letter-spacing: .02em; white-space: nowrap;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge-meets { background: var(--ok-bg); color: var(--ok); }
+  .badge-does_not_meet { background: var(--bad-bg); color: var(--bad); }
+  .badge-cannot_assess { background: var(--bg-input); color: var(--text-dim); box-shadow: inset 0 0 0 1px var(--border); }
+
+  /* A dot with a soft halo, for "live" status. */
+  .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-1); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .rec-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 25%, transparent); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* Navigation tab with a mono index and an accent underline. */
+  .navtab {
+    position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px;
+    font: 500 13.5px/1 var(--font-body); color: var(--text-dim); background: none; border: 0; cursor: pointer;
+    transition: color .25s var(--ease);
+  }
+  .navtab .n { font: 400 11px/1 var(--font-mono); color: var(--text-faint); transition: color .25s var(--ease); }
+  .navtab::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px;
+    background: var(--accent-1); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+  }
+  .navtab:hover, .navtab[aria-current="page"] { color: var(--text); }
+  .navtab:hover .n, .navtab[aria-current="page"] .n { color: var(--accent-ink); }
+  .navtab[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Theme toggle: half-filled ring that rotates between themes. */
+  .theme-toggle {
+    display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 11px 0 8px;
+    background: transparent; color: var(--text-dim); border: 0; box-shadow: inset 0 0 0 1px var(--border);
+    font: 500 12px/1 var(--font-mono); cursor: pointer; transition: color .2s, box-shadow .2s;
+  }
+  .theme-toggle:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--text-faint); }
+  .theme-toggle svg { width: 17px; height: 17px; transition: transform .6s var(--ease); }
+  :root[data-theme="light"] .theme-toggle svg { transform: rotate(180deg); }
+
+  /* SVG drawing vocabulary for the annotated figure. */
+  .ln-thin { fill: none; stroke: var(--text-faint); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .ln-body { fill: none; stroke: var(--text-dim); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .ln-strong { fill: none; stroke: var(--text); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .ln-accent { fill: none; stroke: var(--accent-1); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .ln-chain { fill: none; stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 14 3 2 3; vector-effect: non-scaling-stroke; }
+  .ln-hidden { fill: none; stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+  .fill-bg { fill: var(--bg); }
+  .fill-surface { fill: var(--bg-raised); }
+  .fill-accent { fill: var(--accent-1); }
+  .fill-ink { fill: var(--text); }
+  .t-anno { font-family: var(--font-mono); font-size: 11px; fill: var(--text-dim); letter-spacing: .02em; }
+  .t-anno-dim { font-family: var(--font-mono); font-size: 11px; fill: var(--text-faint); letter-spacing: .02em; }
+  .t-accent { font-family: var(--font-mono); font-size: 11px; fill: var(--accent-ink); letter-spacing: .02em; }
+  .balloon circle { fill: var(--bg); stroke: var(--text-faint); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .2s, stroke .2s; }
+  .balloon text { font-family: var(--font-mono); font-size: 10.5px; fill: var(--text-dim); text-anchor: middle; dominant-baseline: central; }
+  .balloon.hl circle { fill: var(--accent-1); stroke: var(--accent-1); }
+  .balloon.hl text { fill: #fff; }
+  .part { transition: stroke .2s, opacity .2s; }
+
+  /* Bill-of-materials style list. */
+  .bom li { display: flex; align-items: center; gap: 10px; padding: 3px 0; cursor: default; color: var(--text-faint); transition: color .2s var(--ease); font: 400 12px/1.5 var(--font-mono); }
+  .bom li b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--border); font-weight: 500; font-size: 10.5px; color: var(--text-dim); transition: background-color .2s, color .2s, box-shadow .2s; flex: none; }
+  .bom li:hover, .bom li.hl { color: var(--text); }
+  .bom li:hover b, .bom li.hl b { background: var(--accent-1); color: #fff; box-shadow: none; }
+
+  /* Thin scrollbars inside panels. */
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary .chev { transition: transform .25s var(--ease); display: inline-block; }
+  details[open] > summary .chev { transform: rotate(90deg); }
+}
+
+/* Intro: one orchestrated load sequence for the hero. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .9s var(--ease) both; }
+  .rise-2 { animation-delay: .08s; } .rise-3 { animation-delay: .16s; } .rise-4 { animation-delay: .24s; }
+  .fade-in { animation: fade 1s var(--ease) .5s both; }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}

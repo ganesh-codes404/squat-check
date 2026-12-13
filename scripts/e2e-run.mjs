@@ -2,6 +2,8 @@
 // analysis (and the AI coach if a local model is running), then save the report and
 // screenshots of the overlay at each rep's bottom for manual verification.
 // Usage: npm run build && node scripts/e2e-run.mjs <video> <outDir> [--chrome] [--cpu] [--no-coach]
+//        node scripts/e2e-run.mjs <camera.y4m> <outDir> --live=16 [--cpu]   (live camera mode: the file is fed
+//        in as Chromium's fake camera; the run starts the camera, waits for a warm-up rep, records 16 s, stops)
 //        E2E_URL=https://<user>.github.io/<repo>/ node scripts/e2e-run.mjs ...   (test the deployed site)
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,6 +12,7 @@ import { preview } from 'vite';
 
 const [video, outDir = 'evidence/run'] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const flags = new Set(process.argv.slice(2).filter((a) => a.startsWith('--')));
+const liveSecs = Number([...flags].find((f) => f.startsWith('--live='))?.split('=')[1] ?? 0);
 if (!video) { console.error('usage: e2e-run.mjs <video> <outDir>'); process.exit(2); }
 mkdirSync(outDir, { recursive: true });
 // Clear screenshots from an earlier run so a run with fewer reps leaves no stale images.
@@ -20,7 +23,8 @@ const server = process.env.E2E_URL ? null : await preview({ preview: { port: 417
 const url = process.env.E2E_URL ?? server.resolvedUrls.local[0];
 const browser = await chromium.launch({
   channel: flags.has('--chrome') ? 'chrome' : undefined,
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
+  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required',
+    ...(liveSecs ? ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${resolve(video)}`] : [])],
 });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
 // A public site needs the user's OK to call the local coach (Chrome's "local network access" prompt).
@@ -30,8 +34,31 @@ page.on('console', (m) => { if (m.type() === 'error') console.log('[browser]', m
 await page.addInitScript((coach) => { localStorage.setItem('coachEnabled', coach ? 'true' : 'false'); }, !flags.has('--no-coach'));
 await page.goto(url + (flags.has('--cpu') ? '?delegate=CPU' : ''));
 
+let live = null;
+if (liveSecs) {
+  // Live camera: start it, wait for one warm-up rep to finish (so recording starts while standing), record, stop.
+  const snap = () => page.evaluate(() => window.__live && { reps: window.__live.reps, phase: window.__live.phase, fps: window.__live.fps, size: window.__live.size, delegate: window.__live.delegate, checks: window.__live.checks.map((c) => `${c.id}:${c.state}:${c.detail}`) });
+  await page.click('[data-testid=tab-live]');
+  await page.click('[data-testid=camera-start]');
+  await page.waitForFunction(() => window.__live?.status === 'on', null, { timeout: 180_000 });
+  await page.waitForTimeout(2500);
+  const r0 = (await snap()).reps;
+  await page.waitForFunction((r) => window.__live.reps > r, r0, { timeout: 60_000 }).catch(() => console.log('no warm-up rep counted; recording anyway'));
+  const setup = await snap();
+  await page.screenshot({ path: `${outDir}/live_setup.png` });
+  await page.selectOption('[data-testid=delay]', '0');
+  await page.click('[data-testid=record]');
+  await page.waitForTimeout(liveSecs * 600);
+  await page.screenshot({ path: `${outDir}/live_recording.png` });
+  await page.waitForTimeout(liveSecs * 400);
+  const atStop = await snap();
+  await page.click('[data-testid=stop]');
+  live = { recordSeconds: liveSecs, setup, atStop };
+  console.log('live:', JSON.stringify(live));
+}
+
 const t0 = Date.now();
-await page.setInputFiles('[data-testid=file-input]', resolve(video));
+if (!liveSecs) await page.setInputFiles('[data-testid=file-input]', resolve(video));
 await page.waitForSelector('[data-testid=summary], [data-testid=error]', { timeout: 600_000 });
 const analysisSeconds = (Date.now() - t0) / 1000;
 
@@ -40,7 +67,7 @@ if (err) {
   const text = await err.innerText();
   console.log('APP ERROR:', text);
   await page.screenshot({ path: `${outDir}/error.png`, fullPage: true });
-  writeFileSync(`${outDir}/report.json`, JSON.stringify({ video, error: text, analysisSeconds }, null, 2));
+  writeFileSync(`${outDir}/report.json`, JSON.stringify({ video, error: text, analysisSeconds, live }, null, 2));
   await browser.close(); server?.httpServer.close();
   process.exit(0);
 }
@@ -69,9 +96,17 @@ const data = await page.evaluate(() => {
       ['hip', 'knee', 'shoulder', 'heel', 'toe'].map((j) => (fr.points[j] ? fr.points[j].source[0] : '-')).join('')]),
   };
 });
+// Live mode: keep the recording the browser made (via the "Save the recording" button) so it can be inspected and re-run.
+if (live) {
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=save-recording]')]);
+  live.savedAs = `${outDir}/${dl.suggestedFilename()}`;
+  await dl.saveAs(live.savedAs);
+  console.log('recording saved:', live.savedAs);
+}
+
 data.analysisSeconds = analysisSeconds;
+if (live) data.live = live;
 writeFileSync(`${outDir}/report.json`, JSON.stringify(data, null, 2));
-await page.screenshot({ path: `${outDir}/results_page.png`, fullPage: true });
 
 // Overlay screenshots: each rep's start, bottom and mid-ascent
 const player = await page.$('[data-testid=player]');
@@ -79,18 +114,28 @@ const shots = [];
 for (const r of data.reps) {
   for (const [tag, frame] of [['start', r.start], ['bottom', r.bottom], ['ascent', Math.round((r.bottom + r.end) / 2)]]) {
     const t = (frame + 0.5) / data.quality.analysisFps;
-    await page.evaluate(async (t) => {
+    const seek = await page.evaluate(async (t) => {
       const v = document.querySelector('[data-testid=player]');
       v.pause();
-      await new Promise((res) => { v.addEventListener('seeked', res, { once: true }); v.currentTime = t; });
+      const ok = await Promise.race([
+        new Promise((res) => { v.addEventListener('seeked', () => res(true), { once: true }); v.currentTime = t; }),
+        new Promise((res) => setTimeout(() => res(false), 5000)),
+      ]);
       window.__drawOverlay?.();
+      return { ok, t, currentTime: v.currentTime, readyState: v.readyState, networkState: v.networkState, seeking: v.seeking, duration: v.duration, error: v.error?.message ?? null };
     }, t);
+    if (!seek.ok) console.log('seek did not finish:', JSON.stringify(seek));
     await page.waitForTimeout(150);
     const path = `${outDir}/rep${r.index}_${tag}.png`;
     await (await player.evaluateHandle((v) => v.parentElement)).asElement().screenshot({ path });
     shots.push(path);
   }
 }
+// Full results page last: on a very tall page (many reps) headless Chromium can fail to capture it in one
+// shot, and that failure also breaks video decoding in the page, so the overlay shots above come first.
+const pageH = await page.evaluate(() => document.documentElement.scrollHeight);
+if (pageH <= 12000) await page.screenshot({ path: `${outDir}/results_page.png`, fullPage: true }).catch(() => page.screenshot({ path: `${outDir}/results_page.png` }));
+else await page.screenshot({ path: `${outDir}/results_page.png` });
 console.log(JSON.stringify({
   analysisSeconds,
   delegate: data.quality.delegate,

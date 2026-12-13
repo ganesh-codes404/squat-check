@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Squat Check</title>
+    <meta name="description" content="Side-view barbell squat analysis against a written coaching standard. Upload a video or use your camera; everything runs in your browser." />
+    <title>Squat Check — every rep, measured against the standard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161719'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E3' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ECE9E3'/%3E%3Cpath d='M16 6a10 10 0 0 1 10 10H16z' fill='%237650F5'/%3E%3C/svg%3E" />
+    <script>
+      // Apply the saved theme before first paint (default: dark).
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
   </head>
-  <body class="bg-stone-50">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

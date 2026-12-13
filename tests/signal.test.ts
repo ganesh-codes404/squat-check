@@ -92,9 +92,28 @@ describe('rep detection', () => {
   });
 
   it('marks a rep cut off by the end of the video as incomplete', () => {
-    const d = [...still(10), ...rep(40, 0.8).slice(0, 30)];
+    const d = [...still(10), ...rep(40, 0.8).slice(0, 34)];
     const reps = findReps(d, 0.35);
     expect(reps).toHaveLength(1);
     expect(reps[0].complete).toBe(false);
+    expect(reps[0].bottomConfirmed).toBe(true); // ends ~14 frames into the ascent: the bottom was seen
+  });
+
+  it('does not confirm a bottom when the video stops while the hips are still going down', () => {
+    // A live recording stopped mid-descent: the last frames dip by noise, which must not count.
+    const descent = rep(40, 0.9).slice(0, 19);
+    const d = [...still(10), ...rep(40, 0.8), ...still(10), ...descent, 0.6, 0.58, 0.61];
+    const reps = findReps(d, 0.35, 8, 30);
+    expect(reps).toHaveLength(2);
+    expect(reps[0].bottomConfirmed).toBe(true);
+    expect(reps[1].bottomConfirmed).toBe(false);
+  });
+
+  it('does not confirm a bottom when the video starts just before the bottom of a rep', () => {
+    const ascent = rep(40, 0.9).slice(17);
+    const d = [...ascent, ...still(10), ...rep(40, 0.8), ...still(10)];
+    const reps = findReps(d, 0.35, 8, 30);
+    expect(reps[0].bottomConfirmed).toBe(false);
+    expect(reps[reps.length - 1].bottomConfirmed).toBe(true);
   });
 });

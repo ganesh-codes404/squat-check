@@ -23,7 +23,7 @@ function fakeResult(metrics: Record<string, Partial<Metric>>): AnalysisResult {
   return {
     video: { name: 't', width: 1, height: 1, duration: 1 },
     frames: [],
-    reps: [{ index: 1, start: 0, bottom: 10, end: 20, complete: true, depthThighLengths: 1 }],
+    reps: [{ index: 1, start: 0, bottom: 10, end: 20, complete: true, bottomConfirmed: true, depthThighLengths: 1 }],
     metrics: { 1: full },
     quality: {} as AnalysisResult['quality'],
     timings: {},

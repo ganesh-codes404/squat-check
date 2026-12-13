@@ -272,12 +272,22 @@ export function findReps(dIn: Series, minDepth: number, minPhaseFrames = 0, minG
     while (s > lo && d[s] >= startThr) s--;
     let e = p;
     while (e < hi && d[e] >= startThr) e++;
+    // Was the bottom really seen? If the video starts or ends partway through the rep, the
+    // deepest point recorded may just be where the video stops (found on a live recording
+    // stopped mid-descent: "depth does not meet" was judged at a frame that wasn't the bottom).
+    // Require the hips to be seen at least 0.2 thigh lengths higher, at least minPhaseFrames
+    // before and after the bottom, ignoring the two edge frames where smoothing is unreliable.
+    const edge = 2, minRise = 0.2;
+    const lowest = (a: number, z: number) => { let m = Infinity; for (let i = Math.max(a, edge); i <= Math.min(z, n - 1 - edge); i++) m = Math.min(m, d[i]); return m; };
+    const descentSeen = d[s] < startThr || d[p] - lowest(s, p - minPhaseFrames) >= minRise;
+    const ascentSeen = d[e] < startThr || d[p] - lowest(p + minPhaseFrames, e) >= minRise;
     return {
       index: k + 1,
       start: s,
       bottom: p,
       end: e,
       complete: d[s] < startThr && d[e] < startThr,
+      bottomConfirmed: descentSeen && ascentSeen,
       depthThighLengths: d[p],
     };
   });
@@ -477,6 +487,10 @@ function repMetrics(
         note: 'Largest rise of the heel above its starting height during the rep.',
       };
     }
+  }
+  if (!rep.bottomConfirmed) {
+    const why = 'The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing.';
+    for (const k of Object.keys(out)) out[k] = { ...out[k], value: null, reason: why };
   }
   if (scale.small) {
     const why = `You are small in the picture (thigh about ${Math.round(scale.thigh)} pixels; at least ${scale.minThigh} needed), so the body points are not precise enough.`;

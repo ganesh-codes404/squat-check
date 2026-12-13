@@ -1,6 +1,6 @@
 # Evidence
 
-All runs below used the **real app**: a production build in headless Chromium, with the CPU delegate and the local Qwen coach. They were driven by `npm run e2e -- <video> <outDir> --cpu`, which uploads the file through the normal file input, waits for the analysis and the coach, and saves what the user would see.
+All runs below used the **real app**: a production build in headless Chromium, with the CPU delegate. They were driven by `npm run e2e -- <video> <outDir> --cpu`, which uploads the file through the normal file input, waits for the analysis and the coach, and saves what the user would see. Sections 1 and 2 ran with the local Qwen coach. The live-camera and cut-clip runs (sections 3 and the last row of section 2) were run later with the coach server stopped (`--no-coach`); the coach doesn't change findings.
 
 Each folder contains:
 - `report.json`: quality checks, reps, every finding (value, uncertainty, inputs and their sources, threshold, explanation, feedback, pages), the coach output and rejections, the per-frame bar position, and a per-frame point track (hip y plus observed/estimated flags).
@@ -52,8 +52,35 @@ Each one is made from the common sample, so the right answer is known. What matt
 | [`mirrored`](mirrored/) | Mirrored left to right (lifter faces right), full resolution | Facing detected as right. 2 reps (correct). Bar over midfoot 0.39 / 0.36 and drift 0.45 / 0.44: does not meet (same as the clean sample). **Depth cannot assess** (+18 ± 51 %, +20 ± 23 %): on the mirrored picture the model puts the hip about 40 % of thigh length lower than on the original, and the mirror check (which runs the original orientation again) exposes the disagreement. Back angle 72° / 77° and knee 0.30 / 0.30 foot lengths: does not meet, on the same side of the line as the clean sample (where they were borderline). Rep 1 bottom picked at 2.15 s instead of 1.68 s: the hip stays near its lowest for about a second and the per-frame hip height jitters by ±50 px, so the deepest frame moves. | **Correct behaviour.** No verdict flips to the opposite one. Before the mirror check, rep 1 depth came out "meets" here and "does not meet" on the original. |
 | [`lowres`](lowres/) | Scaled to 240×426 | Warning: "You are small in the picture (thigh about 53 pixels; at least 100 needed)". 2 reps (correct). Depth, back angle, knee and hip drive **cannot assess** with that reason. Bar over midfoot 0.40 / 0.35 and drift 0.44 / 0.43: does not meet (clean: 0.40 / 0.38, 0.40 / 0.44). | **Correct behaviour.** Before the size check, rep 2 was split into two reps, then (after the 1 s merge) gave a false depth "meets". |
 | [`mirrored_lowres_15fps`](mirrored_lowres_15fps/) | Mirrored, 240×426, 15 fps | Same as `lowres`: small-lifter warning (thigh 51 px), 2 reps, body checks cannot assess, bar over midfoot 0.41 / 0.34 and drift 0.46 / 0.43: does not meet. | **Correct behaviour.** Before the size check, rep 2 depth was a false "meets". |
+| [`cut_mid_descent`](cut_mid_descent/) | First 5.5 s only: the video ends partway down rep 2 | 2 reps. Rep 1 is judged as on the full sample (depth −19.9 ± 12.0 %, bar 0.40 / 0.40: does not meet; back angle and knee cannot assess; hip drive meets). **Rep 2: all six checks cannot assess**: "The video starts or ends partway through this rep, so its bottom was not seen clearly…". The timeline marks it "R2 cut", and the overlay says "depth not judged (rep cut off)" ([rep2_bottom.jpg](cut_mid_descent/rep2_bottom.jpg)). | **Correct behaviour.** Before the fix, a live recording stopped mid-descent had that half-rep's depth judged "does not meet" (−22.5 ± 8.5 %) at a frame that wasn't the bottom. |
 | [`no_lifter_in_frame`](no_lifter_in_frame/) | Top 45 % of the frame only (rack, no lifter) | Clear error: "We couldn't analyse that video. We could not find a person in most of the video. Make sure your whole body is in frame and well lit." No findings ([error screenshot](no_lifter_in_frame/error.jpg)). | **Correct behaviour.** |
 
+
+## 3. Live camera ([`live_camera/`](live_camera/))
+
+There's no webcam in a headless test, so Chromium's fake camera plays a 540×960 copy of the common sample on a loop (`--use-file-for-fake-video-capture`); the sample starts and ends standing, so the loop is seamless. The run is `npm run e2e -- sample_540.y4m evidence/raw/live_camera --cpu --no-coach --live=16`. It starts the camera, waits for a warm-up rep, records 16 s with no countdown, stops, and saves the analysis like any other run. It also saves the recording with the "Save the recording" button.
+
+| Stage | What happened |
+|---|---|
+| Setup ([`live_setup.jpg`](live_camera/live_setup.jpg)) | All six framing checks ok: lifter in 100 % of frames, whole body visible, hip gap 0.07 thigh lengths (≤ 0.45), thigh 116 px (≥ 100), plate tracked in 100 %, floor line 1.1° (≤ 6°). 2 warm-up reps counted. Pose ran at about 46 fps while previewing (CPU, headless). |
+| Recording ([`live_recording.jpg`](live_camera/live_recording.jpg)) | 4 reps counted live. Pose dropped to about 8 fps while recording, because the video encoder shares the CPU. The checks stayed ok. The file is a 16.6 s H.264 MP4 (Constrained Baseline, 540×960). |
+| Analysis ([`results_page.jpg`](live_camera/results_page.jpg)) | 57 s (pose and bar 55 s, mirror check 1.8 s). 4 reps; no warnings; side view 0.06, camera level 0.7°, thigh 119 px. Rep 1 began when recording started (hips already 0.16 thigh lengths down); its descent and bottom were seen, so it's judged. |
+
+| Check | Rep 1 | Rep 2 | Rep 3 | Rep 4 | Common sample (1080p upload) |
+|---|---|---|---|---|---|
+| Depth | −21 ± 12 %, **does not meet** | cannot assess (+3 ± 23) | cannot assess (−16 ± 22) | cannot assess (−5 ± 15) | −25 ± 12 does not meet / cannot assess |
+| Bar over midfoot | 0.40, does not meet | 0.38, does not meet | 0.41, does not meet | 0.37, does not meet | 0.40 / 0.38, does not meet |
+| Bar path drift | 0.41, does not meet | 0.45, does not meet | 0.44, does not meet | 0.45, does not meet | 0.40 / 0.44, does not meet |
+| Back angle | 66° ± 7, cannot assess | 71°, does not meet | 68°, does not meet | 69°, does not meet | 65° cannot assess / 68° does not meet |
+| Knee vs toe | 0.13 ± 0.09, meets | cannot assess | cannot assess | cannot assess | cannot assess (both) |
+| Hip drive | meets | meets | meets | meets | meets (both) |
+
+The live recording is the same lifter as the sample, so the results should match the upload. They do: no verdict is the opposite of the sample's. The bar checks agree to within 0.05 foot lengths, and the back angle is on the same side of 60°. Depth is more often cannot assess, because at 540×960 the mirror check moved the depth reading by 12–23 % of thigh length (12 % on rep 1, which is why it's still called; 15–23 % on reps 2–4). At 1080×1920 it moved by 7 % and 31 %.
+
+**Checks on this run:**
+- **Same analysis as an upload.** The saved recording was uploaded through the normal file input. The reps and all 24 findings were identical to the live flow's. This needed the tracker-reset fix; before it, values differed by about 0.2 % because the pose tracker carried over from the camera preview.
+- **Cut-off reps.** Earlier live runs stopped or started mid-rep, as a real user would. One stopped mid-descent and found the bug fixed above (a half-rep judged at a non-bottom frame). One started 0.7 s before a bottom with the hips already 0.9 thigh lengths down; after the fix that rep was cannot assess with the cut-off reason. The final run stopped while descending into a fifth rep. That half-rep wasn't counted at all (no ascent), so nothing was judged on it.
+- **Common sample re-run** on the final build: the same 12 findings as section 1, value for value.
 
 ## How the difficult videos were made
 
@@ -65,4 +92,6 @@ ffmpeg -i common_sample.mp4 -an -vf "hflip" -c:v libvpx-vp9 -b:v 2M mirrored.web
 ffmpeg -i common_sample.mp4 -an -vf "scale=-2:426" -c:v libvpx-vp9 -b:v 500k lowres.webm
 ffmpeg -i common_sample.mp4 -an -vf "hflip,scale=-2:426,fps=15" -c:v libvpx-vp9 -b:v 500k mirrored_lowres_15fps.webm
 ffmpeg -i common_sample.mp4 -an -vf "crop=iw:ih*0.45:0:0" -c:v libvpx-vp9 -b:v 2M no_lifter_in_frame.webm
+ffmpeg -i common_sample.mp4 -an -t 5.5 -c:v libx264 -crf 18 -pix_fmt yuv420p cut_mid_descent.mp4
+ffmpeg -i common_sample.mp4 -vf scale=540:960 -pix_fmt yuv420p sample_540.y4m          # fake camera for the live run
 ```
