@@ -116,4 +116,27 @@ describe('rep detection', () => {
     expect(reps[0].bottomConfirmed).toBe(false);
     expect(reps[reps.length - 1].bottomConfirmed).toBe(true);
   });
+
+  it('splits two bottoms only if the knees are seen straight in between (a pose glitch is not a stand-up)', () => {
+    // one long, slow squat at 30 fps: down over 3 s, 4 s near the bottom, up over 3 s. A pose glitch at 5 s makes the
+    // hips "jump up" to standing height for 3 frames, which the hip track alone reads as two reps.
+    const n = 330, glitch = [150, 151, 152];
+    const d = Array.from({ length: n }, (_, i) => {
+      const t = i / 30;
+      const v = t < 1 ? 0 : t < 4 ? (t - 1) / 3 : t < 8 ? 1 + 0.05 * Math.sin(t) : t < 11 ? 1 - (t - 8) / 3 : 0;
+      return glitch.includes(i) ? 0 : v;
+    });
+    const straight = (i: number) => d[i] < 0.1; // knees straight whenever the hips are up, as on a real stand-up
+    expect(findReps(d, 0.35, 8, 30)).toHaveLength(2); // the hip track alone
+    // the glitch frames: hips up, knees still bent (or estimated) → one rep
+    const bentAtGlitch = d.map((_, i) => (glitch.includes(i) ? false : straight(i)));
+    expect(findReps(d, 0.35, 8, 30, bentAtGlitch, 6)).toHaveLength(1);
+    // even if the glitch reads as straight knees, 3 frames is not a stand-up
+    expect(findReps(d, 0.35, 8, 30, d.map((_, i) => straight(i)), 6)).toHaveLength(1);
+    // a real stand-up of 0.3 s between two reps still splits them
+    const d2 = d.map((v, i) => (i >= 145 && i < 155 ? 0 : v));
+    expect(findReps(d2, 0.35, 8, 30, d2.map((v) => v < 0.1), 6)).toHaveLength(2);
+    // knees not measurable (e.g. feet out of shot): the hip-track rule applies as before
+    expect(findReps(d, 0.35, 8, 30, d.map(() => null), 6)).toHaveLength(2);
+  });
 });

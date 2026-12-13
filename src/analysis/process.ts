@@ -266,7 +266,8 @@ export function processFrames(
       return deg(Math.acos(Math.max(-1, Math.min(1, (ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy))))));
     };
     let straightLegged = 0;
-    for (const rep of findReps(d, cfg.min_rep_depth_thigh_lengths, Math.round(0.25 * meta.fps), Math.round(1.0 * meta.fps))) {
+    const upright = Array.from({ length: n }, (_, i) => { const a = kneeAngleAt(i); return a === null ? null : a >= maxKnee; });
+    for (const rep of findReps(d, cfg.min_rep_depth_thigh_lengths, Math.round(0.25 * meta.fps), Math.round(1.0 * meta.fps), upright, Math.round(0.2 * meta.fps))) {
       const angles: number[] = [];
       for (let i = Math.max(0, rep.bottom - 3); i <= Math.min(n - 1, rep.bottom + 3); i++) { const a = kneeAngleAt(i); if (a !== null) angles.push(a); }
       if (angles.length >= 4 && median(angles) > maxKnee) { straightLegged++; continue; }
@@ -300,9 +301,11 @@ export function processFrames(
     };
     const moved = new Map<number, string>();
     for (const rep of reps) { const why = movedReason(rep); if (why) moved.set(rep.index, why); }
+    // Every rep is still listed: each one is a real knee bend (straight-leg "reps" were dropped above), which camera
+    // movement can't fake, so the count stands even when nothing can be judged. (Refusing the video hid the count on
+    // a hand-held slow-motion clip of one squat.)
     if (reps.length && moved.size === reps.length) {
-      fatal = 'The camera moved, zoomed or cut to another view during every rep (or your feet moved), so positions cannot be compared between frames. Put the camera on a tripod or a steady surface, keep your feet planted, and upload unedited footage.';
-      reps.length = 0;
+      warnings.push(`The camera moved, zoomed or cut to another view during ${reps.length > 1 ? 'every rep' : 'the rep'} (or your feet moved), so positions cannot be compared between frames and nothing is judged. Put the camera on a tripod or a steady surface, keep your feet planted, and upload unedited footage.`);
     } else if (moved.size) {
       const list = [...moved.keys()];
       warnings.push(`The camera or your feet moved during rep${list.length > 1 ? 's' : ''} ${list.join(', ')}, so ${list.length > 1 ? 'those reps are' : 'that rep is'} not judged.`);
@@ -339,11 +342,30 @@ export function processFrames(
 }
 
 /** Peaks in normalised hip depth, merged unless the hips rise at least halfway between them. */
-export function findReps(dIn: Series, minDepth: number, minPhaseFrames = 0, minGapFrames = 0): Rep[] {
+/**
+ * `upright[i]`: legs straight (knee ≥ the straight-leg angle, with hip, knee and ankle all clearly seen) = true, bent =
+ * false, not measurable = null. When given, two bottoms are separate reps only if the lifter is seen standing up
+ * between them for at least `minUprightFrames` in a row (if the knee is measurable over at least half the gap).
+ */
+export function findReps(dIn: Series, minDepth: number, minPhaseFrames = 0, minGapFrames = 0, upright?: (boolean | null)[], minUprightFrames = 0): Rep[] {
   // Frames with no pose are unknown, not "standing": bridge them linearly for segmentation only.
   // (Treating them as 0 split one rep into several on the feet-cropped test video.)
   const d = bridgeNulls(dIn);
   const n = d.length;
+  // A real stand-up between reps straightens the knees. A pose glitch can make the hips jump up for a moment, but
+  // the knee is then estimated or stays bent. (Found on a hand-held slow-motion clip of one squat: glitches during
+  // the 35 s ascent split it into five "reps". Straight knees lasted at most 3 frames there, and at least 9 between
+  // every pair of real reps in the evidence videos.)
+  const standUpUnseen = (a: number, b: number): boolean => {
+    if (!upright) return false;
+    let measured = 0, run = 0, best = 0;
+    for (let i = a; i <= b; i++) {
+      if (upright[i] !== null && upright[i] !== undefined) measured++;
+      run = upright[i] ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    return measured >= 0.5 * (b - a + 1) && best < minUprightFrames;
+  };
   let peaks: number[] = [];
   for (let i = 1; i < n - 1; i++) if (d[i] >= minDepth && d[i] >= d[i - 1] && d[i] > d[i + 1]) peaks.push(i);
   // merge peaks that are not separated by a real rise
@@ -357,7 +379,7 @@ export function findReps(dIn: Series, minDepth: number, minPhaseFrames = 0, minG
       // Merge unless the hips clearly rose between the two bottoms AND they are at least
       // minGapFrames apart (1 s): real reps need a stand-up in between. A ~6-frame tracking
       // glitch split one rep on the low-resolution test video.
-      if (valley > 0.5 * Math.min(d[a], d[b]) || b - a < minGapFrames) {
+      if (valley > 0.5 * Math.min(d[a], d[b]) || b - a < minGapFrames || standUpUnseen(a, b)) {
         peaks.splice(d[a] >= d[b] ? k + 1 : k, 1);
         merged = true;
         break;

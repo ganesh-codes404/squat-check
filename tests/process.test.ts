@@ -119,11 +119,13 @@ describe('processFrames', () => {
     expect(processFrames(squatVideo({ plateOnShoulder: true }), video, cfg, meta).quality.barCoverage).toBe(1);
   });
 
-  it('refuses a video where the camera zoomed during every rep (the plate changes size)', () => {
+  it('judges nothing, but still counts the reps, when the camera zoomed during every rep (the plate changes size)', () => {
     // the plate grows 4× over the clip: about 1.45× within each rep
     const r = processFrames(squatVideo({ plateOnShoulder: false, zoom: 4 }), video, cfg, meta);
-    expect(r.quality.fatal).toMatch(/camera moved, zoomed or cut/);
-    expect(r.reps.length).toBe(0);
+    expect(r.quality.fatal).toBeNull();
+    expect(r.quality.warnings.some((w) => /camera moved, zoomed or cut to another view during every rep/.test(w))).toBe(true);
+    expect(r.reps.length).toBe(2);
+    for (const rep of [1, 2]) for (const m of Object.values(r.metrics[rep])) expect(m.value).toBeNull();
     // a still camera: same plate size throughout
     const still = processFrames(squatVideo({ plateOnShoulder: false }), video, cfg, meta);
     expect(still.quality.fatal).toBeNull();
@@ -178,6 +180,6 @@ describe('processFrames', () => {
     expect(r.metrics[1].early_ascent_back_angle_change_deg.value).not.toBeNull();
     // the same swing on a square view is read as the camera zooming
     const sq = processFrames(squatVideo({ plateOnShoulder: false }).map((f, i) => (f.bar ? { ...f, bar: { ...f.bar, r: f.bar.r * (i % 2 ? 1.25 : 0.8) } } : f)), video, cfg, meta);
-    expect(sq.quality.fatal).toMatch(/camera moved, zoomed or cut/);
+    expect(sq.quality.warnings.some((w) => /camera moved, zoomed or cut/.test(w))).toBe(true);
   });
 });

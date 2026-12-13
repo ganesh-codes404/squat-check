@@ -53,8 +53,7 @@ Chrome asks for local-network access when the hosted page calls it, as it alread
 - **Video-level checks before any judgement.** These stop the analysis with a reason:
   - the pose is found in < 60% of frames;
   - the camera isn't side-on (left and right hips more than 0.45 thigh lengths apart);
-  - no rep is found;
-  - the camera moved, zoomed or cut to another view during every rep (see below).
+  - no rep is found.
 
   These show a warning but the analysis continues:
   - lifter too small in the picture (thigh under 100 video pixels); body-position checks are then cannot assess, and bar checks are kept;
@@ -67,6 +66,8 @@ Chrome asks for local-network access when the hosted page calls it, as it alread
   These act on single reps or frames:
   - **Camera or feet moved during a rep:** the ankle moved up or down more than 0.3 thigh lengths, or the shin or plate changed size by more than 30%. On still-camera footage these measured at most 0.14 thigh lengths and 1.15×. That rep isn't judged.
     - Plate size is used only on square views. Seen at an angle, the plate is an ellipse and the circle fit swings between its axes (35% within a rep on a still camera).
+    - If every rep moved, nothing is judged, but the reps are still listed and counted (each is a real knee bend, which camera movement can't fake).
+  - **A stand-up between reps must be seen.** Two bottoms are separate reps only if the knees are seen straight (≥ 150°, with hip, knee and ankle all observed) for at least 0.2 s between them. A pose glitch can make the hip jump to standing height for a moment, but the knee is then estimated or stays bent. Real stand-ups in the evidence lasted at least 0.3 s, glitches at most 0.1 s. If the knee can't be measured over half the gap (feet out of shot), the hip track alone decides, as before.
   - **Straight-leg "reps"** (knee straighter than 150° at the bottom, as when walking the bar out of the rack) aren't counted.
   - **A tracked circle that isn't the lifter's plate is ignored.** Either it didn't move up and down with the hips, or it is more than one torso length from the shoulders (another lifter's bar).
 
@@ -108,6 +109,7 @@ Total: about 1.5 hours of agent wall-clock time, plus the user's review time. Mo
 - the link input and the local link helper;
 - hand-labelled checks of the common sample and nine YouTube videos;
 - ten analysis fixes, each with a unit test, and a fix to the live view's frame-rate display;
+- then, on request, a fix to the rep count on hand-held slow motion (18:25–18:45), with a unit test.
 - three full re-runs of every evidence video, docs.
 
 Most of the time went on looking at frames and re-running videos, not on code.
@@ -165,5 +167,5 @@ The common sample is 7.9 s long, 1080×1920, 237 frames analysed. Timings are fr
 13. **The pose model can be wrong while saying it's sure, especially where the plate covers the body.** At the sample's rep-2 bottom, the hip point sits about 100 px (0.4 thigh lengths) in front of where the thigh and buttock outline put the hip joint, and it's marked observed. The mirror check doesn't catch it, because the model is wrong the same way in both orientations. The app now checks the thigh's length at the bottom instead. On the bodyweight YouTube video, where the hip point is right, the thigh measured 98–100% of its usual length at every bottom. Where the hip was found to be wrong by hand, it measured 63–84%: on the sample, the live recording and the split-screen clip. The gap goes into the back-angle uncertainty (see "Hip point at the bottom"). The angle's value isn't corrected, only its range, because a thigh also looks shorter when the knees point out toward the camera.
 14. **The bar's perspective correction rests on bar geometry.** The bar's position above the feet comes from the plate centre and the end of the sleeve, with k between 1.0 and 1.9. The range is in the uncertainty, but a bar with unusual plates, very short sleeves or collars hiding the sleeve end falls back to a fixed ±0.25 foot-length allowance, which leaves most bar-over-midfoot results too close to call.
 15. **Angled cameras.** The hip-gap ratio separates square side views (0.05–0.17 on every evidence video) from views 30–45° off the side (0.29–0.31), and between 0.27 and 0.45 only hip drive is judged. A view in front of the side and from above can still read as square: on one YouTube video (ratio 0.14) only the camera-tilt check stopped it, and its message says "tilted" when the real cause is the angle.
-16. **Hand-held, slow-motion and edited videos.** A rep where the camera or the feet moved isn't judged, and a video where every rep moved is refused. The rep count itself can still be wrong. On a hand-held slow-motion clip of one squat, the app listed several reps (see the evidence). Speed isn't detected: hip drive is a change of angle, so slow motion doesn't change it, and no check uses time.
+16. **Hand-held, slow-motion and edited videos.** A rep where the camera or the feet moved isn't judged; if every rep moved, nothing is judged but the reps are still counted. On a hand-held slow-motion clip of one squat, pose glitches during the 35 s ascent split it into five reps. A rep now needs the knees seen straight in between, and the clip gives one rep. That rep's window still ends at a glitch (27 s) rather than at the real stand-up (59 s). Nothing in it is judged, so only the timeline is off. Speed isn't detected: hip drive is a change of angle, so slow motion doesn't change it, and no check uses time.
 17. **Video links depend on outside services.** YouTube and Google Drive need the local link helper, plus yt-dlp for YouTube. YouTube changes break yt-dlp from time to time (update it with `brew upgrade yt-dlp`). Private Drive files and Drive's download quota come back as a clear error, not a video.
