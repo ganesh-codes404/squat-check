@@ -30,13 +30,15 @@ export interface BarPoint {
   /** detected = circle found in this frame; interpolated = filled across a short gap */
   source: 'detected' | 'interpolated';
   coverage: number;
+  /** end of the bar sleeve beyond the plate, when found (shows which way the bar points: the camera angle) */
+  hub?: { x: number; y: number } | null;
 }
 
 export interface RawFrame {
   t: number;
   /** 33 landmarks × [x, y, z, visibility], normalized 0..1, or null when no person found */
   lm: Float32Array | null;
-  bar: { x: number; y: number; r: number; coverage: number } | null;
+  bar: { x: number; y: number; r: number; coverage: number; hub?: { x: number; y: number } | null } | null;
 }
 
 export interface FrameOut {

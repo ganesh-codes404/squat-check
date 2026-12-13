@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateCoach } from '../src/coach/coach';
-import { detectCircle } from '../src/analysis/bar';
+import { detectCircle, detectHub } from '../src/analysis/bar';
 import type { Finding } from '../src/skill/skill';
 
 const finding = (id: string, result: Finding['result'], criterionId = 'depth') =>
@@ -77,5 +77,24 @@ describe('plate detection', () => {
     expect(c).not.toBeNull();
     expect(Math.hypot(c!.x - 110, c!.y - 85)).toBeLessThan(4);
     expect(Math.abs(c!.r - 34)).toBeLessThan(4);
+  });
+
+  it('finds the end of the bar inside the plate, off centre when the camera is not square to the bar', () => {
+    const W = 400, H = 400;
+    const g = new Float32Array(W * H).fill(170);
+    const disc = (cx: number, cy: number, r: number, v: number) => {
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r) g[y * W + x] = v;
+    };
+    disc(200, 200, 150, 25); // black bumper plate
+    for (let x = 120; x < 280; x++) for (let y = 150; y < 156; y++) g[y * W + x] = 60; // a stripe of lettering
+    disc(170, 214, 16, 210); // shiny sleeve end, 30 px toward one side
+    const hub = detectHub(g, W, H, { x: 200, y: 200, r: 150 });
+    expect(hub).not.toBeNull();
+    expect(Math.abs(hub!.x - 170)).toBeLessThan(3);
+    expect(Math.abs(hub!.y - 214)).toBeLessThan(3);
+    // a plain plate with no sleeve end visible: nothing found
+    const plain = new Float32Array(W * H).fill(170);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if ((x - 200) ** 2 + (y - 200) ** 2 <= 150 * 150) plain[y * W + x] = 25;
+    expect(detectHub(plain, W, H, { x: 200, y: 200, r: 150 })).toBeNull();
   });
 });

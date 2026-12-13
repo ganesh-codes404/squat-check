@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "verify-skill": "node scripts/verify-skill.mjs",
-    "e2e": "node scripts/e2e-run.mjs"
+    "e2e": "node scripts/e2e-run.mjs",
+    "link-helper": "node scripts/link-helper.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

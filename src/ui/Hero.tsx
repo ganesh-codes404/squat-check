@@ -12,7 +12,7 @@ export const CHECKS: { id: string; short: string }[] = [
   { id: 'hip_drive', short: 'Hip drive' },
 ];
 
-export function Hero(props: { skill: Skill; onUpload: () => void; onLive: () => void; maxSeconds: number; notice?: ReactNode }) {
+export function Hero(props: { skill: Skill; onUpload: () => void; onLive: () => void; maxSeconds: number; notice?: ReactNode; link: ReactNode }) {
   const [hl, setHl] = useState<number | null>(null);
   const pages = (id: string) => [...new Set(props.skill.criteria.find((c) => c.id === id)?.sources.map((s) => s.page) ?? [])].sort((a, b) => a - b);
   const allPages = props.skill.criteria.flatMap((c) => c.sources.map((s) => s.page));
@@ -46,6 +46,7 @@ export function Hero(props: { skill: Skill; onUpload: () => void; onLive: () => 
               </button>
             </div>
             <p className="mono-label mt-4">MP4 · MOV · WebM — up to {props.maxSeconds} s and 200 MB — or drop a file anywhere on this page. Nothing leaves this device.</p>
+            {props.link}
           </div>
         </div>
 

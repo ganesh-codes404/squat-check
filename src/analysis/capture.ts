@@ -1,6 +1,6 @@
 // Browser-only: steps through the video frame by frame, runs MediaPipe pose and the plate tracker.
 import { FilesetResolver, PoseLandmarker, type NormalizedLandmark } from '@mediapipe/tasks-vision';
-import { PlateTracker, toGray, type PoseHint } from './bar';
+import { detectHub, PlateTracker, toGray, type PoseHint } from './bar';
 import type { RawFrame } from './types';
 
 let cached: Promise<{ lm: PoseLandmarker; delegate: string }> | null = null;
@@ -103,6 +103,9 @@ export async function captureFrames(
   canvas.height = ch;
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   const tracker = new PlateTracker();
+  // The sleeve end is small (about a tenth of the plate's radius), so it is looked for in a full-resolution crop.
+  const hubCanvas = document.createElement('canvas');
+  const hubCtx = hubCanvas.getContext('2d', { willReadFrequently: true })!;
   const total = Math.max(1, Math.floor(video.duration * fps));
   const frames: RawFrame[] = [];
   let secondPersonFrames = 0;
@@ -126,10 +129,23 @@ export async function captureFrames(
     }
     const gray = toGray(ctx.getImageData(0, 0, cw, ch).data, cw, ch);
     const c = tracker.update(gray, cw, ch, hint);
+    let hub: { x: number; y: number } | null = null;
+    if (c) {
+      const px = c.x / scale, py = c.y / scale, pr = c.r / scale;
+      const half = Math.ceil(0.6 * pr);
+      const sx = Math.max(0, Math.round(px - half)), sy = Math.max(0, Math.round(py - half));
+      const sw = Math.min(vw - sx, 2 * half), sh = Math.min(vh - sy, 2 * half);
+      if (sw > 20 && sh > 20) {
+        hubCanvas.width = sw; hubCanvas.height = sh;
+        hubCtx.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
+        const h = detectHub(toGray(hubCtx.getImageData(0, 0, sw, sh).data, sw, sh), sw, sh, { x: px - sx, y: py - sy, r: pr });
+        if (h) hub = { x: h.x + sx, y: h.y + sy };
+      }
+    }
     frames.push({
       t,
       lm: packed,
-      bar: c ? { x: c.x / scale, y: c.y / scale, r: c.r / scale, coverage: c.coverage } : null,
+      bar: c ? { x: c.x / scale, y: c.y / scale, r: c.r / scale, coverage: c.coverage, hub } : null,
     });
     if (i % 3 === 0 || i === total - 1) onProgress(i + 1, total);
   }

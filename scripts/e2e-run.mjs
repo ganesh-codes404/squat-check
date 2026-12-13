@@ -5,6 +5,8 @@
 //        node scripts/e2e-run.mjs <camera.y4m> <outDir> --live=16 [--cpu]   (live camera mode: the file is fed
 //        in as Chromium's fake camera; the run starts the camera, waits for a warm-up rep, records 16 s, stops)
 //        E2E_URL=https://<user>.github.io/<repo>/ node scripts/e2e-run.mjs ...   (test the deployed site)
+//        node scripts/e2e-run.mjs '<link>' <outDir> --link [--from=290 --to=305]   (paste a link into the app; YouTube
+//        and Drive links need the link helper running; the downloaded video is saved into outDir)
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -16,7 +18,9 @@ const liveSecs = Number([...flags].find((f) => f.startsWith('--live='))?.split('
 if (!video) { console.error('usage: e2e-run.mjs <video> <outDir>'); process.exit(2); }
 mkdirSync(outDir, { recursive: true });
 // Clear screenshots from an earlier run so a run with fewer reps leaves no stale images.
-for (const f of readdirSync(outDir)) if (f.endsWith('.png') || f === 'report.json') rmSync(resolve(outDir, f));
+for (const f of readdirSync(outDir)) if (f.endsWith('.png') || f === 'report.json' || f === 'keypoints.json') rmSync(resolve(outDir, f));
+const linkMode = flags.has('--link');
+const flagValue = (name) => [...flags].find((f) => f.startsWith(`--${name}=`))?.split('=')[1] ?? '';
 
 // E2E_URL runs against a deployed copy (e.g. the GitHub Pages site) instead of a local preview of dist/.
 const server = process.env.E2E_URL ? null : await preview({ preview: { port: 4173, strictPort: false }, logLevel: 'silent' });
@@ -58,7 +62,12 @@ if (liveSecs) {
 }
 
 const t0 = Date.now();
-if (!liveSecs) await page.setInputFiles('[data-testid=file-input]', resolve(video));
+if (linkMode) {
+  await page.fill('[data-testid=link-input]', video);
+  await page.fill('[data-testid=link-from]', flagValue('from'));
+  await page.fill('[data-testid=link-to]', flagValue('to'));
+  await page.click('[data-testid=link-submit]');
+} else if (!liveSecs) await page.setInputFiles('[data-testid=file-input]', resolve(video));
 await page.waitForSelector('[data-testid=summary], [data-testid=error]', { timeout: 600_000 });
 const analysisSeconds = (Date.now() - t0) / 1000;
 
@@ -96,6 +105,27 @@ const data = await page.evaluate(() => {
       ['hip', 'knee', 'shoulder', 'heel', 'toe'].map((j) => (fr.points[j] ? fr.points[j].source[0] : '-')).join('')]),
   };
 });
+// Per-frame landmark positions as the analysis used them (for comparing with hand labels); raw evidence only.
+const keypoints = await page.evaluate(() => {
+  const r = window.__squat.result;
+  return {
+    video: r.video,
+    joints: ['shoulder', 'hip', 'knee', 'ankle', 'heel', 'toe', 'ear'],
+    // per frame: [i, t, then for each joint [x, y, source letter] or null], plus the bar [x, y, source] or null
+    frames: r.frames.map((fr) => [fr.i, +fr.t.toFixed(4),
+      ...['shoulder', 'hip', 'knee', 'ankle', 'heel', 'toe', 'ear'].map((j) => (fr.points[j] ? [+fr.points[j].x.toFixed(1), +fr.points[j].y.toFixed(1), fr.points[j].source[0]] : null)),
+      fr.bar ? [+fr.bar.x.toFixed(1), +fr.bar.y.toFixed(1), fr.bar.source[0], +fr.bar.r.toFixed(1), fr.bar.hub ? [+fr.bar.hub.x.toFixed(1), +fr.bar.hub.y.toFixed(1)] : null] : null]),
+  };
+});
+writeFileSync(`${outDir}/keypoints.json`, JSON.stringify(keypoints));
+data.video = keypoints.video;
+// Link mode: keep the video the app downloaded, so the exact analysed file can be inspected and re-run.
+if (linkMode) {
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=save-recording]')]);
+  data.link = { link: video, from: flagValue('from'), to: flagValue('to'), savedAs: `${outDir}/${dl.suggestedFilename()}` };
+  await dl.saveAs(data.link.savedAs);
+  console.log('linked video saved:', data.link.savedAs);
+}
 // Live mode: keep the recording the browser made (via the "Save the recording" button) so it can be inspected and re-run.
 if (live) {
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=save-recording]')]);

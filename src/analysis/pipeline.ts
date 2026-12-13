@@ -4,13 +4,8 @@ import { applyMirrorCheck, processFrames } from './process';
 import type { AnalysisResult } from './types';
 import type { Skill } from '../skill/skill';
 
-export const LIMITS = {
-  maxBytes: 200 * 1024 * 1024,
-  maxSeconds: 60,
-  minSeconds: 2,
-  extensions: ['mp4', 'mov', 'webm', 'm4v'],
-  analysisFps: 30,
-};
+import { LIMITS } from './limits';
+export { LIMITS };
 
 export type Stage = 'load' | 'model' | 'pose' | 'analyse';
 export type Progress = (stage: Stage, fraction?: number) => void;

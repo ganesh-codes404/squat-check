@@ -158,11 +158,13 @@ export class LiveAnalyser {
 
     const ratios = seenW.map((r) => r.sideRatio).filter((v): v is number => v !== null);
     const maxSep = cfg.side_view_max_hip_separation;
+    // between the angled-view limit and the maximum, the analysis judges only hip drive, so that is not "ok" either
+    const angled = cfg.side_view_oblique_hip_separation ?? 0.6 * maxSep;
     if (!ratios.length) out.push({ id: 'side', label: 'Side-on to the camera', state: 'pending', detail: 'need hips and knees' });
     else {
       const sr = median(ratios);
-      out.push({ id: 'side', label: 'Side-on to the camera', state: sr > maxSep ? 'bad' : sr > 0.6 * maxSep ? 'warn' : 'ok',
-        detail: `hip gap ${sr.toFixed(2)} thigh ${sr > maxSep ? '>' : '≤'} ${maxSep}${sr > maxSep ? ': turn side-on' : sr > 0.6 * maxSep ? ': slightly angled' : ''}` });
+      out.push({ id: 'side', label: 'Side-on to the camera', state: sr > angled ? 'bad' : sr > 0.8 * angled ? 'warn' : 'ok',
+        detail: `hip gap ${sr.toFixed(2)} thigh ${sr > angled ? '>' : '≤'} ${angled}${sr > maxSep ? ': turn side-on' : sr > angled ? ': at an angle, only hip drive would be judged; turn side-on' : sr > 0.8 * angled ? ': slightly angled' : ''}` });
     }
 
     const thigh = this.thigh();

@@ -16,10 +16,10 @@
     "analysisFps": 30
   },
   "timings": {
-    "load_model_s": 1.760699999988079,
-    "pose_and_bar_s": 22.92459999999404,
-    "process_s": 0.004200000017881393,
-    "mirror_check_s": 1.2202999999821187
+    "load_model_s": 2.1905,
+    "pose_and_bar_s": 24.8335,
+    "process_s": 0.004699999988079071,
+    "mirror_check_s": 1.2636999999880791
   },
   "reps": [
     {
@@ -28,6 +28,7 @@
       "bottom": 63,
       "end": 102,
       "complete": true,
+      "bottomConfirmed": true,
       "depthThighLengths": 1.4422380725199826,
       "bottomTime": 2.1166666666666667
     },
@@ -37,6 +38,7 @@
       "bottom": 187,
       "end": 225,
       "complete": true,
+      "bottomConfirmed": true,
       "depthThighLengths": 1.4159424358463044,
       "bottomTime": 6.25
     }
@@ -79,7 +81,7 @@
         "unit": "foot lengths",
         "frame": 71,
         "time": 2.3833333333333333,
-        "uncertainty": 0.0509478853019726,
+        "uncertainty": 0.2551385643464017,
         "inputs": [
           {
             "name": "bar (plate centre)",
@@ -98,10 +100,15 @@
             "source": "derived"
           }
         ],
-        "note": "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes).",
+        "note": "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The end of the bar was not found, so the camera's angle to the bar is unknown: ±0.25 foot lengths is included for it (the plate is about 0.6 m nearer the camera than the feet).",
         "extra": {
           "offset_at_bottom_fl": 0.34405413517864636,
-          "midfoot_x": 95.13719388416834
+          "midfoot_x": 95.13719388416834,
+          "bar_end_dx_px": "not found",
+          "bar_end_frames": 0,
+          "perspective_shift_px": 0,
+          "perspective_uncertainty_fl": 0.25,
+          "measurement_uncertainty_fl": 0.0509478853019726
         }
       },
       "bar_path_drift_fl": {
@@ -109,32 +116,41 @@
         "unit": "foot lengths",
         "frame": 71,
         "time": 2.3833333333333333,
-        "uncertainty": 0.07187412338367001,
+        "uncertainty": 0.11651356009662453,
         "inputs": [
           {
             "name": "bar (plate centre)",
             "source": "detected"
           }
         ],
-        "note": "Total side-to-side travel of the bar during the rep."
+        "note": "Total side-to-side travel of the bar during the rep. The plate is nearer the camera than your feet, so its movement looks a little larger than it is; ±20% of the value is included for that.",
+        "extra": {
+          "plate_travel_fl": 0.4585171772741648,
+          "correction_uncertainty_fl": 0.09170343545483296,
+          "noise_uncertainty_fl": 0.07187412338367001
+        }
       },
       "back_angle_bottom_deg": {
         "value": null,
         "unit": "degrees above horizontal",
         "frame": 63,
         "time": 2.1166666666666667,
-        "uncertainty": 4.890083750634098,
+        "uncertainty": 9.673295218479536,
         "inputs": [
           {
             "name": "hip",
             "source": "observed"
           },
           {
-            "name": "shoulder",
-            "source": "observed"
+            "name": "bar used as upper-back point",
+            "source": "proxy"
           }
         ],
-        "note": "Torso line from hip to shoulder.",
+        "note": "Shoulder hidden (usually by the plate), so the torso line runs from hip to bar. The plate is nearer the camera than the body, which adds ±9° to the uncertainty.",
+        "extra": {
+          "thigh_short_fraction": 0.04977121025746326,
+          "hip_slide_uncertainty_deg": 1.6143977625390136
+        },
         "reason": "You are small in the picture (thigh about 51 pixels; at least 100 needed), so the body points are not precise enough."
       },
       "early_ascent_back_angle_change_deg": {
@@ -142,21 +158,21 @@
         "unit": "degrees of torso rise",
         "frame": 76,
         "time": 2.55,
-        "uncertainty": 6.85418956982516,
+        "uncertainty": 4.341264203575707,
         "inputs": [
           {
             "name": "hip",
             "source": "observed"
           },
           {
-            "name": "shoulder",
-            "source": "observed"
+            "name": "bar used as upper-back point",
+            "source": "proxy"
           }
         ],
-        "note": "Back angle 59° at the bottom → 59° once the hips had risen 30%.",
+        "note": "Back angle 60° at the bottom → 67° once the hips had risen 30%.",
         "extra": {
-          "angle_bottom": 58.83612929176029,
-          "angle_early_ascent": 59.44785921525189,
+          "angle_bottom": 59.86032482560902,
+          "angle_early_ascent": 66.59633166663936,
           "bottom_frame": 63
         },
         "reason": "You are small in the picture (thigh about 51 pixels; at least 100 needed), so the body points are not precise enough."
@@ -232,7 +248,7 @@
         "unit": "foot lengths",
         "frame": 174,
         "time": 5.816666666666666,
-        "uncertainty": 0.051054395310417146,
+        "uncertainty": 0.25515985436685046,
         "inputs": [
           {
             "name": "bar (plate centre)",
@@ -251,10 +267,15 @@
             "source": "derived"
           }
         ],
-        "note": "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes).",
+        "note": "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The end of the bar was not found, so the camera's angle to the bar is unknown: ±0.25 foot lengths is included for it (the plate is about 0.6 m nearer the camera than the feet).",
         "extra": {
           "offset_at_bottom_fl": 0.3142288709180765,
-          "midfoot_x": 95.58174082211086
+          "midfoot_x": 95.58174082211086,
+          "bar_end_dx_px": "not found",
+          "bar_end_frames": 0,
+          "perspective_shift_px": 0,
+          "perspective_uncertainty_fl": 0.25,
+          "measurement_uncertainty_fl": 0.051054395310417146
         }
       },
       "bar_path_drift_fl": {
@@ -262,32 +283,41 @@
         "unit": "foot lengths",
         "frame": 174,
         "time": 5.816666666666666,
-        "uncertainty": 0.07187412338367001,
+        "uncertainty": 0.11259546923983844,
         "inputs": [
           {
             "name": "bar (plate centre)",
             "source": "detected"
           }
         ],
-        "note": "Total side-to-side travel of the bar during the rep."
+        "note": "Total side-to-side travel of the bar during the rep. The plate is nearer the camera than your feet, so its movement looks a little larger than it is; ±20% of the value is included for that.",
+        "extra": {
+          "plate_travel_fl": 0.4333546492530219,
+          "correction_uncertainty_fl": 0.08667092985060439,
+          "noise_uncertainty_fl": 0.07187412338367001
+        }
       },
       "back_angle_bottom_deg": {
         "value": null,
         "unit": "degrees above horizontal",
         "frame": 187,
         "time": 6.25,
-        "uncertainty": 5.251406844108371,
+        "uncertainty": 12.43956540896906,
         "inputs": [
           {
             "name": "hip",
             "source": "observed"
           },
           {
-            "name": "shoulder",
-            "source": "observed"
+            "name": "bar used as upper-back point",
+            "source": "proxy"
           }
         ],
-        "note": "Torso line from hip to shoulder.",
+        "note": "Shoulder hidden (usually by the plate), so the torso line runs from hip to bar. The plate is nearer the camera than the body, which adds ±10° to the uncertainty. Your thigh measured 18% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±7°.",
+        "extra": {
+          "thigh_short_fraction": 0.17871060285808002,
+          "hip_slide_uncertainty_deg": 6.763885588909268
+        },
         "reason": "You are small in the picture (thigh about 51 pixels; at least 100 needed), so the body points are not precise enough."
       },
       "early_ascent_back_angle_change_deg": {
@@ -295,21 +325,21 @@
         "unit": "degrees of torso rise",
         "frame": 198,
         "time": 6.616666666666666,
-        "uncertainty": 7.369438524566524,
+        "uncertainty": 4.245215075272764,
         "inputs": [
           {
             "name": "hip",
             "source": "observed"
           },
           {
-            "name": "shoulder",
-            "source": "observed"
+            "name": "bar used as upper-back point",
+            "source": "proxy"
           }
         ],
-        "note": "Back angle 69° at the bottom → 61° once the hips had risen 30%.",
+        "note": "Back angle 67° at the bottom → 69° once the hips had risen 30%.",
         "extra": {
-          "angle_bottom": 69.14719945384435,
-          "angle_early_ascent": 61.32284168142116,
+          "angle_bottom": 66.850652337453,
+          "angle_early_ascent": 69.3679765266518,
           "bottom_frame": 187
         },
         "reason": "You are small in the picture (thigh about 51 pixels; at least 100 needed), so the body points are not precise enough."
@@ -391,9 +421,9 @@
       "id": "r1-bar_over_midfoot",
       "rep": 1,
       "criterion": "bar_over_midfoot",
-      "result": "does_not_meet",
+      "result": "cannot_assess",
       "value": 0.4083583734549007,
-      "uncertainty": 0.0509478853019726,
+      "uncertainty": 0.2551385643464017,
       "unit": "foot lengths",
       "time": 2.3833333333333333,
       "frame": 71,
@@ -416,11 +446,11 @@
         }
       ],
       "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
-      "explanation": "Measured 0.41 ± 0.05 foot lengths (+ = toward the toes) at 2.38 s; the standard is within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule).",
-      "feedback": "The bar drifted away from your midfoot during the rep. The document defines good technique as keeping the bar vertically aligned with the balance point over the middle of the foot. The bar moved forward toward your toes. The document's cue is to keep the back angle set and drive the hips up rather than letting the chest 'flop forward' (ref p.32).",
+      "explanation": "Measured 0.41 ± 0.26 foot lengths (+ = toward the toes); that is too uncertain (more than ±0.15) to support a call.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
       "notes": [
         "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load.",
-        "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes)."
+        "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The end of the bar was not found, so the camera's angle to the bar is unknown: ±0.25 foot lengths is included for it (the plate is about 0.6 m nearer the camera than the feet)."
       ],
       "pages": [
         8,
@@ -435,7 +465,7 @@
       "criterion": "bar_path_vertical",
       "result": "does_not_meet",
       "value": 0.4585171772741648,
-      "uncertainty": 0.07187412338367001,
+      "uncertainty": 0.11651356009662453,
       "unit": "foot lengths",
       "time": 2.3833333333333333,
       "frame": 71,
@@ -446,10 +476,10 @@
         }
       ],
       "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
-      "explanation": "Measured 0.46 ± 0.07 foot lengths of side-to-side travel at 2.38 s; the standard is at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule).",
+      "explanation": "Measured 0.46 ± 0.12 foot lengths of side-to-side travel at 2.38 s; the standard is at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule).",
       "feedback": "The bar travelled sideways during the rep. The document says a straight vertical line is the most efficient bar path; horizontal movement is effort that does no work against gravity.",
       "notes": [
-        "Total side-to-side travel of the bar during the rep."
+        "Total side-to-side travel of the bar during the rep. The plate is nearer the camera than your feet, so its movement looks a little larger than it is; ±20% of the value is included for that."
       ],
       "pages": [
         6
@@ -461,7 +491,7 @@
       "criterion": "back_angle",
       "result": "cannot_assess",
       "value": null,
-      "uncertainty": 4.890083750634098,
+      "uncertainty": 9.673295218479536,
       "unit": "degrees above horizontal",
       "time": 2.1166666666666667,
       "frame": 63,
@@ -471,15 +501,16 @@
           "source": "observed"
         },
         {
-          "name": "shoulder",
-          "source": "observed"
+          "name": "bar used as upper-back point",
+          "source": "proxy"
         }
       ],
       "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
       "explanation": "You are small in the picture (thigh about 51 pixels; at least 100 needed), so the body points are not precise enough.",
       "feedback": "The hip or upper-back point was not visible enough at the bottom to measure the back angle.",
       "notes": [
-        "Torso line from hip to shoulder."
+        "Used the bar used as upper-back point as a stand-in (proxy) point.",
+        "Shoulder hidden (usually by the plate), so the torso line runs from hip to bar. The plate is nearer the camera than the body, which adds ±9° to the uncertainty."
       ],
       "pages": [
         11,
@@ -525,7 +556,7 @@
       "criterion": "hip_drive",
       "result": "cannot_assess",
       "value": null,
-      "uncertainty": 6.85418956982516,
+      "uncertainty": 4.341264203575707,
       "unit": "degrees of torso rise",
       "time": 2.55,
       "frame": 76,
@@ -535,8 +566,8 @@
           "source": "observed"
         },
         {
-          "name": "shoulder",
-          "source": "observed"
+          "name": "bar used as upper-back point",
+          "source": "proxy"
         }
       ],
       "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
@@ -545,7 +576,8 @@
       "notes": [
         "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
         "Indirect (proxy) measurement.",
-        "Back angle 59° at the bottom → 59° once the hips had risen 30%."
+        "Used the bar used as upper-back point as a stand-in (proxy) point.",
+        "Back angle 60° at the bottom → 67° once the hips had risen 30%."
       ],
       "pages": [
         22,
@@ -594,9 +626,9 @@
       "id": "r2-bar_over_midfoot",
       "rep": 2,
       "criterion": "bar_over_midfoot",
-      "result": "does_not_meet",
+      "result": "cannot_assess",
       "value": 0.34078931716261673,
-      "uncertainty": 0.051054395310417146,
+      "uncertainty": 0.25515985436685046,
       "unit": "foot lengths",
       "time": 5.816666666666666,
       "frame": 174,
@@ -619,11 +651,11 @@
         }
       ],
       "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
-      "explanation": "Measured 0.34 ± 0.05 foot lengths (+ = toward the toes) at 5.82 s; the standard is within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule).",
-      "feedback": "The bar drifted away from your midfoot during the rep. The document defines good technique as keeping the bar vertically aligned with the balance point over the middle of the foot. The bar moved forward toward your toes. The document's cue is to keep the back angle set and drive the hips up rather than letting the chest 'flop forward' (ref p.32).",
+      "explanation": "Measured 0.34 ± 0.26 foot lengths (+ = toward the toes); that is too uncertain (more than ±0.15) to support a call.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
       "notes": [
         "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load.",
-        "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes)."
+        "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The end of the bar was not found, so the camera's angle to the bar is unknown: ±0.25 foot lengths is included for it (the plate is about 0.6 m nearer the camera than the feet)."
       ],
       "pages": [
         8,
@@ -638,7 +670,7 @@
       "criterion": "bar_path_vertical",
       "result": "does_not_meet",
       "value": 0.4333546492530219,
-      "uncertainty": 0.07187412338367001,
+      "uncertainty": 0.11259546923983844,
       "unit": "foot lengths",
       "time": 5.816666666666666,
       "frame": 174,
@@ -649,10 +681,10 @@
         }
       ],
       "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
-      "explanation": "Measured 0.43 ± 0.07 foot lengths of side-to-side travel at 5.82 s; the standard is at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule).",
+      "explanation": "Measured 0.43 ± 0.11 foot lengths of side-to-side travel at 5.82 s; the standard is at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule).",
       "feedback": "The bar travelled sideways during the rep. The document says a straight vertical line is the most efficient bar path; horizontal movement is effort that does no work against gravity.",
       "notes": [
-        "Total side-to-side travel of the bar during the rep."
+        "Total side-to-side travel of the bar during the rep. The plate is nearer the camera than your feet, so its movement looks a little larger than it is; ±20% of the value is included for that."
       ],
       "pages": [
         6
@@ -664,7 +696,7 @@
       "criterion": "back_angle",
       "result": "cannot_assess",
       "value": null,
-      "uncertainty": 5.251406844108371,
+      "uncertainty": 12.43956540896906,
       "unit": "degrees above horizontal",
       "time": 6.25,
       "frame": 187,
@@ -674,15 +706,16 @@
           "source": "observed"
         },
         {
-          "name": "shoulder",
-          "source": "observed"
+          "name": "bar used as upper-back point",
+          "source": "proxy"
         }
       ],
       "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
       "explanation": "You are small in the picture (thigh about 51 pixels; at least 100 needed), so the body points are not precise enough.",
       "feedback": "The hip or upper-back point was not visible enough at the bottom to measure the back angle.",
       "notes": [
-        "Torso line from hip to shoulder."
+        "Used the bar used as upper-back point as a stand-in (proxy) point.",
+        "Shoulder hidden (usually by the plate), so the torso line runs from hip to bar. The plate is nearer the camera than the body, which adds ±10° to the uncertainty. Your thigh measured 18% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±7°."
       ],
       "pages": [
         11,
@@ -728,7 +761,7 @@
       "criterion": "hip_drive",
       "result": "cannot_assess",
       "value": null,
-      "uncertainty": 7.369438524566524,
+      "uncertainty": 4.245215075272764,
       "unit": "degrees of torso rise",
       "time": 6.616666666666666,
       "frame": 198,
@@ -738,8 +771,8 @@
           "source": "observed"
         },
         {
-          "name": "shoulder",
-          "source": "observed"
+          "name": "bar used as upper-back point",
+          "source": "proxy"
         }
       ],
       "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
@@ -748,7 +781,8 @@
       "notes": [
         "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
         "Indirect (proxy) measurement.",
-        "Back angle 69° at the bottom → 61° once the hips had risen 30%."
+        "Used the bar used as upper-back point as a stand-in (proxy) point.",
+        "Back angle 67° at the bottom → 69° once the hips had risen 30%."
       ],
       "pages": [
         22,
@@ -758,64 +792,8 @@
     }
   ],
   "coach": {
-    "status": "done",
-    "output": {
-      "summary": "Your bar drifted forward over your toes and moved sideways, which the document links to a back angle that is too vertical (ref p.32). Since the video was too small to measure your depth or back angle, we must focus on these balance faults first.",
-      "topPriority": "bar_over_midfoot",
-      "perFinding": {
-        "r1-depth": {
-          "explanation": "The video was too small to measure your hip position relative to your kneecap.",
-          "feedback": "Record a better video where your full body is larger in the frame so the app can see your hip crease clearly."
-        },
-        "r1-bar_over_midfoot": {
-          "explanation": "The bar drifted forward toward your toes during the rep.",
-          "feedback": "Keep your back angle set and drive your hips up rather than letting your chest flop forward (ref p.32)."
-        },
-        "r1-bar_path_vertical": {
-          "explanation": "The bar travelled sideways instead of in a straight vertical line.",
-          "feedback": "Focus on keeping the bar directly over your midfoot to follow the most efficient path (ref p.6)."
-        },
-        "r1-back_angle": {
-          "explanation": "The video was too small to measure your back angle at the bottom.",
-          "feedback": "Record a better video where your torso and hips are larger in the frame."
-        },
-        "r1-knee_position": {
-          "explanation": "The video was too small to measure your knee position relative to your toes.",
-          "feedback": "Record a better video where your knees and feet are larger in the frame."
-        },
-        "r1-hip_drive": {
-          "explanation": "The video was too small to track your torso movement during the ascent.",
-          "feedback": "Record a better video where your torso is larger in the frame to judge if you are driving your hips up."
-        },
-        "r2-depth": {
-          "explanation": "The video was too small to measure your hip position relative to your kneecap.",
-          "feedback": "Record a better video where your full body is larger in the frame so the app can see your hip crease clearly."
-        },
-        "r2-bar_over_midfoot": {
-          "explanation": "The bar drifted forward toward your toes during the rep.",
-          "feedback": "Keep your back angle set and drive your hips up rather than letting your chest flop forward (ref p.32)."
-        },
-        "r2-bar_path_vertical": {
-          "explanation": "The bar travelled sideways instead of in a straight vertical line.",
-          "feedback": "Focus on keeping the bar directly over your midfoot to follow the most efficient path (ref p.6)."
-        },
-        "r2-back_angle": {
-          "explanation": "The video was too small to measure your back angle at the bottom.",
-          "feedback": "Record a better video where your torso and hips are larger in the frame."
-        },
-        "r2-knee_position": {
-          "explanation": "The video was too small to measure your knee position relative to your toes.",
-          "feedback": "Record a better video where your knees and feet are larger in the frame."
-        },
-        "r2-hip_drive": {
-          "explanation": "The video was too small to track your torso movement during the ascent.",
-          "feedback": "Record a better video where your torso is larger in the frame to judge if you are driving your hips up."
-        }
-      },
-      "rejected": [],
-      "model": "Qwen3.5-9B-Q4_K_M.gguf",
-      "seconds": 21.5295
-    }
+    "status": "off",
+    "reason": "turned off in settings"
   },
   "bar": [
     [
@@ -2239,12 +2217,12 @@
     [
       0,
       276.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       1,
       276.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       2,
@@ -2269,502 +2247,502 @@
     [
       6,
       277.6,
-      "oeoeo"
+      "oeeeo"
     ],
     [
       7,
       278.3,
-      "oeoeo"
+      "oeeeo"
     ],
     [
       8,
       278.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       9,
       278.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       10,
       278.2,
-      "oeooo"
+      "oeeoo"
     ],
     [
       11,
       277.9,
-      "oeooo"
+      "oeeoo"
     ],
     [
       12,
       277.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       13,
       277.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       14,
       278.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       15,
       279.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       16,
       280.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       17,
       282,
-      "ooooo"
+      "ooeoo"
     ],
     [
       18,
       283.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       19,
       285.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       20,
       286.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       21,
       286.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       22,
       288.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       23,
       290.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       24,
       292.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       25,
       294.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       26,
       296.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       27,
       297.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       28,
       299.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       29,
       301.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       30,
       304.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       31,
       305.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       32,
       307.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       33,
       307,
-      "ooooo"
+      "ooeoo"
     ],
     [
       34,
       308.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       35,
       310.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       36,
       312.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       37,
       313.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       38,
       315.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       39,
       315.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       40,
       317.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       41,
       320.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       42,
       323.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       43,
       324.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       44,
       325.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       45,
       325.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       46,
       325.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       47,
       325.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       48,
       325.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       49,
       325.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       50,
       326.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       51,
       328,
-      "ooooo"
+      "ooeoo"
     ],
     [
       52,
       331.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       53,
       334.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       54,
       337.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       55,
       340.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       56,
       341.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       57,
       340.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       58,
       340.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       59,
       340.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       60,
       342.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       61,
       344.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       62,
       347.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       63,
       349,
-      "ooooo"
+      "ooeoo"
     ],
     [
       64,
       348.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       65,
       345.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       66,
       342.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       67,
       338.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       68,
       336.6,
-      "ooooe"
+      "ooeoe"
     ],
     [
       69,
       339,
-      "ooooe"
+      "ooeoe"
     ],
     [
       70,
       338.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       71,
       338.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       72,
       335.3,
-      "oeooo"
+      "oeeoo"
     ],
     [
       73,
       331.6,
-      "oeooo"
+      "oeeoo"
     ],
     [
       74,
       328.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       75,
       327.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       76,
       324.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       77,
       322.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       78,
       320.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       79,
       320.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       80,
       318.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       81,
       316.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       82,
       314,
-      "ooooo"
+      "ooeoo"
     ],
     [
       83,
       311.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       84,
       309.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       85,
       309.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       86,
       308.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       87,
       308.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       88,
       305.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       89,
       302.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       90,
       299.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       91,
       298.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       92,
       297,
-      "ooooo"
+      "ooeoo"
     ],
     [
       93,
       297,
-      "ooooo"
+      "ooeoo"
     ],
     [
       94,
       295,
-      "ooooo"
+      "ooeoo"
     ],
     [
       95,
       292.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       96,
       290.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       97,
       289,
-      "ooooo"
+      "ooeoo"
     ],
     [
       98,
       287,
-      "ooooo"
+      "ooeoo"
     ],
     [
       99,
       286.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       100,
       284,
-      "ooooo"
+      "ooeoo"
     ],
     [
       101,
       282.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       102,
       280.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       103,
       279.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       104,
       278.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       105,
       277.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       106,
@@ -2779,72 +2757,72 @@
     [
       108,
       277.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       109,
       277.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       110,
       277.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       111,
       276.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       112,
       276.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       113,
       275.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       114,
       275,
-      "ooooo"
+      "ooeoo"
     ],
     [
       115,
       273.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       116,
       273.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       117,
       274.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       118,
       274.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       119,
       275,
-      "ooooo"
+      "ooeoo"
     ],
     [
       120,
       274.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       121,
       274.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       122,
@@ -2859,12 +2837,12 @@
     [
       124,
       275.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       125,
       275.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       126,
@@ -2879,22 +2857,22 @@
     [
       128,
       276.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       129,
       277,
-      "ooooo"
+      "ooeoo"
     ],
     [
       130,
       277.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       131,
       277.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       132,
@@ -2909,142 +2887,142 @@
     [
       134,
       278,
-      "ooooo"
+      "ooeoo"
     ],
     [
       135,
       278.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       136,
       279.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       137,
       281.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       138,
       283.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       139,
       285.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       140,
       286.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       141,
       286.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       142,
       287,
-      "ooooo"
+      "ooeoo"
     ],
     [
       143,
       287.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       144,
       289.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       145,
       291.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       146,
       292.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       147,
       293.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       148,
       295,
-      "ooooo"
+      "ooeoo"
     ],
     [
       149,
       296.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       150,
       298.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       151,
       299.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       152,
       301.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       153,
       301.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       154,
       304.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       155,
       306.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       156,
       310,
-      "ooooo"
+      "ooeoo"
     ],
     [
       157,
       311.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       158,
       313.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       159,
       314.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       160,
       315.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       161,
       317,
-      "ooooo"
+      "ooeoo"
     ],
     [
       162,
@@ -3059,152 +3037,152 @@
     [
       164,
       313.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       165,
       310.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       166,
       310.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       167,
       313,
-      "ooooo"
+      "ooeoo"
     ],
     [
       168,
       315.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       169,
       318.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       170,
       321.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       171,
       323.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       172,
       327,
-      "ooooo"
+      "ooeoo"
     ],
     [
       173,
       330,
-      "ooooo"
+      "ooeoo"
     ],
     [
       174,
       333.6,
-      "oeooo"
+      "oeeoo"
     ],
     [
       175,
       335.9,
-      "oeooo"
+      "oeeoo"
     ],
     [
       176,
       337.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       177,
       337.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       178,
       338.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       179,
       340,
-      "ooooo"
+      "ooeoo"
     ],
     [
       180,
       340.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       181,
       339.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       182,
       338.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       183,
       338.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       184,
       339.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       185,
       340.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       186,
       343.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       187,
       347.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       188,
       347.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       189,
       343.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       190,
       337.1,
-      "ooooe"
+      "ooeoe"
     ],
     [
       191,
       329.1,
-      "ooooe"
+      "ooeoe"
     ],
     [
       192,
       326.4,
-      "ooooe"
+      "ooeoe"
     ],
     [
       193,
       330,
-      "ooooe"
+      "ooeoe"
     ],
     [
       194,
@@ -3219,52 +3197,52 @@
     [
       196,
       334.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       197,
       328.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       198,
       325.2,
-      "oooee"
+      "ooeee"
     ],
     [
       199,
       323.8,
-      "oooee"
+      "ooeee"
     ],
     [
       200,
       324.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       201,
       327.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       202,
       327.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       203,
       324.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       204,
       321.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       205,
       320.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       206,
@@ -3279,112 +3257,112 @@
     [
       208,
       316.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       209,
       313.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       210,
       311.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       211,
       310,
-      "ooooo"
+      "ooeoo"
     ],
     [
       212,
       307.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       213,
       306.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       214,
       304.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       215,
       303.8,
-      "ooooo"
+      "ooeoo"
     ],
     [
       216,
       301.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       217,
       300.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       218,
       298.3,
-      "ooooo"
+      "ooeoo"
     ],
     [
       219,
       296.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       220,
       292.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       221,
       289.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       222,
       286.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       223,
       285.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       224,
       282.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       225,
       280.5,
-      "ooooo"
+      "ooeoo"
     ],
     [
       226,
       278.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       227,
       276.9,
-      "ooooo"
+      "ooeoo"
     ],
     [
       228,
       276.6,
-      "ooooo"
+      "ooeoo"
     ],
     [
       229,
       278.2,
-      "ooooo"
+      "ooeoo"
     ],
     [
       230,
@@ -3399,23 +3377,29 @@
     [
       232,
       277.4,
-      "ooooo"
+      "ooeoo"
     ],
     [
       233,
       276.1,
-      "ooooo"
+      "ooeoo"
     ],
     [
       234,
       276.7,
-      "ooooo"
+      "ooeoo"
     ],
     [
       235,
       276.7,
-      "ooooo"
+      "ooeoo"
     ]
   ],
-  "analysisSeconds": 26.166
+  "video": {
+    "name": "mirrored_lowres_15fps.webm",
+    "width": 240,
+    "height": 426,
+    "duration": 7.867
+  },
+  "analysisSeconds": 28.642
 }

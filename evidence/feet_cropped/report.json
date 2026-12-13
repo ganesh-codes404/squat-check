@@ -5,21 +5,21 @@
       "Your feet were not clearly visible, so foot-based checks (midfoot, knees vs toes, heels) cannot be assessed."
     ],
     "poseCoverage": 0.8382978723404255,
-    "barCoverage": 0.9957446808510638,
-    "sideViewRatio": 0.12415844700977469,
+    "barCoverage": 0.9872340425531915,
+    "sideViewRatio": 0.12361932397704212,
     "floorTiltDeg": null,
     "side": "left",
     "facing": -1,
-    "thighPx": 251.71377454397415,
+    "thighPx": 252.81153733013787,
     "footPx": null,
     "delegate": "CPU",
     "analysisFps": 30
   },
   "timings": {
-    "load_model_s": 1.784699999988079,
-    "pose_and_bar_s": 45.090400000005964,
-    "process_s": 0.0032999999821186066,
-    "mirror_check_s": 1.1312000000178815
+    "load_model_s": 2.7862000000178813,
+    "pose_and_bar_s": 65.14059999999404,
+    "process_s": 0.005,
+    "mirror_check_s": 1.724699999988079
   },
   "reps": [
     {
@@ -28,18 +28,19 @@
       "bottom": 185,
       "end": 234,
       "complete": false,
-      "depthThighLengths": 2.0233587807844144,
+      "bottomConfirmed": true,
+      "depthThighLengths": 2.0145729160408203,
       "bottomTime": 6.183333333333334
     }
   ],
   "metrics": {
     "1": {
       "hip_below_patella_top_pct": {
-        "value": 18.084975377212118,
+        "value": 18.071579741866113,
         "unit": "% of thigh length",
         "frame": 185,
         "time": 6.183333333333334,
-        "uncertainty": 36.610522003863636,
+        "uncertainty": 36.45155113939163,
         "inputs": [
           {
             "name": "hip",
@@ -54,15 +55,15 @@
             "source": "derived"
           }
         ],
-        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 37 % of thigh length, so the uncertainty is at least that.",
+        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 36 % of thigh length, so the uncertainty is at least that.",
         "extra": {
-          "hip_below_knee_center_pct": 3.0849753772120856,
-          "knee_top_y": 1545.701993499615,
+          "hip_below_knee_center_pct": 3.071579741866091,
+          "knee_top_y": 1545.5373290816904,
           "hip_x": 770.865183387484,
           "hip_y": 1591.2243676469438,
           "knee_x": 529.6317570550101,
           "knee_y": 1583.459059681211,
-          "mirror_check_delta": -36.610522003863636
+          "mirror_check_delta": -36.45155113939163
         }
       },
       "bar_midfoot_worst_offset_fl": {
@@ -84,46 +85,48 @@
         "reason": "Foot length unknown (feet not visible), so drift cannot be scaled."
       },
       "back_angle_bottom_deg": {
-        "value": 63.938790408200944,
+        "value": 60.64262884495787,
         "unit": "degrees above horizontal",
         "frame": 185,
         "time": 6.183333333333334,
-        "uncertainty": 12.30244009921805,
+        "uncertainty": 14.510999886837205,
         "inputs": [
           {
             "name": "hip",
             "source": "observed"
           },
           {
-            "name": "shoulder",
-            "source": "observed"
+            "name": "bar used as upper-back point",
+            "source": "proxy"
           }
         ],
-        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 12 degrees above horizontal, so the uncertainty is at least that.",
+        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 15 degrees above horizontal, so the uncertainty is at least that.",
         "extra": {
-          "mirror_check_delta": 12.30244009921805
+          "thigh_short_fraction": 0.045303156584121804,
+          "hip_slide_uncertainty_deg": 1.5654868494968284,
+          "mirror_check_delta": 14.510999886837205
         }
       },
       "early_ascent_back_angle_change_deg": {
-        "value": 6.7891252036021825,
+        "value": 2.2142597301989255,
         "unit": "degrees of torso rise",
         "frame": 206,
         "time": 6.883333333333334,
-        "uncertainty": 6.847967833065939,
+        "uncertainty": 4.337023936296466,
         "inputs": [
           {
             "name": "hip",
             "source": "observed"
           },
           {
-            "name": "shoulder",
-            "source": "observed"
+            "name": "bar used as upper-back point",
+            "source": "proxy"
           }
         ],
-        "note": "Back angle 64° at the bottom → 71° once the hips had risen 30%.",
+        "note": "Back angle 61° at the bottom → 63° once the hips had risen 30%.",
         "extra": {
-          "angle_bottom": 63.938790408200944,
-          "angle_early_ascent": 70.72791561180313,
+          "angle_bottom": 60.64262884495787,
+          "angle_early_ascent": 62.856888575156795,
           "bottom_frame": 185
         }
       },
@@ -153,8 +156,8 @@
       "rep": 1,
       "criterion": "depth",
       "result": "cannot_assess",
-      "value": 18.084975377212118,
-      "uncertainty": 36.610522003863636,
+      "value": 18.071579741866113,
+      "uncertainty": 36.45155113939163,
       "unit": "% of thigh length",
       "time": 6.183333333333334,
       "frame": 185,
@@ -177,7 +180,7 @@
       "feedback": "Depth was too close to the line (or the hip/knee points were not clearly visible) to call it either way from this video.",
       "notes": [
         "This rep was cut off by the start or end of the video.",
-        "Re-checked on the mirrored picture, the pose model's answer moved by 37 % of thigh length, so the uncertainty is at least that."
+        "Re-checked on the mirrored picture, the pose model's answer moved by 36 % of thigh length, so the uncertainty is at least that."
       ],
       "pages": [
         2,
@@ -237,8 +240,8 @@
       "rep": 1,
       "criterion": "back_angle",
       "result": "cannot_assess",
-      "value": 63.938790408200944,
-      "uncertainty": 12.30244009921805,
+      "value": 60.64262884495787,
+      "uncertainty": 14.510999886837205,
       "unit": "degrees above horizontal",
       "time": 6.183333333333334,
       "frame": 185,
@@ -248,16 +251,17 @@
           "source": "observed"
         },
         {
-          "name": "shoulder",
-          "source": "observed"
+          "name": "bar used as upper-back point",
+          "source": "proxy"
         }
       ],
       "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
-      "explanation": "Measured 64 ± 12 degrees above horizontal at 6.18 s; the standard is between 30 and 60 degrees above horizontal (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
+      "explanation": "Measured 61 ± 15 degrees above horizontal at 6.18 s; the standard is between 30 and 60 degrees above horizontal (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
       "feedback": "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty.",
       "notes": [
         "This rep was cut off by the start or end of the video.",
-        "Re-checked on the mirrored picture, the pose model's answer moved by 12 degrees above horizontal, so the uncertainty is at least that."
+        "Used the bar used as upper-back point as a stand-in (proxy) point.",
+        "Re-checked on the mirrored picture, the pose model's answer moved by 15 degrees above horizontal, so the uncertainty is at least that."
       ],
       "pages": [
         11,
@@ -292,9 +296,9 @@
       "id": "r1-hip_drive",
       "rep": 1,
       "criterion": "hip_drive",
-      "result": "cannot_assess",
-      "value": 6.7891252036021825,
-      "uncertainty": 6.847967833065939,
+      "result": "meets",
+      "value": 2.2142597301989255,
+      "uncertainty": 4.337023936296466,
       "unit": "degrees of torso rise",
       "time": 6.883333333333334,
       "frame": 206,
@@ -304,18 +308,19 @@
           "source": "observed"
         },
         {
-          "name": "shoulder",
-          "source": "observed"
+          "name": "bar used as upper-back point",
+          "source": "proxy"
         }
       ],
       "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
-      "explanation": "Measured 6.8 ± 6.8 degrees the torso rises in the first third of the ascent at 6.88 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
-      "feedback": "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty.",
+      "explanation": "Measured 2.2 ± 4.3 degrees the torso rises in the first third of the ascent at 6.88 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule).",
+      "feedback": "Your back angle held as you came out of the bottom, consistent with driving the hips up rather than lifting the chest.",
       "notes": [
         "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
         "Indirect (proxy) measurement.",
         "This rep was cut off by the start or end of the video.",
-        "Back angle 64° at the bottom → 71° once the hips had risen 30%."
+        "Used the bar used as upper-back point as a stand-in (proxy) point.",
+        "Back angle 61° at the bottom → 63° once the hips had risen 30%."
       ],
       "pages": [
         22,
@@ -325,40 +330,8 @@
     }
   ],
   "coach": {
-    "status": "done",
-    "output": {
-      "summary": "This rep could not be assessed for any criterion because the video was cut off or key body points were not clearly visible.",
-      "topPriority": null,
-      "perFinding": {
-        "r1-depth": {
-          "explanation": "The hip and knee points were not clearly visible, so the app could not determine if your hip crease dropped below the top of your kneecap.",
-          "feedback": "Record a new video where your full body is in frame and the knee is clearly seen to measure depth accurately."
-        },
-        "r1-bar_over_midfoot": {
-          "explanation": "The heel and toe were not visible enough to locate the midfoot, so the bar's alignment could not be measured.",
-          "feedback": "Ensure your feet are fully visible in the frame so the app can calculate the midfoot position."
-        },
-        "r1-bar_path_vertical": {
-          "explanation": "The bar was not tracked through enough of the rep to measure its path, and foot length was unknown to scale the drift.",
-          "feedback": "Film a complete rep from a steady, square-on side view to capture the full vertical bar path."
-        },
-        "r1-back_angle": {
-          "explanation": "The measurement of 64° ± 12° landed within the uncertainty of the threshold, so the app could not confirm if your back angle was about 45°.",
-          "feedback": "Use a steadier, square-on side view with your whole body in frame to narrow the measurement uncertainty."
-        },
-        "r1-knee_position": {
-          "explanation": "The knee or toe points were not clear enough at the bottom to measure if your knees were just a little in front of your toes.",
-          "feedback": "Make sure your knees and toes are clearly visible at the bottom of the squat for an accurate reading."
-        },
-        "r1-hip_drive": {
-          "explanation": "The measurement of 6.8° ± 6.8° torso rise was within the uncertainty of the threshold, so the app could not confirm if your hips led the chest.",
-          "feedback": "Record a complete rep from a steady, square-on side view to better capture the back angle changes during the ascent."
-        }
-      },
-      "rejected": [],
-      "model": "Qwen3.5-9B-Q4_K_M.gguf",
-      "seconds": 13.546799999982118
-    }
+    "status": "off",
+    "reason": "turned off in settings"
   },
   "bar": [
     [
@@ -775,31 +748,31 @@
     ],
     [
       69,
-      588.9,
+      588.6,
       1245.1,
       "detected"
     ],
     [
       70,
-      589.1,
+      589.5,
       1231,
       "detected"
     ],
     [
       71,
-      588.7,
+      589.5,
       1219.1,
       "detected"
     ],
     [
       72,
-      587.2,
+      588.1,
       1207.6,
-      "detected"
+      "interpolated"
     ],
     [
       73,
-      588.1,
+      589.1,
       1194.9,
       "detected"
     ],
@@ -811,31 +784,31 @@
     ],
     [
       75,
-      593.9,
+      592.9,
       1165.5,
       "detected"
     ],
     [
       76,
-      593.8,
+      592.9,
       1148.9,
-      "detected"
+      "interpolated"
     ],
     [
       77,
-      594.5,
+      593.8,
       1133.3,
       "detected"
     ],
     [
       78,
-      592.4,
+      592,
       1119.5,
       "detected"
     ],
     [
       79,
-      593.4,
+      593.6,
       1106.2,
       "detected"
     ],
@@ -1779,7 +1752,7 @@
     [
       1,
       1253.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       2,
@@ -1789,17 +1762,17 @@
     [
       3,
       1252.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       4,
       1250.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       5,
       1251.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       6,
@@ -1809,7 +1782,7 @@
     [
       7,
       1252.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       8,
@@ -1819,17 +1792,17 @@
     [
       9,
       1244.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       10,
       1239.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       11,
       1240.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       12,
@@ -1839,37 +1812,37 @@
     [
       13,
       1247.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       14,
       1255.5,
-      "oooee"
+      "ooeee"
     ],
     [
       15,
       1260.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       16,
       1269.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       17,
       1276.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       18,
       1280.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       19,
       1283.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       20,
@@ -1879,37 +1852,37 @@
     [
       21,
       1300.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       22,
       1308.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       23,
       1311.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       24,
       1315.6,
-      "oooee"
+      "ooeee"
     ],
     [
       25,
       1325,
-      "oeoee"
+      "oeeee"
     ],
     [
       26,
       1321.2,
-      "oooee"
+      "ooeee"
     ],
     [
       27,
       1276.3,
-      "oooee"
+      "ooeee"
     ],
     [
       28,
@@ -1919,17 +1892,17 @@
     [
       29,
       1115.3,
-      "oeeeo"
+      "eeeeo"
     ],
     [
       30,
       1061.5,
-      "ooooo"
+      "eoeoo"
     ],
     [
       31,
       1056.7,
-      "oeoee"
+      "eeeee"
     ],
     [
       32,
@@ -1944,7 +1917,7 @@
     [
       34,
       1128.7,
-      "oeoee"
+      "eeeee"
     ],
     [
       35,
@@ -1964,12 +1937,12 @@
     [
       38,
       1063.5,
-      "oeoee"
+      "eeeee"
     ],
     [
       39,
       1067,
-      "oeoee"
+      "eeeee"
     ],
     [
       40,
@@ -1984,37 +1957,37 @@
     [
       42,
       1089.9,
-      "oeeee"
+      "eeeee"
     ],
     [
       43,
       1091.7,
-      "oeoee"
+      "eeeee"
     ],
     [
       44,
       1092.3,
-      "oeoee"
+      "eeeee"
     ],
     [
       45,
       1092.4,
-      "oooee"
+      "eeeee"
     ],
     [
       46,
       1100.5,
-      "oeoee"
+      "eeeee"
     ],
     [
       47,
       1111.6,
-      "oeoee"
+      "eeeee"
     ],
     [
       48,
       1132.8,
-      "oeeee"
+      "eeeee"
     ],
     [
       49,
@@ -2029,7 +2002,7 @@
     [
       51,
       1225.1,
-      "oeoee"
+      "eeeee"
     ],
     [
       52,
@@ -2039,7 +2012,7 @@
     [
       53,
       1205.2,
-      "oeoee"
+      "eeeee"
     ],
     [
       54,
@@ -2054,12 +2027,12 @@
     [
       56,
       1150.8,
-      "oeoee"
+      "eeeee"
     ],
     [
       57,
       1157.5,
-      "oeoee"
+      "eeeee"
     ],
     [
       58,
@@ -2069,12 +2042,12 @@
     [
       59,
       1188.5,
-      "oeoee"
+      "eeeee"
     ],
     [
       60,
       1197.3,
-      "oeoee"
+      "eeeee"
     ],
     [
       61,
@@ -2109,7 +2082,7 @@
     [
       67,
       1260.4,
-      "oeoee"
+      "eeeee"
     ],
     [
       68,
@@ -2119,37 +2092,37 @@
     [
       69,
       1219.3,
-      "oeoee"
+      "eeeee"
     ],
     [
       70,
       1215.9,
-      "oeoee"
+      "eeeee"
     ],
     [
       71,
       1193.8,
-      "oeoee"
+      "eeeee"
     ],
     [
       72,
       1165.1,
-      "oeoee"
+      "eeeee"
     ],
     [
       73,
       1145.6,
-      "oeoee"
+      "eeeee"
     ],
     [
       74,
       1115.6,
-      "eeoee"
+      "eeeee"
     ],
     [
       75,
       1095.6,
-      "oeoee"
+      "eeeee"
     ],
     [
       76,
@@ -2159,12 +2132,12 @@
     [
       77,
       1071,
-      "oeoee"
+      "eeeee"
     ],
     [
       78,
       1053,
-      "oeoee"
+      "eeeee"
     ],
     [
       79,
@@ -2199,167 +2172,167 @@
     [
       85,
       1143.6,
-      "oeoee"
+      "eeeee"
     ],
     [
       86,
       1230.1,
-      "eeoee"
+      "eeeee"
     ],
     [
       87,
       1314.5,
-      "oooee"
+      "ooeee"
     ],
     [
       88,
       1371.1,
-      "oooee"
+      "ooeee"
     ],
     [
       89,
       1375.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       90,
       1357.1,
-      "oooee"
+      "ooeee"
     ],
     [
       91,
       1347.4,
-      "oooee"
+      "ooeee"
     ],
     [
       92,
       1333.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       93,
       1321.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       94,
       1310.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       95,
       1304.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       96,
       1299.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       97,
       1296.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       98,
       1291.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       99,
       1287.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       100,
       1281.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       101,
       1275.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       102,
       1266.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       103,
       1260.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       104,
       1255,
-      "oeoee"
+      "oeeee"
     ],
     [
       105,
       1252.9,
-      "oooee"
+      "ooeee"
     ],
     [
       106,
       1250.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       107,
       1250.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       108,
       1251.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       109,
       1255.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       110,
       1254.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       111,
       1253.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       112,
       1249,
-      "oeoee"
+      "oeeee"
     ],
     [
       113,
       1249.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       114,
       1249.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       115,
       1254.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       116,
       1257.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       117,
       1257.6,
-      "oooee"
+      "ooeee"
     ],
     [
       118,
@@ -2369,12 +2342,12 @@
     [
       119,
       1255.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       120,
       1248.4,
-      "oooee"
+      "ooeee"
     ],
     [
       121,
@@ -2389,17 +2362,17 @@
     [
       123,
       1246.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       124,
       1251.6,
-      "oooee"
+      "ooeee"
     ],
     [
       125,
       1244.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       126,
@@ -2409,7 +2382,7 @@
     [
       127,
       1224.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       128,
@@ -2429,12 +2402,12 @@
     [
       131,
       1244.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       132,
       1248.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       133,
@@ -2444,267 +2417,267 @@
     [
       134,
       1253.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       135,
       1260.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       136,
       1267.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       137,
       1275.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       138,
       1280.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       139,
       1283.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       140,
       1291.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       141,
       1300.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       142,
       1307,
-      "oeoee"
+      "oeeee"
     ],
     [
       143,
       1310.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       144,
       1306.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       145,
       1306.1,
-      "oooee"
+      "ooeee"
     ],
     [
       146,
       1300.6,
-      "oooee"
+      "ooeee"
     ],
     [
       147,
       1306.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       148,
       1319,
-      "oooee"
+      "ooeee"
     ],
     [
       149,
       1336.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       150,
       1352.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       151,
       1371.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       152,
       1376.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       153,
       1384.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       154,
       1390.4,
-      "oooee"
+      "ooeee"
     ],
     [
       155,
       1397,
-      "oooee"
+      "ooeee"
     ],
     [
       156,
       1400.3,
-      "oooee"
+      "ooeee"
     ],
     [
       157,
       1407.2,
-      "oooee"
+      "ooeee"
     ],
     [
       158,
       1411.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       159,
       1418.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       160,
       1421.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       161,
       1428.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       162,
       1434.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       163,
       1441.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       164,
       1449.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       165,
       1457.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       166,
       1463.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       167,
       1470.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       168,
       1476.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       169,
       1484.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       170,
       1491.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       171,
       1498.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       172,
       1505.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       173,
       1510.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       174,
       1515.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       175,
       1523.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       176,
       1531.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       177,
       1539.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       178,
       1547.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       179,
       1554.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       180,
       1561.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       181,
       1567,
-      "oeoee"
+      "oeeee"
     ],
     [
       182,
       1572.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       183,
       1579.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       184,
       1586.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       185,
       1591.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       186,
       1589,
-      "oeoee"
+      "oeeee"
     ],
     [
       187,
@@ -2714,17 +2687,17 @@
     [
       188,
       1588.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       189,
       1589.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       190,
       1589.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       191,
@@ -2734,218 +2707,224 @@
     [
       192,
       1572.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       193,
       1563.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       194,
       1555,
-      "oeoee"
+      "oeeee"
     ],
     [
       195,
       1547.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       196,
       1536.4,
-      "oooee"
+      "ooeee"
     ],
     [
       197,
       1526.1,
-      "oooee"
+      "ooeee"
     ],
     [
       198,
       1513.1,
-      "oooee"
+      "ooeee"
     ],
     [
       199,
       1499.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       200,
       1488.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       201,
       1479.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       202,
       1470.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       203,
       1463.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       204,
       1455.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       205,
       1447,
-      "oeoee"
+      "oeeee"
     ],
     [
       206,
       1437.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       207,
       1427.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       208,
       1419.1,
-      "oeoee"
+      "oeeee"
     ],
     [
       209,
       1412.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       210,
       1407.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       211,
       1403,
-      "oeoee"
+      "oeeee"
     ],
     [
       212,
       1396.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       213,
       1391.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       214,
       1382.1,
-      "oooee"
+      "ooeee"
     ],
     [
       215,
       1371.5,
-      "oooee"
+      "ooeee"
     ],
     [
       216,
       1362.4,
-      "oooee"
+      "ooeee"
     ],
     [
       217,
       1352.9,
-      "oooee"
+      "ooeee"
     ],
     [
       218,
       1342,
-      "oeoee"
+      "oeeee"
     ],
     [
       219,
       1329.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       220,
       1315.7,
-      "oeoee"
+      "oeeee"
     ],
     [
       221,
       1305.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       222,
       1296.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       223,
       1289.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       224,
       1281.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       225,
       1270.6,
-      "oeoee"
+      "oeeee"
     ],
     [
       226,
       1260.4,
-      "oeoee"
+      "oeeee"
     ],
     [
       227,
       1254.9,
-      "oeoee"
+      "oeeee"
     ],
     [
       228,
       1252.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       229,
       1254.2,
-      "oeoee"
+      "oeeee"
     ],
     [
       230,
       1255.8,
-      "oeoee"
+      "oeeee"
     ],
     [
       231,
       1250,
-      "oeoee"
+      "oeeee"
     ],
     [
       232,
       1242.3,
-      "oeoee"
+      "oeeee"
     ],
     [
       233,
       1234.5,
-      "oeoee"
+      "oeeee"
     ],
     [
       234,
       1263.8,
-      "oeoee"
+      "oeeee"
     ]
   ],
-  "analysisSeconds": 48.058
+  "video": {
+    "name": "feet_cropped.webm",
+    "width": 1080,
+    "height": 1690,
+    "duration": 7.866
+  },
+  "analysisSeconds": 70.057
 }

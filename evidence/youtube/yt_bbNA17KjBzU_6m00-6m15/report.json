@@ -1,0 +1,6075 @@
+{
+  "quality": {
+    "fatal": null,
+    "warnings": [
+      "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture, so only hip drive (a change of angle) is judged. Place the camera directly to your side, at about hip height."
+    ],
+    "poseCoverage": 1,
+    "barCoverage": 0.9599109131403119,
+    "sideViewRatio": 0.3043913646972855,
+    "floorTiltDeg": 20.290160425838756,
+    "side": "right",
+    "facing": 1,
+    "thighPx": 249.42361250731363,
+    "footPx": 116.35312214651339,
+    "delegate": "CPU",
+    "analysisFps": 30
+  },
+  "timings": {
+    "load_model_s": 1.1140999999940395,
+    "pose_and_bar_s": 72.28370000001789,
+    "process_s": 0.008199999988079071,
+    "mirror_check_s": 1.8021999999880791
+  },
+  "reps": [
+    {
+      "index": 1,
+      "start": 0,
+      "bottom": 1,
+      "end": 13,
+      "complete": false,
+      "bottomConfirmed": false,
+      "depthThighLengths": 0.5575417912502578,
+      "bottomTime": 0.05
+    },
+    {
+      "index": 2,
+      "start": 117,
+      "bottom": 147,
+      "end": 183,
+      "complete": true,
+      "bottomConfirmed": true,
+      "depthThighLengths": 1.2023377239411017,
+      "bottomTime": 4.916666666666667
+    },
+    {
+      "index": 3,
+      "start": 286,
+      "bottom": 312,
+      "end": 352,
+      "complete": true,
+      "bottomConfirmed": true,
+      "depthThighLengths": 1.1702534788585752,
+      "bottomTime": 10.416666666666666
+    }
+  ],
+  "metrics": {
+    "1": {
+      "hip_below_patella_top_pct": {
+        "value": null,
+        "unit": "% of thigh length",
+        "frame": 1,
+        "time": 0.05,
+        "uncertainty": 8,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "kneecap top",
+            "source": "derived"
+          }
+        ],
+        "note": "Positive = hip below the estimated top of the kneecap.",
+        "extra": {
+          "hip_below_knee_center_pct": -64.90699533547911,
+          "knee_top_y": 686.8516425263688,
+          "hip_x": 759.3387794494629,
+          "hip_y": 562.3718118667603,
+          "knee_x": 834.1436004638672,
+          "knee_y": 724.2651844024658
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "bar_midfoot_worst_offset_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 1,
+        "time": 0.05,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "bar_path_drift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 1,
+        "time": 0.05,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "back_angle_bottom_deg": {
+        "value": null,
+        "unit": "degrees above horizontal",
+        "frame": 1,
+        "time": 0.05,
+        "uncertainty": 24.057567173449865,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Torso line from hip to shoulder. Your thigh measured 28% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±12°.",
+        "extra": {
+          "thigh_short_fraction": 0.2849907285408532,
+          "hip_slide_uncertainty_deg": 12.25283999416456
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "early_ascent_back_angle_change_deg": {
+        "value": null,
+        "unit": "degrees of torso rise",
+        "frame": 6,
+        "time": 0.21666666666666667,
+        "uncertainty": 12.456401699747959,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Back angle 58° at the bottom → 50° once the hips had risen 30%.",
+        "extra": {
+          "angle_bottom": 57.959793366910326,
+          "angle_early_ascent": 50.19951026769721,
+          "bottom_frame": 1
+        },
+        "reason": "The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing."
+      },
+      "knee_ahead_of_toe_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 1,
+        "time": 0.05,
+        "uncertainty": 0.05317338626526886,
+        "inputs": [
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          }
+        ],
+        "note": "Knee joint centre relative to the toe tip (+ = knee in front).",
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "heel_lift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 4,
+        "time": 0.15,
+        "uncertainty": 0.041598508735177106,
+        "inputs": [
+          {
+            "name": "heel",
+            "source": "observed"
+          }
+        ],
+        "note": "Largest rise of the heel above its starting height during the rep.",
+        "reason": "The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing."
+      }
+    },
+    "2": {
+      "hip_below_patella_top_pct": {
+        "value": null,
+        "unit": "% of thigh length",
+        "frame": 147,
+        "time": 4.916666666666667,
+        "uncertainty": 8,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "kneecap top",
+            "source": "derived"
+          }
+        ],
+        "note": "Positive = hip below the estimated top of the kneecap.",
+        "extra": {
+          "hip_below_knee_center_pct": -9.840060981739736,
+          "knee_top_y": 710.329036426014,
+          "hip_x": 816.889956338065,
+          "hip_y": 723.1991427285332,
+          "knee_x": 893.5187884739469,
+          "knee_y": 747.742578302111
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "bar_midfoot_worst_offset_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 163,
+        "time": 5.45,
+        "uncertainty": 0.10827076772501062,
+        "inputs": [
+          {
+            "name": "bar (plate centre)",
+            "source": "detected"
+          },
+          {
+            "name": "bar end (camera angle)",
+            "source": "detected"
+          },
+          {
+            "name": "heel",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          },
+          {
+            "name": "midfoot",
+            "source": "derived"
+          }
+        ],
+        "note": "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The camera was a little off square to the bar (bar end 28 px from the plate centre), so the plate position was moved 0.27 foot lengths toward the heels to the plane of the feet; ±0.09 of the uncertainty is for that correction.",
+        "extra": {
+          "offset_at_bottom_fl": 2.0481970577906323,
+          "midfoot_x": 787.3715918404715,
+          "bar_end_dx_px": 28,
+          "bar_end_frames": 58,
+          "perspective_shift_px": -31.9,
+          "perspective_uncertainty_fl": 0.09113846055537415,
+          "measurement_uncertainty_fl": 0.058449466647350276
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "bar_path_drift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 163,
+        "time": 5.45,
+        "uncertainty": 0.089591620840924,
+        "inputs": [
+          {
+            "name": "bar (plate centre)",
+            "source": "detected"
+          },
+          {
+            "name": "bar end (camera angle)",
+            "source": "detected"
+          }
+        ],
+        "note": "Total side-to-side travel of the bar during the rep, in the plane of your feet (the plate's path corrected for the camera's angle to the bar, frame by frame; ±0.03 of the uncertainty is for that correction).",
+        "extra": {
+          "plate_travel_fl": 0.2566080076437174,
+          "correction_uncertainty_fl": 0.034807832615786606,
+          "noise_uncertainty_fl": 0.08255345730794846
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "back_angle_bottom_deg": {
+        "value": null,
+        "unit": "degrees above horizontal",
+        "frame": 147,
+        "time": 4.916666666666667,
+        "uncertainty": 36.99370657980542,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Torso line from hip to shoulder. Your thigh measured 68% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±31°.",
+        "extra": {
+          "thigh_short_fraction": 0.6774026504869697,
+          "hip_slide_uncertainty_deg": 30.5158151685133
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "early_ascent_back_angle_change_deg": {
+        "value": -8.874327708893325,
+        "unit": "degrees of torso rise",
+        "frame": 159,
+        "time": 5.316666666666666,
+        "uncertainty": 11.373258853392358,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Back angle 63° at the bottom → 54° once the hips had risen 30%.",
+        "extra": {
+          "angle_bottom": 62.610443062667144,
+          "angle_early_ascent": 53.73611535377382,
+          "bottom_frame": 147
+        }
+      },
+      "knee_ahead_of_toe_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 147,
+        "time": 4.916666666666667,
+        "uncertainty": 0.05233742583589567,
+        "inputs": [
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          }
+        ],
+        "note": "Knee joint centre relative to the toe tip (+ = knee in front).",
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "heel_lift_fl": {
+        "value": 0.16677331524961772,
+        "unit": "foot lengths",
+        "frame": 152,
+        "time": 5.083333333333333,
+        "uncertainty": 0.04,
+        "inputs": [
+          {
+            "name": "heel",
+            "source": "observed"
+          }
+        ],
+        "note": "Largest rise of the heel above its starting height during the rep."
+      }
+    },
+    "3": {
+      "hip_below_patella_top_pct": {
+        "value": null,
+        "unit": "% of thigh length",
+        "frame": 312,
+        "time": 10.416666666666666,
+        "uncertainty": 8,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "kneecap top",
+            "source": "derived"
+          }
+        ],
+        "note": "Positive = hip below the estimated top of the kneecap.",
+        "extra": {
+          "hip_below_knee_center_pct": -14.18201754383269,
+          "knee_top_y": 713.1563330236309,
+          "hip_x": 804.8444393702915,
+          "hip_y": 715.1965744154794,
+          "knee_x": 868.987443106515,
+          "knee_y": 750.5698748997279
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "bar_midfoot_worst_offset_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 326,
+        "time": 10.883333333333333,
+        "uncertainty": 0.14412002943739155,
+        "inputs": [
+          {
+            "name": "bar (plate centre)",
+            "source": "detected"
+          },
+          {
+            "name": "bar end (camera angle)",
+            "source": "detected"
+          },
+          {
+            "name": "heel",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          },
+          {
+            "name": "midfoot",
+            "source": "derived"
+          }
+        ],
+        "note": "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The camera was a little off square to the bar (bar end 33 px from the plate centre), so the plate position was moved 0.41 foot lengths toward the heels to the plane of the feet; ±0.13 of the uncertainty is for that correction.",
+        "extra": {
+          "offset_at_bottom_fl": 1.9718805799314154,
+          "midfoot_x": 789.0012523106166,
+          "bar_end_dx_px": 33,
+          "bar_end_frames": 54,
+          "perspective_shift_px": -47.85,
+          "perspective_uncertainty_fl": 0.13174108498368187,
+          "measurement_uncertainty_fl": 0.05843688400622438
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "bar_path_drift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 326,
+        "time": 10.883333333333333,
+        "uncertainty": 0.08339065582981132,
+        "inputs": [
+          {
+            "name": "bar (plate centre)",
+            "source": "detected"
+          },
+          {
+            "name": "bar end (camera angle)",
+            "source": "detected"
+          }
+        ],
+        "note": "Total side-to-side travel of the bar during the rep, in the plane of your feet (the plate's path corrected for the camera's angle to the bar, frame by frame; ±0.01 of the uncertainty is for that correction).",
+        "extra": {
+          "plate_travel_fl": 0.2873027454001418,
+          "correction_uncertainty_fl": 0.011786779298467347,
+          "noise_uncertainty_fl": 0.08255345730794846
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "back_angle_bottom_deg": {
+        "value": null,
+        "unit": "degrees above horizontal",
+        "frame": 312,
+        "time": 10.416666666666666,
+        "uncertainty": 40.17399993278076,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Torso line from hip to shoulder. Your thigh measured 71% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±34°.",
+        "extra": {
+          "thigh_short_fraction": 0.7063220147459637,
+          "hip_slide_uncertainty_deg": 34.30468056674384
+        },
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "early_ascent_back_angle_change_deg": {
+        "value": -5.640603479820754,
+        "unit": "degrees of torso rise",
+        "frame": 328,
+        "time": 10.95,
+        "uncertainty": 12.414389948144763,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Back angle 60° at the bottom → 55° once the hips had risen 30%.",
+        "extra": {
+          "angle_bottom": 60.17261851948412,
+          "angle_early_ascent": 54.532015039663364,
+          "bottom_frame": 312
+        }
+      },
+      "knee_ahead_of_toe_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 312,
+        "time": 10.416666666666666,
+        "uncertainty": 0.052293988742208884,
+        "inputs": [
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          }
+        ],
+        "note": "Knee joint centre relative to the toe tip (+ = knee in front).",
+        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
+      },
+      "heel_lift_fl": {
+        "value": 0.17403086951404004,
+        "unit": "foot lengths",
+        "frame": 306,
+        "time": 10.216666666666667,
+        "uncertainty": 0.04,
+        "inputs": [
+          {
+            "name": "heel",
+            "source": "observed"
+          }
+        ],
+        "note": "Largest rise of the heel above its starting height during the rep."
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "r1-depth",
+      "rep": 1,
+      "criterion": "depth",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 8,
+      "unit": "% of thigh length",
+      "time": 0.05,
+      "frame": 1,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "kneecap top",
+          "source": "derived"
+        }
+      ],
+      "standard": "greater than 0 % of thigh length (from the document)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "Depth was too close to the line (or the hip/knee points were not clearly visible) to call it either way from this video.",
+      "notes": [
+        "This rep was cut off by the start or end of the video.",
+        "Positive = hip below the estimated top of the kneecap."
+      ],
+      "pages": [
+        2,
+        15,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "r1-bar_over_midfoot",
+      "rep": 1,
+      "criterion": "bar_over_midfoot",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 0.05,
+      "frame": 1,
+      "inputs": [],
+      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
+      "notes": [
+        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load.",
+        "This rep was cut off by the start or end of the video."
+      ],
+      "pages": [
+        8,
+        8,
+        11,
+        32
+      ]
+    },
+    {
+      "id": "r1-bar_path_vertical",
+      "rep": 1,
+      "criterion": "bar_path_vertical",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 0.05,
+      "frame": 1,
+      "inputs": [],
+      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
+      "notes": [
+        "This rep was cut off by the start or end of the video."
+      ],
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "r1-back_angle",
+      "rep": 1,
+      "criterion": "back_angle",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 24.057567173449865,
+      "unit": "degrees above horizontal",
+      "time": 0.05,
+      "frame": 1,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The hip or upper-back point was not visible enough at the bottom to measure the back angle.",
+      "notes": [
+        "This rep was cut off by the start or end of the video.",
+        "Torso line from hip to shoulder. Your thigh measured 28% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±12°."
+      ],
+      "pages": [
+        11,
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r1-knee_position",
+      "rep": 1,
+      "criterion": "knee_position",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.05317338626526886,
+      "unit": "foot lengths",
+      "time": 0.05,
+      "frame": 1,
+      "inputs": [
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        }
+      ],
+      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The knee or toe points were not clear enough at the bottom to measure this.",
+      "notes": [
+        "This rep was cut off by the start or end of the video.",
+        "Knee joint centre relative to the toe tip (+ = knee in front)."
+      ],
+      "pages": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "r1-hip_drive",
+      "rep": 1,
+      "criterion": "hip_drive",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 12.456401699747959,
+      "unit": "degrees of torso rise",
+      "time": 0.21666666666666667,
+      "frame": 6,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
+      "explanation": "The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing.",
+      "feedback": "The torso line was not tracked clearly enough during the ascent to judge hip drive.",
+      "notes": [
+        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
+        "Indirect (proxy) measurement.",
+        "This rep was cut off by the start or end of the video.",
+        "Back angle 58° at the bottom → 50° once the hips had risen 30%."
+      ],
+      "pages": [
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r2-depth",
+      "rep": 2,
+      "criterion": "depth",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 8,
+      "unit": "% of thigh length",
+      "time": 4.916666666666667,
+      "frame": 147,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "kneecap top",
+          "source": "derived"
+        }
+      ],
+      "standard": "greater than 0 % of thigh length (from the document)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "Depth was too close to the line (or the hip/knee points were not clearly visible) to call it either way from this video.",
+      "notes": [
+        "Positive = hip below the estimated top of the kneecap."
+      ],
+      "pages": [
+        2,
+        15,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "r2-bar_over_midfoot",
+      "rep": 2,
+      "criterion": "bar_over_midfoot",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.10827076772501062,
+      "unit": "foot lengths",
+      "time": 5.45,
+      "frame": 163,
+      "inputs": [
+        {
+          "name": "bar (plate centre)",
+          "source": "detected"
+        },
+        {
+          "name": "bar end (camera angle)",
+          "source": "detected"
+        },
+        {
+          "name": "heel",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        },
+        {
+          "name": "midfoot",
+          "source": "derived"
+        }
+      ],
+      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
+      "notes": [
+        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load.",
+        "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The camera was a little off square to the bar (bar end 28 px from the plate centre), so the plate position was moved 0.27 foot lengths toward the heels to the plane of the feet; ±0.09 of the uncertainty is for that correction."
+      ],
+      "pages": [
+        8,
+        8,
+        11,
+        32
+      ]
+    },
+    {
+      "id": "r2-bar_path_vertical",
+      "rep": 2,
+      "criterion": "bar_path_vertical",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.089591620840924,
+      "unit": "foot lengths",
+      "time": 5.45,
+      "frame": 163,
+      "inputs": [
+        {
+          "name": "bar (plate centre)",
+          "source": "detected"
+        },
+        {
+          "name": "bar end (camera angle)",
+          "source": "detected"
+        }
+      ],
+      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
+      "notes": [
+        "Total side-to-side travel of the bar during the rep, in the plane of your feet (the plate's path corrected for the camera's angle to the bar, frame by frame; ±0.03 of the uncertainty is for that correction)."
+      ],
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "r2-back_angle",
+      "rep": 2,
+      "criterion": "back_angle",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 36.99370657980542,
+      "unit": "degrees above horizontal",
+      "time": 4.916666666666667,
+      "frame": 147,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The hip or upper-back point was not visible enough at the bottom to measure the back angle.",
+      "notes": [
+        "Torso line from hip to shoulder. Your thigh measured 68% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±31°."
+      ],
+      "pages": [
+        11,
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r2-knee_position",
+      "rep": 2,
+      "criterion": "knee_position",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.05233742583589567,
+      "unit": "foot lengths",
+      "time": 4.916666666666667,
+      "frame": 147,
+      "inputs": [
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        }
+      ],
+      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The knee or toe points were not clear enough at the bottom to measure this.",
+      "notes": [
+        "Knee joint centre relative to the toe tip (+ = knee in front)."
+      ],
+      "pages": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "r2-hip_drive",
+      "rep": 2,
+      "criterion": "hip_drive",
+      "result": "meets",
+      "value": -8.874327708893325,
+      "uncertainty": 11.373258853392358,
+      "unit": "degrees of torso rise",
+      "time": 5.316666666666666,
+      "frame": 159,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
+      "explanation": "Measured -8.9 ± 11 degrees the torso rises in the first third of the ascent at 5.32 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule).",
+      "feedback": "Your back angle held as you came out of the bottom, consistent with driving the hips up rather than lifting the chest.",
+      "notes": [
+        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
+        "Indirect (proxy) measurement.",
+        "Back angle 63° at the bottom → 54° once the hips had risen 30%."
+      ],
+      "pages": [
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r3-depth",
+      "rep": 3,
+      "criterion": "depth",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 8,
+      "unit": "% of thigh length",
+      "time": 10.416666666666666,
+      "frame": 312,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "kneecap top",
+          "source": "derived"
+        }
+      ],
+      "standard": "greater than 0 % of thigh length (from the document)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "Depth was too close to the line (or the hip/knee points were not clearly visible) to call it either way from this video.",
+      "notes": [
+        "Positive = hip below the estimated top of the kneecap."
+      ],
+      "pages": [
+        2,
+        15,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "r3-bar_over_midfoot",
+      "rep": 3,
+      "criterion": "bar_over_midfoot",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.14412002943739155,
+      "unit": "foot lengths",
+      "time": 10.883333333333333,
+      "frame": 326,
+      "inputs": [
+        {
+          "name": "bar (plate centre)",
+          "source": "detected"
+        },
+        {
+          "name": "bar end (camera angle)",
+          "source": "detected"
+        },
+        {
+          "name": "heel",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        },
+        {
+          "name": "midfoot",
+          "source": "derived"
+        }
+      ],
+      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
+      "notes": [
+        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load.",
+        "Largest horizontal distance between the bar and the midfoot during the rep (+ = toward the toes). The camera was a little off square to the bar (bar end 33 px from the plate centre), so the plate position was moved 0.41 foot lengths toward the heels to the plane of the feet; ±0.13 of the uncertainty is for that correction."
+      ],
+      "pages": [
+        8,
+        8,
+        11,
+        32
+      ]
+    },
+    {
+      "id": "r3-bar_path_vertical",
+      "rep": 3,
+      "criterion": "bar_path_vertical",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.08339065582981132,
+      "unit": "foot lengths",
+      "time": 10.883333333333333,
+      "frame": 326,
+      "inputs": [
+        {
+          "name": "bar (plate centre)",
+          "source": "detected"
+        },
+        {
+          "name": "bar end (camera angle)",
+          "source": "detected"
+        }
+      ],
+      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
+      "notes": [
+        "Total side-to-side travel of the bar during the rep, in the plane of your feet (the plate's path corrected for the camera's angle to the bar, frame by frame; ±0.01 of the uncertainty is for that correction)."
+      ],
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "r3-back_angle",
+      "rep": 3,
+      "criterion": "back_angle",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 40.17399993278076,
+      "unit": "degrees above horizontal",
+      "time": 10.416666666666666,
+      "frame": 312,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The hip or upper-back point was not visible enough at the bottom to measure the back angle.",
+      "notes": [
+        "Torso line from hip to shoulder. Your thigh measured 71% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±34°."
+      ],
+      "pages": [
+        11,
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r3-knee_position",
+      "rep": 3,
+      "criterion": "knee_position",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0.052293988742208884,
+      "unit": "foot lengths",
+      "time": 10.416666666666666,
+      "frame": 312,
+      "inputs": [
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        }
+      ],
+      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
+      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
+      "feedback": "The knee or toe points were not clear enough at the bottom to measure this.",
+      "notes": [
+        "Knee joint centre relative to the toe tip (+ = knee in front)."
+      ],
+      "pages": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "r3-hip_drive",
+      "rep": 3,
+      "criterion": "hip_drive",
+      "result": "meets",
+      "value": -5.640603479820754,
+      "uncertainty": 12.414389948144763,
+      "unit": "degrees of torso rise",
+      "time": 10.95,
+      "frame": 328,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
+      "explanation": "Measured -5.6 ± 12 degrees the torso rises in the first third of the ascent at 10.95 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule).",
+      "feedback": "Your back angle held as you came out of the bottom, consistent with driving the hips up rather than lifting the chest.",
+      "notes": [
+        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
+        "Indirect (proxy) measurement.",
+        "Back angle 60° at the bottom → 55° once the hips had risen 30%."
+      ],
+      "pages": [
+        22,
+        32,
+        35
+      ]
+    }
+  ],
+  "coach": {
+    "status": "off",
+    "reason": "turned off in settings"
+  },
+  "bar": [
+    [
+      0,
+      null
+    ],
+    [
+      1,
+      null
+    ],
+    [
+      2,
+      null
+    ],
+    [
+      3,
+      null
+    ],
+    [
+      4,
+      null
+    ],
+    [
+      5,
+      null
+    ],
+    [
+      6,
+      null
+    ],
+    [
+      7,
+      null
+    ],
+    [
+      8,
+      null
+    ],
+    [
+      9,
+      null
+    ],
+    [
+      10,
+      null
+    ],
+    [
+      11,
+      null
+    ],
+    [
+      12,
+      null
+    ],
+    [
+      13,
+      null
+    ],
+    [
+      14,
+      null
+    ],
+    [
+      15,
+      null
+    ],
+    [
+      16,
+      null
+    ],
+    [
+      17,
+      null
+    ],
+    [
+      18,
+      1023,
+      120,
+      "detected"
+    ],
+    [
+      19,
+      1023,
+      117,
+      "detected"
+    ],
+    [
+      20,
+      1023.8,
+      117.8,
+      "detected"
+    ],
+    [
+      21,
+      1020.1,
+      118.4,
+      "detected"
+    ],
+    [
+      22,
+      1018,
+      120.7,
+      "detected"
+    ],
+    [
+      23,
+      1016.4,
+      122.4,
+      "detected"
+    ],
+    [
+      24,
+      1014.3,
+      122.1,
+      "detected"
+    ],
+    [
+      25,
+      1020.4,
+      126,
+      "detected"
+    ],
+    [
+      26,
+      1020.4,
+      124.3,
+      "detected"
+    ],
+    [
+      27,
+      1020.9,
+      127.1,
+      "detected"
+    ],
+    [
+      28,
+      1026.4,
+      132,
+      "detected"
+    ],
+    [
+      29,
+      1025.4,
+      132,
+      "detected"
+    ],
+    [
+      30,
+      1016.4,
+      125.7,
+      "detected"
+    ],
+    [
+      31,
+      1019.9,
+      127,
+      "detected"
+    ],
+    [
+      32,
+      1015.3,
+      124.3,
+      "detected"
+    ],
+    [
+      33,
+      1008.1,
+      123.4,
+      "detected"
+    ],
+    [
+      34,
+      1014,
+      129.4,
+      "detected"
+    ],
+    [
+      35,
+      1018.4,
+      133.7,
+      "detected"
+    ],
+    [
+      36,
+      1015.3,
+      131.6,
+      "detected"
+    ],
+    [
+      37,
+      1014.9,
+      128.7,
+      "detected"
+    ],
+    [
+      38,
+      1017.1,
+      128.1,
+      "detected"
+    ],
+    [
+      39,
+      1011.9,
+      124.6,
+      "detected"
+    ],
+    [
+      40,
+      1009.3,
+      124.3,
+      "detected"
+    ],
+    [
+      41,
+      1016,
+      131.1,
+      "detected"
+    ],
+    [
+      42,
+      1017,
+      132.7,
+      "detected"
+    ],
+    [
+      43,
+      1015.6,
+      129.4,
+      "detected"
+    ],
+    [
+      44,
+      1016.4,
+      125.1,
+      "detected"
+    ],
+    [
+      45,
+      1016,
+      127.3,
+      "detected"
+    ],
+    [
+      46,
+      1006.3,
+      124.3,
+      "detected"
+    ],
+    [
+      47,
+      1011.6,
+      130.6,
+      "detected"
+    ],
+    [
+      48,
+      1014.9,
+      130.9,
+      "detected"
+    ],
+    [
+      49,
+      1023.7,
+      133.3,
+      "detected"
+    ],
+    [
+      50,
+      1027.7,
+      129.1,
+      "detected"
+    ],
+    [
+      51,
+      1028,
+      130.3,
+      "detected"
+    ],
+    [
+      52,
+      1016.9,
+      124.9,
+      "detected"
+    ],
+    [
+      53,
+      1010.1,
+      123.1,
+      "detected"
+    ],
+    [
+      54,
+      1001.4,
+      118.7,
+      "detected"
+    ],
+    [
+      55,
+      1000.3,
+      119.7,
+      "detected"
+    ],
+    [
+      56,
+      999.4,
+      118.3,
+      "detected"
+    ],
+    [
+      57,
+      1003.3,
+      120.6,
+      "detected"
+    ],
+    [
+      58,
+      1010.1,
+      126.7,
+      "detected"
+    ],
+    [
+      59,
+      1021.6,
+      131.9,
+      "detected"
+    ],
+    [
+      60,
+      1030.1,
+      137.6,
+      "detected"
+    ],
+    [
+      61,
+      1035,
+      143.9,
+      "detected"
+    ],
+    [
+      62,
+      1029.4,
+      140.4,
+      "detected"
+    ],
+    [
+      63,
+      1022.1,
+      135,
+      "detected"
+    ],
+    [
+      64,
+      1011.4,
+      126.3,
+      "detected"
+    ],
+    [
+      65,
+      1009.6,
+      125.3,
+      "detected"
+    ],
+    [
+      66,
+      1004.9,
+      125,
+      "detected"
+    ],
+    [
+      67,
+      1014.4,
+      127.6,
+      "detected"
+    ],
+    [
+      68,
+      1020.1,
+      125.9,
+      "detected"
+    ],
+    [
+      69,
+      1027.3,
+      125.6,
+      "detected"
+    ],
+    [
+      70,
+      1034.9,
+      126.7,
+      "detected"
+    ],
+    [
+      71,
+      1033.6,
+      130.9,
+      "detected"
+    ],
+    [
+      72,
+      1028.1,
+      134.9,
+      "detected"
+    ],
+    [
+      73,
+      1029.1,
+      134.6,
+      "detected"
+    ],
+    [
+      74,
+      1021.4,
+      129,
+      "detected"
+    ],
+    [
+      75,
+      1021.9,
+      131,
+      "detected"
+    ],
+    [
+      76,
+      1029.3,
+      132.4,
+      "detected"
+    ],
+    [
+      77,
+      1020,
+      125.4,
+      "detected"
+    ],
+    [
+      78,
+      1025.6,
+      125.9,
+      "detected"
+    ],
+    [
+      79,
+      1027.1,
+      123.4,
+      "detected"
+    ],
+    [
+      80,
+      1021.3,
+      119.1,
+      "detected"
+    ],
+    [
+      81,
+      1026,
+      120.1,
+      "detected"
+    ],
+    [
+      82,
+      1029.3,
+      121.1,
+      "detected"
+    ],
+    [
+      83,
+      1025.7,
+      123.7,
+      "detected"
+    ],
+    [
+      84,
+      1032.7,
+      130,
+      "detected"
+    ],
+    [
+      85,
+      1034.6,
+      135.4,
+      "detected"
+    ],
+    [
+      86,
+      1032.7,
+      139.1,
+      "detected"
+    ],
+    [
+      87,
+      1035.7,
+      138.7,
+      "detected"
+    ],
+    [
+      88,
+      1034.1,
+      136.9,
+      "detected"
+    ],
+    [
+      89,
+      1034,
+      135,
+      "detected"
+    ],
+    [
+      90,
+      1034.1,
+      133.1,
+      "detected"
+    ],
+    [
+      91,
+      1034.9,
+      131.6,
+      "detected"
+    ],
+    [
+      92,
+      1035.1,
+      131.9,
+      "detected"
+    ],
+    [
+      93,
+      1034,
+      133,
+      "detected"
+    ],
+    [
+      94,
+      1033,
+      134,
+      "detected"
+    ],
+    [
+      95,
+      1032.1,
+      134.9,
+      "detected"
+    ],
+    [
+      96,
+      1031.7,
+      135.3,
+      "detected"
+    ],
+    [
+      97,
+      1032,
+      135,
+      "detected"
+    ],
+    [
+      98,
+      1031.7,
+      135.3,
+      "detected"
+    ],
+    [
+      99,
+      1032.1,
+      134.9,
+      "detected"
+    ],
+    [
+      100,
+      1033,
+      134,
+      "detected"
+    ],
+    [
+      101,
+      1034.3,
+      133,
+      "detected"
+    ],
+    [
+      102,
+      1034.1,
+      132.1,
+      "detected"
+    ],
+    [
+      103,
+      1035.1,
+      131.4,
+      "detected"
+    ],
+    [
+      104,
+      1034.7,
+      132.1,
+      "detected"
+    ],
+    [
+      105,
+      1034.1,
+      133,
+      "detected"
+    ],
+    [
+      106,
+      1032.9,
+      134.3,
+      "detected"
+    ],
+    [
+      107,
+      1033.7,
+      134.7,
+      "detected"
+    ],
+    [
+      108,
+      1032.6,
+      134.3,
+      "detected"
+    ],
+    [
+      109,
+      1034.3,
+      133,
+      "detected"
+    ],
+    [
+      110,
+      1036.6,
+      132.1,
+      "detected"
+    ],
+    [
+      111,
+      1035.3,
+      130.3,
+      "detected"
+    ],
+    [
+      112,
+      1034.4,
+      131.9,
+      "detected"
+    ],
+    [
+      113,
+      1036.7,
+      136.6,
+      "detected"
+    ],
+    [
+      114,
+      1038.4,
+      145.4,
+      "detected"
+    ],
+    [
+      115,
+      1041.9,
+      154.7,
+      "detected"
+    ],
+    [
+      116,
+      1044.9,
+      161,
+      "detected"
+    ],
+    [
+      117,
+      1043,
+      167.7,
+      "detected"
+    ],
+    [
+      118,
+      1042.4,
+      176.6,
+      "detected"
+    ],
+    [
+      119,
+      1042,
+      190.6,
+      "detected"
+    ],
+    [
+      120,
+      1040.9,
+      205.6,
+      "detected"
+    ],
+    [
+      121,
+      1041.7,
+      216,
+      "detected"
+    ],
+    [
+      122,
+      1045,
+      224.4,
+      "detected"
+    ],
+    [
+      123,
+      1048,
+      238,
+      "detected"
+    ],
+    [
+      124,
+      1052.9,
+      252.9,
+      "detected"
+    ],
+    [
+      125,
+      1056.9,
+      267,
+      "detected"
+    ],
+    [
+      126,
+      1057.3,
+      276.7,
+      "detected"
+    ],
+    [
+      127,
+      1057.3,
+      286.3,
+      "detected"
+    ],
+    [
+      128,
+      1058.7,
+      299.9,
+      "detected"
+    ],
+    [
+      129,
+      1059.1,
+      319.9,
+      "detected"
+    ],
+    [
+      130,
+      1060.9,
+      337.7,
+      "detected"
+    ],
+    [
+      131,
+      1061.4,
+      348.9,
+      "detected"
+    ],
+    [
+      132,
+      1061,
+      361.3,
+      "detected"
+    ],
+    [
+      133,
+      1062.9,
+      375.9,
+      "detected"
+    ],
+    [
+      134,
+      1064.9,
+      395.1,
+      "detected"
+    ],
+    [
+      135,
+      1065.9,
+      414.7,
+      "detected"
+    ],
+    [
+      136,
+      1068.1,
+      424.9,
+      "detected"
+    ],
+    [
+      137,
+      1067.3,
+      434.4,
+      "detected"
+    ],
+    [
+      138,
+      1066.3,
+      447.6,
+      "detected"
+    ],
+    [
+      139,
+      1068.1,
+      460.6,
+      "detected"
+    ],
+    [
+      140,
+      1068.4,
+      475.9,
+      "detected"
+    ],
+    [
+      141,
+      1068.7,
+      486.3,
+      "detected"
+    ],
+    [
+      142,
+      1070,
+      492.9,
+      "detected"
+    ],
+    [
+      143,
+      1069.7,
+      501.7,
+      "detected"
+    ],
+    [
+      144,
+      1068.4,
+      509.3,
+      "detected"
+    ],
+    [
+      145,
+      1067.1,
+      515.1,
+      "detected"
+    ],
+    [
+      146,
+      1065.6,
+      518,
+      "detected"
+    ],
+    [
+      147,
+      1066.3,
+      515.7,
+      "detected"
+    ],
+    [
+      148,
+      1068,
+      511.4,
+      "detected"
+    ],
+    [
+      149,
+      1069.7,
+      503.7,
+      "detected"
+    ],
+    [
+      150,
+      1069.9,
+      496.3,
+      "detected"
+    ],
+    [
+      151,
+      1069.4,
+      489.4,
+      "detected"
+    ],
+    [
+      152,
+      1069.1,
+      481.7,
+      "detected"
+    ],
+    [
+      153,
+      1070,
+      472.6,
+      "detected"
+    ],
+    [
+      154,
+      1070.7,
+      461.1,
+      "detected"
+    ],
+    [
+      155,
+      1069.7,
+      450.7,
+      "detected"
+    ],
+    [
+      156,
+      1070.1,
+      444.1,
+      "detected"
+    ],
+    [
+      157,
+      1069.7,
+      436,
+      "detected"
+    ],
+    [
+      158,
+      1068.4,
+      427.1,
+      "detected"
+    ],
+    [
+      159,
+      1067.9,
+      416,
+      "detected"
+    ],
+    [
+      160,
+      1067.3,
+      405.3,
+      "detected"
+    ],
+    [
+      161,
+      1066,
+      399,
+      "detected"
+    ],
+    [
+      162,
+      1066.9,
+      395,
+      "detected"
+    ],
+    [
+      163,
+      1066.6,
+      387.6,
+      "detected"
+    ],
+    [
+      164,
+      1065,
+      380.1,
+      "detected"
+    ],
+    [
+      165,
+      1063.7,
+      372.4,
+      "detected"
+    ],
+    [
+      166,
+      1063,
+      368.1,
+      "detected"
+    ],
+    [
+      167,
+      1062.4,
+      362.7,
+      "detected"
+    ],
+    [
+      168,
+      1061.6,
+      356.3,
+      "detected"
+    ],
+    [
+      169,
+      1061,
+      345.9,
+      "detected"
+    ],
+    [
+      170,
+      1060,
+      336.1,
+      "detected"
+    ],
+    [
+      171,
+      1059.1,
+      329.9,
+      "detected"
+    ],
+    [
+      172,
+      1059,
+      323.6,
+      "detected"
+    ],
+    [
+      173,
+      1058.9,
+      315,
+      "detected"
+    ],
+    [
+      174,
+      1058,
+      303.9,
+      "detected"
+    ],
+    [
+      175,
+      1057,
+      292.6,
+      "detected"
+    ],
+    [
+      176,
+      1056.7,
+      286.9,
+      "detected"
+    ],
+    [
+      177,
+      1056,
+      279,
+      "detected"
+    ],
+    [
+      178,
+      1053.7,
+      269.4,
+      "detected"
+    ],
+    [
+      179,
+      1050,
+      255.9,
+      "detected"
+    ],
+    [
+      180,
+      1046.3,
+      244,
+      "detected"
+    ],
+    [
+      181,
+      1043.7,
+      236.3,
+      "detected"
+    ],
+    [
+      182,
+      1042.9,
+      226.3,
+      "detected"
+    ],
+    [
+      183,
+      1044.3,
+      204.3,
+      "detected"
+    ],
+    [
+      184,
+      1046,
+      179.3,
+      "detected"
+    ],
+    [
+      185,
+      1048,
+      155,
+      "detected"
+    ],
+    [
+      186,
+      1050.3,
+      140.6,
+      "detected"
+    ],
+    [
+      187,
+      1050.3,
+      134.1,
+      "detected"
+    ],
+    [
+      188,
+      1048,
+      130.3,
+      "detected"
+    ],
+    [
+      189,
+      1046,
+      127,
+      "detected"
+    ],
+    [
+      190,
+      1044.3,
+      124.4,
+      "detected"
+    ],
+    [
+      191,
+      1044,
+      125.4,
+      "detected"
+    ],
+    [
+      192,
+      1043.1,
+      130.6,
+      "detected"
+    ],
+    [
+      193,
+      1042.9,
+      133.1,
+      "detected"
+    ],
+    [
+      194,
+      1041.7,
+      136.9,
+      "detected"
+    ],
+    [
+      195,
+      1040,
+      141.9,
+      "detected"
+    ],
+    [
+      196,
+      1038.4,
+      143.3,
+      "detected"
+    ],
+    [
+      197,
+      1042,
+      138.3,
+      "detected"
+    ],
+    [
+      198,
+      1039.9,
+      135.9,
+      "detected"
+    ],
+    [
+      199,
+      1041.7,
+      130.1,
+      "detected"
+    ],
+    [
+      200,
+      1044.7,
+      125.6,
+      "detected"
+    ],
+    [
+      201,
+      1045.6,
+      126.1,
+      "detected"
+    ],
+    [
+      202,
+      1044.6,
+      131.6,
+      "detected"
+    ],
+    [
+      203,
+      1044.3,
+      136.7,
+      "detected"
+    ],
+    [
+      204,
+      1038.6,
+      143.3,
+      "detected"
+    ],
+    [
+      205,
+      1036.6,
+      146.4,
+      "detected"
+    ],
+    [
+      206,
+      1036.1,
+      147.1,
+      "detected"
+    ],
+    [
+      207,
+      1037.4,
+      143.7,
+      "detected"
+    ],
+    [
+      208,
+      1037.4,
+      143,
+      "detected"
+    ],
+    [
+      209,
+      1037.4,
+      141.4,
+      "detected"
+    ],
+    [
+      210,
+      1038.4,
+      138.9,
+      "detected"
+    ],
+    [
+      211,
+      1040.1,
+      135.6,
+      "detected"
+    ],
+    [
+      212,
+      1039.7,
+      137.3,
+      "detected"
+    ],
+    [
+      213,
+      1040.1,
+      137.4,
+      "detected"
+    ],
+    [
+      214,
+      1041.7,
+      137.3,
+      "detected"
+    ],
+    [
+      215,
+      1041.4,
+      138.3,
+      "detected"
+    ],
+    [
+      216,
+      1039,
+      140.7,
+      "detected"
+    ],
+    [
+      217,
+      1037,
+      141.7,
+      "detected"
+    ],
+    [
+      218,
+      1035.1,
+      144.1,
+      "detected"
+    ],
+    [
+      219,
+      1036,
+      142.9,
+      "detected"
+    ],
+    [
+      220,
+      1040.6,
+      137.4,
+      "detected"
+    ],
+    [
+      221,
+      1042.4,
+      134.6,
+      "detected"
+    ],
+    [
+      222,
+      1042.1,
+      134,
+      "detected"
+    ],
+    [
+      223,
+      1041.4,
+      134.3,
+      "detected"
+    ],
+    [
+      224,
+      1040.7,
+      135.3,
+      "detected"
+    ],
+    [
+      225,
+      1041,
+      135,
+      "detected"
+    ],
+    [
+      226,
+      1041.6,
+      134.4,
+      "detected"
+    ],
+    [
+      227,
+      1040.7,
+      135.3,
+      "detected"
+    ],
+    [
+      228,
+      1038.4,
+      137.6,
+      "detected"
+    ],
+    [
+      229,
+      1037.6,
+      138.4,
+      "detected"
+    ],
+    [
+      230,
+      1037.4,
+      138.3,
+      "detected"
+    ],
+    [
+      231,
+      1037.3,
+      138.9,
+      "detected"
+    ],
+    [
+      232,
+      1037.1,
+      140.1,
+      "detected"
+    ],
+    [
+      233,
+      1037,
+      140.9,
+      "detected"
+    ],
+    [
+      234,
+      1036.9,
+      141,
+      "detected"
+    ],
+    [
+      235,
+      1039.3,
+      137.7,
+      "detected"
+    ],
+    [
+      236,
+      1040.4,
+      136.1,
+      "detected"
+    ],
+    [
+      237,
+      1040.7,
+      138.4,
+      "detected"
+    ],
+    [
+      238,
+      1036.7,
+      136.7,
+      "detected"
+    ],
+    [
+      239,
+      1031.1,
+      137.9,
+      "detected"
+    ],
+    [
+      240,
+      1023.1,
+      143.3,
+      "detected"
+    ],
+    [
+      241,
+      1023.6,
+      142.7,
+      "detected"
+    ],
+    [
+      242,
+      1027.7,
+      143.7,
+      "detected"
+    ],
+    [
+      243,
+      1032.4,
+      140.4,
+      "detected"
+    ],
+    [
+      244,
+      1033,
+      131,
+      "detected"
+    ],
+    [
+      245,
+      1028.3,
+      125.3,
+      "detected"
+    ],
+    [
+      246,
+      1019,
+      125.7,
+      "detected"
+    ],
+    [
+      247,
+      1018.1,
+      127,
+      "detected"
+    ],
+    [
+      248,
+      1022,
+      132.9,
+      "detected"
+    ],
+    [
+      249,
+      1026.9,
+      137,
+      "detected"
+    ],
+    [
+      250,
+      1030.7,
+      141.4,
+      "detected"
+    ],
+    [
+      251,
+      1031.7,
+      142.1,
+      "detected"
+    ],
+    [
+      252,
+      1030.3,
+      140.9,
+      "detected"
+    ],
+    [
+      253,
+      1028.9,
+      140.3,
+      "detected"
+    ],
+    [
+      254,
+      1029.1,
+      138.9,
+      "detected"
+    ],
+    [
+      255,
+      1029.6,
+      137.1,
+      "detected"
+    ],
+    [
+      256,
+      1030.4,
+      135.4,
+      "detected"
+    ],
+    [
+      257,
+      1030.7,
+      135.3,
+      "detected"
+    ],
+    [
+      258,
+      1030.1,
+      136,
+      "detected"
+    ],
+    [
+      259,
+      1029.7,
+      136.9,
+      "detected"
+    ],
+    [
+      260,
+      1030.4,
+      136.9,
+      "detected"
+    ],
+    [
+      261,
+      1031,
+      136.3,
+      "detected"
+    ],
+    [
+      262,
+      1031.4,
+      135.4,
+      "detected"
+    ],
+    [
+      263,
+      1031.4,
+      134.6,
+      "detected"
+    ],
+    [
+      264,
+      1031,
+      134,
+      "detected"
+    ],
+    [
+      265,
+      1031.1,
+      133,
+      "detected"
+    ],
+    [
+      266,
+      1031.6,
+      131.9,
+      "detected"
+    ],
+    [
+      267,
+      1032.3,
+      131.9,
+      "detected"
+    ],
+    [
+      268,
+      1032,
+      133,
+      "detected"
+    ],
+    [
+      269,
+      1032,
+      134,
+      "detected"
+    ],
+    [
+      270,
+      1032,
+      134.9,
+      "detected"
+    ],
+    [
+      271,
+      1032,
+      135.3,
+      "detected"
+    ],
+    [
+      272,
+      1032,
+      135.3,
+      "detected"
+    ],
+    [
+      273,
+      1032,
+      134.9,
+      "detected"
+    ],
+    [
+      274,
+      1032,
+      134,
+      "detected"
+    ],
+    [
+      275,
+      1032,
+      133,
+      "detected"
+    ],
+    [
+      276,
+      1031.7,
+      132.1,
+      "detected"
+    ],
+    [
+      277,
+      1032.1,
+      131.4,
+      "detected"
+    ],
+    [
+      278,
+      1033,
+      131.9,
+      "detected"
+    ],
+    [
+      279,
+      1034,
+      133.1,
+      "detected"
+    ],
+    [
+      280,
+      1034.6,
+      134.4,
+      "detected"
+    ],
+    [
+      281,
+      1035.1,
+      135.1,
+      "detected"
+    ],
+    [
+      282,
+      1036.4,
+      140,
+      "detected"
+    ],
+    [
+      283,
+      1037.9,
+      148.7,
+      "detected"
+    ],
+    [
+      284,
+      1038.9,
+      162.3,
+      "detected"
+    ],
+    [
+      285,
+      1038.9,
+      175.1,
+      "detected"
+    ],
+    [
+      286,
+      1038.6,
+      184.9,
+      "detected"
+    ],
+    [
+      287,
+      1038.4,
+      194,
+      "detected"
+    ],
+    [
+      288,
+      1039.9,
+      207.9,
+      "detected"
+    ],
+    [
+      289,
+      1042,
+      225.9,
+      "detected"
+    ],
+    [
+      290,
+      1044,
+      243.4,
+      "detected"
+    ],
+    [
+      291,
+      1045.7,
+      252.4,
+      "detected"
+    ],
+    [
+      292,
+      1048,
+      263,
+      "detected"
+    ],
+    [
+      293,
+      1050.1,
+      276.4,
+      "detected"
+    ],
+    [
+      294,
+      1053,
+      294.1,
+      "detected"
+    ],
+    [
+      295,
+      1056.1,
+      311,
+      "detected"
+    ],
+    [
+      296,
+      1058.1,
+      320.4,
+      "detected"
+    ],
+    [
+      297,
+      1058.9,
+      328.7,
+      "detected"
+    ],
+    [
+      298,
+      1059.4,
+      343.6,
+      "detected"
+    ],
+    [
+      299,
+      1060,
+      361.4,
+      "detected"
+    ],
+    [
+      300,
+      1061,
+      379.4,
+      "detected"
+    ],
+    [
+      301,
+      1061.6,
+      391.7,
+      "detected"
+    ],
+    [
+      302,
+      1062.7,
+      402.7,
+      "detected"
+    ],
+    [
+      303,
+      1062.6,
+      418.6,
+      "detected"
+    ],
+    [
+      304,
+      1063.1,
+      436.3,
+      "detected"
+    ],
+    [
+      305,
+      1063.9,
+      450.7,
+      "detected"
+    ],
+    [
+      306,
+      1064.7,
+      459.7,
+      "detected"
+    ],
+    [
+      307,
+      1063.9,
+      468.1,
+      "detected"
+    ],
+    [
+      308,
+      1064.9,
+      479,
+      "detected"
+    ],
+    [
+      309,
+      1064.9,
+      493.1,
+      "detected"
+    ],
+    [
+      310,
+      1064.9,
+      505.7,
+      "detected"
+    ],
+    [
+      311,
+      1065.9,
+      512.4,
+      "detected"
+    ],
+    [
+      312,
+      1066.3,
+      516.9,
+      "detected"
+    ],
+    [
+      313,
+      1065.9,
+      520.3,
+      "detected"
+    ],
+    [
+      314,
+      1066.6,
+      520.6,
+      "detected"
+    ],
+    [
+      315,
+      1067.9,
+      521,
+      "detected"
+    ],
+    [
+      316,
+      1068.4,
+      518.1,
+      "detected"
+    ],
+    [
+      317,
+      1069,
+      510.3,
+      "detected"
+    ],
+    [
+      318,
+      1069,
+      501.7,
+      "detected"
+    ],
+    [
+      319,
+      1069.4,
+      489.6,
+      "detected"
+    ],
+    [
+      320,
+      1069.7,
+      479.1,
+      "detected"
+    ],
+    [
+      321,
+      1070.9,
+      471.4,
+      "detected"
+    ],
+    [
+      322,
+      1071.3,
+      463.9,
+      "detected"
+    ],
+    [
+      323,
+      1071,
+      453.9,
+      "detected"
+    ],
+    [
+      324,
+      1071,
+      444.4,
+      "detected"
+    ],
+    [
+      325,
+      1071,
+      436.7,
+      "detected"
+    ],
+    [
+      326,
+      1071.9,
+      432.1,
+      "detected"
+    ],
+    [
+      327,
+      1070,
+      428.3,
+      "detected"
+    ],
+    [
+      328,
+      1068.3,
+      420.7,
+      "detected"
+    ],
+    [
+      329,
+      1067,
+      410.3,
+      "detected"
+    ],
+    [
+      330,
+      1066.7,
+      400.6,
+      "detected"
+    ],
+    [
+      331,
+      1066.7,
+      395.7,
+      "detected"
+    ],
+    [
+      332,
+      1067.6,
+      390.9,
+      "detected"
+    ],
+    [
+      333,
+      1065.7,
+      386.9,
+      "detected"
+    ],
+    [
+      334,
+      1065.6,
+      381.4,
+      "detected"
+    ],
+    [
+      335,
+      1065.6,
+      374.6,
+      "detected"
+    ],
+    [
+      336,
+      1066,
+      368.6,
+      "detected"
+    ],
+    [
+      337,
+      1066.1,
+      363.7,
+      "detected"
+    ],
+    [
+      338,
+      1065.3,
+      356,
+      "detected"
+    ],
+    [
+      339,
+      1063.7,
+      346.3,
+      "detected"
+    ],
+    [
+      340,
+      1063,
+      337.4,
+      "detected"
+    ],
+    [
+      341,
+      1062.1,
+      331.7,
+      "detected"
+    ],
+    [
+      342,
+      1061.7,
+      324.3,
+      "detected"
+    ],
+    [
+      343,
+      1062.3,
+      314.7,
+      "detected"
+    ],
+    [
+      344,
+      1061.6,
+      300.7,
+      "detected"
+    ],
+    [
+      345,
+      1061.7,
+      286.7,
+      "detected"
+    ],
+    [
+      346,
+      1061.3,
+      276.7,
+      "detected"
+    ],
+    [
+      347,
+      1059.4,
+      269.1,
+      "detected"
+    ],
+    [
+      348,
+      1055.3,
+      257.4,
+      "detected"
+    ],
+    [
+      349,
+      1050.6,
+      240.9,
+      "detected"
+    ],
+    [
+      350,
+      1045.4,
+      225.1,
+      "detected"
+    ],
+    [
+      351,
+      1044.1,
+      212,
+      "detected"
+    ],
+    [
+      352,
+      1044,
+      198.3,
+      "detected"
+    ],
+    [
+      353,
+      1044.6,
+      182.6,
+      "detected"
+    ],
+    [
+      354,
+      1046.1,
+      162.3,
+      "detected"
+    ],
+    [
+      355,
+      1048.7,
+      142.1,
+      "detected"
+    ],
+    [
+      356,
+      1050.7,
+      129.7,
+      "detected"
+    ],
+    [
+      357,
+      1052.1,
+      124.7,
+      "detected"
+    ],
+    [
+      358,
+      1050.4,
+      124,
+      "detected"
+    ],
+    [
+      359,
+      1047.1,
+      127.3,
+      "detected"
+    ],
+    [
+      360,
+      1045.1,
+      128.6,
+      "detected"
+    ],
+    [
+      361,
+      1043.7,
+      132.6,
+      "detected"
+    ],
+    [
+      362,
+      1042.7,
+      134.9,
+      "detected"
+    ],
+    [
+      363,
+      1042.3,
+      136.4,
+      "detected"
+    ],
+    [
+      364,
+      1041,
+      135.4,
+      "detected"
+    ],
+    [
+      365,
+      1039.7,
+      133.4,
+      "detected"
+    ],
+    [
+      366,
+      1039,
+      129.1,
+      "detected"
+    ],
+    [
+      367,
+      1038.4,
+      127.7,
+      "detected"
+    ],
+    [
+      368,
+      1037.6,
+      127.6,
+      "detected"
+    ],
+    [
+      369,
+      1037,
+      129.3,
+      "detected"
+    ],
+    [
+      370,
+      1036.3,
+      131.3,
+      "detected"
+    ],
+    [
+      371,
+      1035,
+      134.6,
+      "detected"
+    ],
+    [
+      372,
+      1033.4,
+      136.3,
+      "detected"
+    ],
+    [
+      373,
+      1033.1,
+      136.1,
+      "detected"
+    ],
+    [
+      374,
+      1033.1,
+      134.9,
+      "detected"
+    ],
+    [
+      375,
+      1033.4,
+      133.4,
+      "detected"
+    ],
+    [
+      376,
+      1035,
+      131.9,
+      "detected"
+    ],
+    [
+      377,
+      1036.9,
+      131.4,
+      "detected"
+    ],
+    [
+      378,
+      1037.3,
+      131.3,
+      "detected"
+    ],
+    [
+      379,
+      1035.6,
+      133.4,
+      "detected"
+    ],
+    [
+      380,
+      1031.7,
+      137.6,
+      "detected"
+    ],
+    [
+      381,
+      1028.6,
+      140.3,
+      "detected"
+    ],
+    [
+      382,
+      1027.7,
+      142,
+      "detected"
+    ],
+    [
+      383,
+      1029.1,
+      142.4,
+      "detected"
+    ],
+    [
+      384,
+      1032.1,
+      139.4,
+      "detected"
+    ],
+    [
+      385,
+      1033.1,
+      139.1,
+      "detected"
+    ],
+    [
+      386,
+      1033.4,
+      138.4,
+      "detected"
+    ],
+    [
+      387,
+      1033.1,
+      138.4,
+      "detected"
+    ],
+    [
+      388,
+      1033.7,
+      137.7,
+      "detected"
+    ],
+    [
+      389,
+      1035.1,
+      136,
+      "detected"
+    ],
+    [
+      390,
+      1035.9,
+      134.6,
+      "detected"
+    ],
+    [
+      391,
+      1035.3,
+      136.6,
+      "detected"
+    ],
+    [
+      392,
+      1036,
+      136,
+      "detected"
+    ],
+    [
+      393,
+      1034.9,
+      139.9,
+      "detected"
+    ],
+    [
+      394,
+      1035.4,
+      140.4,
+      "detected"
+    ],
+    [
+      395,
+      1036.9,
+      138.6,
+      "detected"
+    ],
+    [
+      396,
+      1038.1,
+      136.3,
+      "detected"
+    ],
+    [
+      397,
+      1038.6,
+      135,
+      "detected"
+    ],
+    [
+      398,
+      1037.9,
+      135,
+      "detected"
+    ],
+    [
+      399,
+      1036.3,
+      137.3,
+      "detected"
+    ],
+    [
+      400,
+      1034.1,
+      139.7,
+      "detected"
+    ],
+    [
+      401,
+      1032.7,
+      142.6,
+      "detected"
+    ],
+    [
+      402,
+      1033.6,
+      142.7,
+      "detected"
+    ],
+    [
+      403,
+      1033.9,
+      143,
+      "detected"
+    ],
+    [
+      404,
+      1035.1,
+      141.9,
+      "detected"
+    ],
+    [
+      405,
+      1037.4,
+      137.7,
+      "detected"
+    ],
+    [
+      406,
+      1037.9,
+      135.7,
+      "detected"
+    ],
+    [
+      407,
+      1037.7,
+      136.9,
+      "detected"
+    ],
+    [
+      408,
+      1036.7,
+      139.1,
+      "detected"
+    ],
+    [
+      409,
+      1034.9,
+      141.9,
+      "detected"
+    ],
+    [
+      410,
+      1034.7,
+      141.1,
+      "detected"
+    ],
+    [
+      411,
+      1034.7,
+      139.9,
+      "detected"
+    ],
+    [
+      412,
+      1035.4,
+      138.4,
+      "detected"
+    ],
+    [
+      413,
+      1035,
+      140,
+      "detected"
+    ],
+    [
+      414,
+      1037.3,
+      138.4,
+      "detected"
+    ],
+    [
+      415,
+      1038.4,
+      136.9,
+      "detected"
+    ],
+    [
+      416,
+      1037.6,
+      136.4,
+      "detected"
+    ],
+    [
+      417,
+      1038.6,
+      134.9,
+      "detected"
+    ],
+    [
+      418,
+      1038.3,
+      134.6,
+      "detected"
+    ],
+    [
+      419,
+      1037.4,
+      134.4,
+      "detected"
+    ],
+    [
+      420,
+      1039.6,
+      130.4,
+      "detected"
+    ],
+    [
+      421,
+      1040.6,
+      127.9,
+      "detected"
+    ],
+    [
+      422,
+      1040.6,
+      126.1,
+      "detected"
+    ],
+    [
+      423,
+      1040.1,
+      125.3,
+      "detected"
+    ],
+    [
+      424,
+      1036,
+      129.1,
+      "detected"
+    ],
+    [
+      425,
+      1032.1,
+      132.7,
+      "detected"
+    ],
+    [
+      426,
+      1029.4,
+      137,
+      "detected"
+    ],
+    [
+      427,
+      1027.4,
+      139.6,
+      "detected"
+    ],
+    [
+      428,
+      1028.6,
+      139.9,
+      "detected"
+    ],
+    [
+      429,
+      1029.1,
+      138.3,
+      "detected"
+    ],
+    [
+      430,
+      1028.4,
+      136.6,
+      "detected"
+    ],
+    [
+      431,
+      1028.7,
+      135,
+      "detected"
+    ],
+    [
+      432,
+      1030,
+      134.1,
+      "detected"
+    ],
+    [
+      433,
+      1029.4,
+      132.7,
+      "detected"
+    ],
+    [
+      434,
+      1030.6,
+      133.6,
+      "detected"
+    ],
+    [
+      435,
+      1031.6,
+      134.4,
+      "detected"
+    ],
+    [
+      436,
+      1031.1,
+      135.3,
+      "detected"
+    ],
+    [
+      437,
+      1031.6,
+      136.9,
+      "detected"
+    ],
+    [
+      438,
+      1032,
+      137.6,
+      "detected"
+    ],
+    [
+      439,
+      1032.1,
+      137.4,
+      "detected"
+    ],
+    [
+      440,
+      1033,
+      137.4,
+      "detected"
+    ],
+    [
+      441,
+      1033.7,
+      137.6,
+      "detected"
+    ],
+    [
+      442,
+      1035,
+      136.1,
+      "detected"
+    ],
+    [
+      443,
+      1036.6,
+      133.4,
+      "detected"
+    ],
+    [
+      444,
+      1036.9,
+      132,
+      "detected"
+    ],
+    [
+      445,
+      1036.9,
+      131.9,
+      "detected"
+    ],
+    [
+      446,
+      1035.8,
+      132.9,
+      "detected"
+    ],
+    [
+      447,
+      1035,
+      135,
+      "detected"
+    ],
+    [
+      448,
+      1035,
+      138,
+      "detected"
+    ]
+  ],
+  "track": [
+    [
+      0,
+      562.4,
+      "ooooo"
+    ],
+    [
+      1,
+      562.4,
+      "ooooo"
+    ],
+    [
+      2,
+      561.4,
+      "ooooo"
+    ],
+    [
+      3,
+      548.9,
+      "ooooo"
+    ],
+    [
+      4,
+      534.2,
+      "ooooo"
+    ],
+    [
+      5,
+      522.2,
+      "ooooo"
+    ],
+    [
+      6,
+      514.8,
+      "ooooo"
+    ],
+    [
+      7,
+      507.9,
+      "ooooo"
+    ],
+    [
+      8,
+      500.8,
+      "ooooo"
+    ],
+    [
+      9,
+      488.4,
+      "ooooo"
+    ],
+    [
+      10,
+      476.3,
+      "ooooo"
+    ],
+    [
+      11,
+      468.7,
+      "ooooo"
+    ],
+    [
+      12,
+      458,
+      "ooooo"
+    ],
+    [
+      13,
+      447,
+      "ooooo"
+    ],
+    [
+      14,
+      437.8,
+      "ooooo"
+    ],
+    [
+      15,
+      427.8,
+      "ooooo"
+    ],
+    [
+      16,
+      423.9,
+      "ooooo"
+    ],
+    [
+      17,
+      423.3,
+      "ooooo"
+    ],
+    [
+      18,
+      421.3,
+      "ooooo"
+    ],
+    [
+      19,
+      423.1,
+      "ooooo"
+    ],
+    [
+      20,
+      427.6,
+      "ooooo"
+    ],
+    [
+      21,
+      431.2,
+      "ooooo"
+    ],
+    [
+      22,
+      435.1,
+      "ooooo"
+    ],
+    [
+      23,
+      435.8,
+      "ooooo"
+    ],
+    [
+      24,
+      433.9,
+      "eeeoo"
+    ],
+    [
+      25,
+      432.7,
+      "eeeoo"
+    ],
+    [
+      26,
+      432.9,
+      "ooooo"
+    ],
+    [
+      27,
+      431.9,
+      "ooooo"
+    ],
+    [
+      28,
+      430.6,
+      "ooooo"
+    ],
+    [
+      29,
+      431,
+      "ooooo"
+    ],
+    [
+      30,
+      432.3,
+      "ooooo"
+    ],
+    [
+      31,
+      431.6,
+      "ooooo"
+    ],
+    [
+      32,
+      436.9,
+      "ooooo"
+    ],
+    [
+      33,
+      438.9,
+      "ooooo"
+    ],
+    [
+      34,
+      440.9,
+      "oeeeo"
+    ],
+    [
+      35,
+      444.6,
+      "ooeoo"
+    ],
+    [
+      36,
+      446.3,
+      "ooeoo"
+    ],
+    [
+      37,
+      443,
+      "ooeoo"
+    ],
+    [
+      38,
+      442.2,
+      "ooeoo"
+    ],
+    [
+      39,
+      437.9,
+      "ooeoo"
+    ],
+    [
+      40,
+      435,
+      "ooeoo"
+    ],
+    [
+      41,
+      435.4,
+      "eoeoo"
+    ],
+    [
+      42,
+      436.4,
+      "ooeoo"
+    ],
+    [
+      43,
+      439.6,
+      "oeeeo"
+    ],
+    [
+      44,
+      441.2,
+      "ooeoo"
+    ],
+    [
+      45,
+      442.2,
+      "ooeoo"
+    ],
+    [
+      46,
+      441.4,
+      "ooooo"
+    ],
+    [
+      47,
+      439,
+      "ooooo"
+    ],
+    [
+      48,
+      434.2,
+      "eeeeo"
+    ],
+    [
+      49,
+      432.7,
+      "ooooo"
+    ],
+    [
+      50,
+      428.4,
+      "ooooo"
+    ],
+    [
+      51,
+      426,
+      "ooooo"
+    ],
+    [
+      52,
+      426.3,
+      "ooooo"
+    ],
+    [
+      53,
+      428.7,
+      "ooooo"
+    ],
+    [
+      54,
+      431.9,
+      "ooooo"
+    ],
+    [
+      55,
+      434.5,
+      "ooooo"
+    ],
+    [
+      56,
+      434.1,
+      "ooooo"
+    ],
+    [
+      57,
+      432.9,
+      "ooooo"
+    ],
+    [
+      58,
+      437.3,
+      "ooeoo"
+    ],
+    [
+      59,
+      438.6,
+      "ooeoo"
+    ],
+    [
+      60,
+      437.5,
+      "ooeoo"
+    ],
+    [
+      61,
+      435.3,
+      "ooooo"
+    ],
+    [
+      62,
+      430.7,
+      "eoeoo"
+    ],
+    [
+      63,
+      425.9,
+      "ooooo"
+    ],
+    [
+      64,
+      424.9,
+      "ooooo"
+    ],
+    [
+      65,
+      422.1,
+      "ooooo"
+    ],
+    [
+      66,
+      421.8,
+      "ooooo"
+    ],
+    [
+      67,
+      426,
+      "ooooo"
+    ],
+    [
+      68,
+      429.4,
+      "eeeoo"
+    ],
+    [
+      69,
+      432.4,
+      "ooooo"
+    ],
+    [
+      70,
+      430.4,
+      "ooooo"
+    ],
+    [
+      71,
+      428,
+      "ooooo"
+    ],
+    [
+      72,
+      426.2,
+      "ooooo"
+    ],
+    [
+      73,
+      426.6,
+      "ooooo"
+    ],
+    [
+      74,
+      428.5,
+      "eoooo"
+    ],
+    [
+      75,
+      430.9,
+      "ooooo"
+    ],
+    [
+      76,
+      430.8,
+      "ooooo"
+    ],
+    [
+      77,
+      429.3,
+      "ooooo"
+    ],
+    [
+      78,
+      430.2,
+      "ooooo"
+    ],
+    [
+      79,
+      430.3,
+      "ooooo"
+    ],
+    [
+      80,
+      429.5,
+      "ooooo"
+    ],
+    [
+      81,
+      425.1,
+      "ooooo"
+    ],
+    [
+      82,
+      422.7,
+      "ooooo"
+    ],
+    [
+      83,
+      423.3,
+      "ooooo"
+    ],
+    [
+      84,
+      428.2,
+      "ooooo"
+    ],
+    [
+      85,
+      431.7,
+      "ooooo"
+    ],
+    [
+      86,
+      433,
+      "eoeoo"
+    ],
+    [
+      87,
+      428.9,
+      "eoeoo"
+    ],
+    [
+      88,
+      424.6,
+      "ooooo"
+    ],
+    [
+      89,
+      423,
+      "eoooo"
+    ],
+    [
+      90,
+      424.7,
+      "ooooo"
+    ],
+    [
+      91,
+      433.1,
+      "eoeoo"
+    ],
+    [
+      92,
+      436.9,
+      "eoeoo"
+    ],
+    [
+      93,
+      435.9,
+      "oeeeo"
+    ],
+    [
+      94,
+      434.7,
+      "ooooo"
+    ],
+    [
+      95,
+      433.8,
+      "ooooo"
+    ],
+    [
+      96,
+      434.1,
+      "ooeoo"
+    ],
+    [
+      97,
+      437.5,
+      "eoeoo"
+    ],
+    [
+      98,
+      433.5,
+      "eeeeo"
+    ],
+    [
+      99,
+      427.1,
+      "ooooo"
+    ],
+    [
+      100,
+      424.7,
+      "ooooo"
+    ],
+    [
+      101,
+      424.6,
+      "ooooo"
+    ],
+    [
+      102,
+      425.8,
+      "eeeoo"
+    ],
+    [
+      103,
+      426.6,
+      "eeeoo"
+    ],
+    [
+      104,
+      429.6,
+      "ooooo"
+    ],
+    [
+      105,
+      433.9,
+      "ooooo"
+    ],
+    [
+      106,
+      439.4,
+      "ooeoo"
+    ],
+    [
+      107,
+      439.8,
+      "eeeeo"
+    ],
+    [
+      108,
+      434.5,
+      "ooeoo"
+    ],
+    [
+      109,
+      427.9,
+      "ooooo"
+    ],
+    [
+      110,
+      422.9,
+      "ooooo"
+    ],
+    [
+      111,
+      422.4,
+      "ooooo"
+    ],
+    [
+      112,
+      427.6,
+      "ooooo"
+    ],
+    [
+      113,
+      432.6,
+      "ooooo"
+    ],
+    [
+      114,
+      439.1,
+      "ooeoo"
+    ],
+    [
+      115,
+      445.6,
+      "ooooo"
+    ],
+    [
+      116,
+      448.7,
+      "ooooo"
+    ],
+    [
+      117,
+      452.7,
+      "ooooo"
+    ],
+    [
+      118,
+      456.7,
+      "ooooo"
+    ],
+    [
+      119,
+      462,
+      "ooooo"
+    ],
+    [
+      120,
+      467.5,
+      "ooooo"
+    ],
+    [
+      121,
+      469.7,
+      "ooooo"
+    ],
+    [
+      122,
+      476.2,
+      "ooooo"
+    ],
+    [
+      123,
+      485.6,
+      "ooooo"
+    ],
+    [
+      124,
+      498.7,
+      "ooooo"
+    ],
+    [
+      125,
+      511,
+      "ooooo"
+    ],
+    [
+      126,
+      520,
+      "ooooo"
+    ],
+    [
+      127,
+      527.8,
+      "ooooo"
+    ],
+    [
+      128,
+      540.6,
+      "ooooo"
+    ],
+    [
+      129,
+      555.3,
+      "ooooo"
+    ],
+    [
+      130,
+      568.7,
+      "ooooo"
+    ],
+    [
+      131,
+      576.9,
+      "ooooo"
+    ],
+    [
+      132,
+      588.5,
+      "ooooo"
+    ],
+    [
+      133,
+      606.2,
+      "ooooo"
+    ],
+    [
+      134,
+      625.6,
+      "ooooo"
+    ],
+    [
+      135,
+      640.2,
+      "ooooo"
+    ],
+    [
+      136,
+      645.6,
+      "ooooo"
+    ],
+    [
+      137,
+      650.9,
+      "ooooo"
+    ],
+    [
+      138,
+      663.4,
+      "ooooo"
+    ],
+    [
+      139,
+      679.6,
+      "ooooo"
+    ],
+    [
+      140,
+      693.5,
+      "ooooo"
+    ],
+    [
+      141,
+      701.3,
+      "ooooo"
+    ],
+    [
+      142,
+      705.3,
+      "ooooo"
+    ],
+    [
+      143,
+      710,
+      "ooooo"
+    ],
+    [
+      144,
+      717.7,
+      "ooooo"
+    ],
+    [
+      145,
+      721.2,
+      "ooooo"
+    ],
+    [
+      146,
+      722.1,
+      "ooooo"
+    ],
+    [
+      147,
+      723.2,
+      "ooooo"
+    ],
+    [
+      148,
+      720.5,
+      "ooooo"
+    ],
+    [
+      149,
+      712.1,
+      "ooooo"
+    ],
+    [
+      150,
+      706,
+      "ooooe"
+    ],
+    [
+      151,
+      698.1,
+      "ooooo"
+    ],
+    [
+      152,
+      691.1,
+      "ooooo"
+    ],
+    [
+      153,
+      685.4,
+      "ooooo"
+    ],
+    [
+      154,
+      676.4,
+      "ooooo"
+    ],
+    [
+      155,
+      667.5,
+      "ooooo"
+    ],
+    [
+      156,
+      659.5,
+      "ooooo"
+    ],
+    [
+      157,
+      649,
+      "ooooo"
+    ],
+    [
+      158,
+      641.4,
+      "ooooo"
+    ],
+    [
+      159,
+      631.4,
+      "ooooo"
+    ],
+    [
+      160,
+      623.3,
+      "ooooo"
+    ],
+    [
+      161,
+      618.5,
+      "ooooo"
+    ],
+    [
+      162,
+      611.9,
+      "ooooo"
+    ],
+    [
+      163,
+      604.1,
+      "ooooo"
+    ],
+    [
+      164,
+      600.1,
+      "ooooo"
+    ],
+    [
+      165,
+      595.6,
+      "eoooo"
+    ],
+    [
+      166,
+      595.9,
+      "ooooo"
+    ],
+    [
+      167,
+      596.4,
+      "ooooo"
+    ],
+    [
+      168,
+      591.6,
+      "ooooo"
+    ],
+    [
+      169,
+      584.9,
+      "ooooo"
+    ],
+    [
+      170,
+      576.5,
+      "ooooo"
+    ],
+    [
+      171,
+      569.6,
+      "ooooo"
+    ],
+    [
+      172,
+      564.2,
+      "ooooo"
+    ],
+    [
+      173,
+      556.7,
+      "ooooo"
+    ],
+    [
+      174,
+      543.2,
+      "ooooo"
+    ],
+    [
+      175,
+      532.5,
+      "ooooo"
+    ],
+    [
+      176,
+      524.5,
+      "ooooo"
+    ],
+    [
+      177,
+      515.8,
+      "ooooo"
+    ],
+    [
+      178,
+      504.7,
+      "ooooo"
+    ],
+    [
+      179,
+      490.7,
+      "ooooo"
+    ],
+    [
+      180,
+      477,
+      "ooooo"
+    ],
+    [
+      181,
+      469.8,
+      "ooooo"
+    ],
+    [
+      182,
+      464,
+      "ooooo"
+    ],
+    [
+      183,
+      451.3,
+      "ooooo"
+    ],
+    [
+      184,
+      437.7,
+      "ooooo"
+    ],
+    [
+      185,
+      425.3,
+      "ooooo"
+    ],
+    [
+      186,
+      420.3,
+      "ooooo"
+    ],
+    [
+      187,
+      421.7,
+      "ooooo"
+    ],
+    [
+      188,
+      425.4,
+      "ooooo"
+    ],
+    [
+      189,
+      428.5,
+      "oeooo"
+    ],
+    [
+      190,
+      432.6,
+      "ooooo"
+    ],
+    [
+      191,
+      433.4,
+      "ooooo"
+    ],
+    [
+      192,
+      434.7,
+      "ooooo"
+    ],
+    [
+      193,
+      435.9,
+      "ooooo"
+    ],
+    [
+      194,
+      437.2,
+      "ooooo"
+    ],
+    [
+      195,
+      440.7,
+      "ooooo"
+    ],
+    [
+      196,
+      440.2,
+      "ooooo"
+    ],
+    [
+      197,
+      435.8,
+      "ooeoo"
+    ],
+    [
+      198,
+      431.4,
+      "ooooo"
+    ],
+    [
+      199,
+      430.3,
+      "ooooo"
+    ],
+    [
+      200,
+      430.8,
+      "ooooo"
+    ],
+    [
+      201,
+      434,
+      "ooooo"
+    ],
+    [
+      202,
+      434.9,
+      "ooooo"
+    ],
+    [
+      203,
+      435.7,
+      "eoooo"
+    ],
+    [
+      204,
+      435.5,
+      "ooooo"
+    ],
+    [
+      205,
+      436,
+      "eoeoo"
+    ],
+    [
+      206,
+      435.8,
+      "ooooo"
+    ],
+    [
+      207,
+      435.2,
+      "eoeoo"
+    ],
+    [
+      208,
+      435.5,
+      "ooooo"
+    ],
+    [
+      209,
+      434.9,
+      "ooooo"
+    ],
+    [
+      210,
+      431.9,
+      "ooooo"
+    ],
+    [
+      211,
+      429.2,
+      "ooooo"
+    ],
+    [
+      212,
+      427.4,
+      "oeooo"
+    ],
+    [
+      213,
+      426.8,
+      "ooooo"
+    ],
+    [
+      214,
+      430.3,
+      "eoeoo"
+    ],
+    [
+      215,
+      434,
+      "ooooo"
+    ],
+    [
+      216,
+      435.1,
+      "ooooo"
+    ],
+    [
+      217,
+      437.5,
+      "eoeoo"
+    ],
+    [
+      218,
+      437.8,
+      "ooooo"
+    ],
+    [
+      219,
+      436.5,
+      "ooooo"
+    ],
+    [
+      220,
+      436.2,
+      "ooooo"
+    ],
+    [
+      221,
+      436.7,
+      "eeeoo"
+    ],
+    [
+      222,
+      436.4,
+      "eeeoo"
+    ],
+    [
+      223,
+      438.1,
+      "ooeoo"
+    ],
+    [
+      224,
+      438.5,
+      "ooooo"
+    ],
+    [
+      225,
+      438.6,
+      "ooooo"
+    ],
+    [
+      226,
+      440.8,
+      "ooooo"
+    ],
+    [
+      227,
+      442,
+      "ooooo"
+    ],
+    [
+      228,
+      441.9,
+      "ooooo"
+    ],
+    [
+      229,
+      437.3,
+      "ooooo"
+    ],
+    [
+      230,
+      434.9,
+      "ooooo"
+    ],
+    [
+      231,
+      432.2,
+      "ooooo"
+    ],
+    [
+      232,
+      434.5,
+      "ooooo"
+    ],
+    [
+      233,
+      434.9,
+      "ooooo"
+    ],
+    [
+      234,
+      436.9,
+      "ooeoo"
+    ],
+    [
+      235,
+      435.7,
+      "ooooo"
+    ],
+    [
+      236,
+      435.6,
+      "ooooo"
+    ],
+    [
+      237,
+      434.7,
+      "ooooo"
+    ],
+    [
+      238,
+      434.8,
+      "ooooo"
+    ],
+    [
+      239,
+      433.4,
+      "oeooo"
+    ],
+    [
+      240,
+      430.8,
+      "ooooo"
+    ],
+    [
+      241,
+      429.8,
+      "ooooo"
+    ],
+    [
+      242,
+      427.1,
+      "ooooo"
+    ],
+    [
+      243,
+      425.6,
+      "ooooo"
+    ],
+    [
+      244,
+      424.8,
+      "ooooo"
+    ],
+    [
+      245,
+      422.2,
+      "eoeoo"
+    ],
+    [
+      246,
+      424.7,
+      "ooooo"
+    ],
+    [
+      247,
+      433.2,
+      "ooooo"
+    ],
+    [
+      248,
+      440.6,
+      "ooeoo"
+    ],
+    [
+      249,
+      444.8,
+      "ooeoo"
+    ],
+    [
+      250,
+      443.8,
+      "oeeoo"
+    ],
+    [
+      251,
+      440.4,
+      "ooeoo"
+    ],
+    [
+      252,
+      437.5,
+      "ooeoo"
+    ],
+    [
+      253,
+      436.2,
+      "ooeoo"
+    ],
+    [
+      254,
+      437,
+      "ooeoo"
+    ],
+    [
+      255,
+      434.5,
+      "ooooo"
+    ],
+    [
+      256,
+      433.7,
+      "ooeoo"
+    ],
+    [
+      257,
+      439,
+      "ooooo"
+    ],
+    [
+      258,
+      441.7,
+      "oeeeo"
+    ],
+    [
+      259,
+      444.1,
+      "oeeeo"
+    ],
+    [
+      260,
+      446.6,
+      "oeeeo"
+    ],
+    [
+      261,
+      449.1,
+      "ooeoo"
+    ],
+    [
+      262,
+      446.9,
+      "ooeoo"
+    ],
+    [
+      263,
+      447.6,
+      "ooeoo"
+    ],
+    [
+      264,
+      448.9,
+      "ooeoo"
+    ],
+    [
+      265,
+      448.5,
+      "ooeoo"
+    ],
+    [
+      266,
+      449.9,
+      "ooeoo"
+    ],
+    [
+      267,
+      451.7,
+      "ooeoo"
+    ],
+    [
+      268,
+      447.4,
+      "ooeoo"
+    ],
+    [
+      269,
+      446.3,
+      "ooeoo"
+    ],
+    [
+      270,
+      446.2,
+      "ooeoo"
+    ],
+    [
+      271,
+      446.6,
+      "eeeoo"
+    ],
+    [
+      272,
+      448.4,
+      "ooeoo"
+    ],
+    [
+      273,
+      447.3,
+      "eoeoo"
+    ],
+    [
+      274,
+      446.2,
+      "eoeoo"
+    ],
+    [
+      275,
+      445.1,
+      "ooeoo"
+    ],
+    [
+      276,
+      442.7,
+      "ooeoo"
+    ],
+    [
+      277,
+      437.9,
+      "ooeoo"
+    ],
+    [
+      278,
+      434.6,
+      "ooeoo"
+    ],
+    [
+      279,
+      433.9,
+      "ooooo"
+    ],
+    [
+      280,
+      434.6,
+      "ooooo"
+    ],
+    [
+      281,
+      437.3,
+      "ooooo"
+    ],
+    [
+      282,
+      439.8,
+      "ooooo"
+    ],
+    [
+      283,
+      442.5,
+      "ooooo"
+    ],
+    [
+      284,
+      447,
+      "ooooo"
+    ],
+    [
+      285,
+      451.2,
+      "ooooo"
+    ],
+    [
+      286,
+      452.7,
+      "ooooo"
+    ],
+    [
+      287,
+      456.4,
+      "ooooo"
+    ],
+    [
+      288,
+      464.3,
+      "ooooo"
+    ],
+    [
+      289,
+      477,
+      "ooooo"
+    ],
+    [
+      290,
+      489.2,
+      "ooooo"
+    ],
+    [
+      291,
+      496.9,
+      "ooooo"
+    ],
+    [
+      292,
+      503.7,
+      "ooooo"
+    ],
+    [
+      293,
+      514,
+      "ooooo"
+    ],
+    [
+      294,
+      529.4,
+      "ooooo"
+    ],
+    [
+      295,
+      544.3,
+      "ooooo"
+    ],
+    [
+      296,
+      554.1,
+      "ooooo"
+    ],
+    [
+      297,
+      564.1,
+      "ooooo"
+    ],
+    [
+      298,
+      575,
+      "ooooo"
+    ],
+    [
+      299,
+      591,
+      "ooooo"
+    ],
+    [
+      300,
+      607.2,
+      "ooooo"
+    ],
+    [
+      301,
+      620.8,
+      "ooooo"
+    ],
+    [
+      302,
+      630.7,
+      "ooooo"
+    ],
+    [
+      303,
+      642,
+      "ooooo"
+    ],
+    [
+      304,
+      651.9,
+      "ooooo"
+    ],
+    [
+      305,
+      660,
+      "ooooo"
+    ],
+    [
+      306,
+      665.8,
+      "ooooo"
+    ],
+    [
+      307,
+      674.6,
+      "ooooo"
+    ],
+    [
+      308,
+      686.7,
+      "ooooo"
+    ],
+    [
+      309,
+      699,
+      "oeooo"
+    ],
+    [
+      310,
+      708.2,
+      "ooooo"
+    ],
+    [
+      311,
+      714.2,
+      "ooooo"
+    ],
+    [
+      312,
+      715.2,
+      "ooooo"
+    ],
+    [
+      313,
+      713.7,
+      "ooeoo"
+    ],
+    [
+      314,
+      712.4,
+      "ooooo"
+    ],
+    [
+      315,
+      710.6,
+      "eoooo"
+    ],
+    [
+      316,
+      709,
+      "ooooo"
+    ],
+    [
+      317,
+      711.5,
+      "ooooo"
+    ],
+    [
+      318,
+      710,
+      "ooooo"
+    ],
+    [
+      319,
+      704.3,
+      "ooooo"
+    ],
+    [
+      320,
+      698.4,
+      "ooooo"
+    ],
+    [
+      321,
+      691.5,
+      "ooooo"
+    ],
+    [
+      322,
+      681.7,
+      "ooooo"
+    ],
+    [
+      323,
+      670.5,
+      "ooooo"
+    ],
+    [
+      324,
+      657.1,
+      "ooooo"
+    ],
+    [
+      325,
+      644.8,
+      "ooooo"
+    ],
+    [
+      326,
+      637,
+      "ooooo"
+    ],
+    [
+      327,
+      630.2,
+      "ooooo"
+    ],
+    [
+      328,
+      623.1,
+      "ooooo"
+    ],
+    [
+      329,
+      612.1,
+      "ooooo"
+    ],
+    [
+      330,
+      601.6,
+      "ooooo"
+    ],
+    [
+      331,
+      596.5,
+      "ooooo"
+    ],
+    [
+      332,
+      594.1,
+      "ooooo"
+    ],
+    [
+      333,
+      591,
+      "ooooo"
+    ],
+    [
+      334,
+      593.6,
+      "ooooo"
+    ],
+    [
+      335,
+      590.2,
+      "ooooo"
+    ],
+    [
+      336,
+      589.2,
+      "ooooo"
+    ],
+    [
+      337,
+      588.2,
+      "ooooo"
+    ],
+    [
+      338,
+      585.6,
+      "ooooo"
+    ],
+    [
+      339,
+      576.3,
+      "ooooo"
+    ],
+    [
+      340,
+      568.8,
+      "ooooo"
+    ],
+    [
+      341,
+      560.5,
+      "ooooo"
+    ],
+    [
+      342,
+      549.7,
+      "ooooo"
+    ],
+    [
+      343,
+      537.1,
+      "ooooo"
+    ],
+    [
+      344,
+      525.4,
+      "ooooo"
+    ],
+    [
+      345,
+      514.6,
+      "ooooo"
+    ],
+    [
+      346,
+      506.6,
+      "ooooo"
+    ],
+    [
+      347,
+      501.4,
+      "ooooo"
+    ],
+    [
+      348,
+      490.8,
+      "ooooo"
+    ],
+    [
+      349,
+      476.7,
+      "ooooo"
+    ],
+    [
+      350,
+      465.7,
+      "ooooo"
+    ],
+    [
+      351,
+      457.7,
+      "ooooo"
+    ],
+    [
+      352,
+      450.5,
+      "ooooo"
+    ],
+    [
+      353,
+      441,
+      "ooooo"
+    ],
+    [
+      354,
+      432.2,
+      "ooooo"
+    ],
+    [
+      355,
+      424.2,
+      "ooooo"
+    ],
+    [
+      356,
+      424,
+      "ooooo"
+    ],
+    [
+      357,
+      425.6,
+      "ooooo"
+    ],
+    [
+      358,
+      425.7,
+      "ooooo"
+    ],
+    [
+      359,
+      424.7,
+      "ooooo"
+    ],
+    [
+      360,
+      424.8,
+      "ooooo"
+    ],
+    [
+      361,
+      425.1,
+      "ooooo"
+    ],
+    [
+      362,
+      427.7,
+      "ooooo"
+    ],
+    [
+      363,
+      428.7,
+      "ooeoo"
+    ],
+    [
+      364,
+      428,
+      "ooooo"
+    ],
+    [
+      365,
+      428.3,
+      "ooooo"
+    ],
+    [
+      366,
+      429.1,
+      "ooooo"
+    ],
+    [
+      367,
+      427.7,
+      "eeeoo"
+    ],
+    [
+      368,
+      424.7,
+      "ooooo"
+    ],
+    [
+      369,
+      420.8,
+      "ooooo"
+    ],
+    [
+      370,
+      418.3,
+      "ooooo"
+    ],
+    [
+      371,
+      423.3,
+      "ooooo"
+    ],
+    [
+      372,
+      430.7,
+      "oeooo"
+    ],
+    [
+      373,
+      437.5,
+      "ooeoo"
+    ],
+    [
+      374,
+      441.7,
+      "ooeoo"
+    ],
+    [
+      375,
+      442.4,
+      "oeeee"
+    ],
+    [
+      376,
+      440.4,
+      "ooeoo"
+    ],
+    [
+      377,
+      440.5,
+      "ooeoo"
+    ],
+    [
+      378,
+      441.1,
+      "oeeee"
+    ],
+    [
+      379,
+      440.8,
+      "ooooo"
+    ],
+    [
+      380,
+      439.8,
+      "ooooo"
+    ],
+    [
+      381,
+      436.1,
+      "ooooo"
+    ],
+    [
+      382,
+      432.2,
+      "ooooo"
+    ],
+    [
+      383,
+      428.7,
+      "ooooo"
+    ],
+    [
+      384,
+      430,
+      "eoooo"
+    ],
+    [
+      385,
+      431.9,
+      "eoeoo"
+    ],
+    [
+      386,
+      435.5,
+      "ooooo"
+    ],
+    [
+      387,
+      436.6,
+      "oeooo"
+    ],
+    [
+      388,
+      435.6,
+      "oeooo"
+    ],
+    [
+      389,
+      434.9,
+      "ooooo"
+    ],
+    [
+      390,
+      434.4,
+      "ooooo"
+    ],
+    [
+      391,
+      432.3,
+      "ooooo"
+    ],
+    [
+      392,
+      431.7,
+      "ooeoo"
+    ],
+    [
+      393,
+      429.1,
+      "ooooo"
+    ],
+    [
+      394,
+      426.8,
+      "ooooo"
+    ],
+    [
+      395,
+      424.5,
+      "ooooo"
+    ],
+    [
+      396,
+      421.6,
+      "ooooo"
+    ],
+    [
+      397,
+      421.8,
+      "ooooo"
+    ],
+    [
+      398,
+      426.6,
+      "ooooo"
+    ],
+    [
+      399,
+      429,
+      "ooooo"
+    ],
+    [
+      400,
+      434.8,
+      "ooooo"
+    ],
+    [
+      401,
+      434.4,
+      "ooooo"
+    ],
+    [
+      402,
+      430.2,
+      "ooooo"
+    ],
+    [
+      403,
+      427,
+      "oeooo"
+    ],
+    [
+      404,
+      426.9,
+      "ooooo"
+    ],
+    [
+      405,
+      429.5,
+      "ooooo"
+    ],
+    [
+      406,
+      436.5,
+      "ooooo"
+    ],
+    [
+      407,
+      441.6,
+      "ooooo"
+    ],
+    [
+      408,
+      445,
+      "ooooo"
+    ],
+    [
+      409,
+      442.9,
+      "ooooo"
+    ],
+    [
+      410,
+      438.9,
+      "ooooo"
+    ],
+    [
+      411,
+      436.3,
+      "ooooo"
+    ],
+    [
+      412,
+      433.6,
+      "ooooo"
+    ],
+    [
+      413,
+      434.4,
+      "ooooo"
+    ],
+    [
+      414,
+      438.8,
+      "ooooo"
+    ],
+    [
+      415,
+      443.4,
+      "ooooo"
+    ],
+    [
+      416,
+      447.2,
+      "ooooo"
+    ],
+    [
+      417,
+      445.5,
+      "ooooo"
+    ],
+    [
+      418,
+      439.2,
+      "ooooo"
+    ],
+    [
+      419,
+      434.2,
+      "oeooo"
+    ],
+    [
+      420,
+      432.1,
+      "ooooo"
+    ],
+    [
+      421,
+      432.9,
+      "ooooo"
+    ],
+    [
+      422,
+      432.9,
+      "ooooo"
+    ],
+    [
+      423,
+      429.5,
+      "ooooo"
+    ],
+    [
+      424,
+      428.7,
+      "ooooo"
+    ],
+    [
+      425,
+      431.7,
+      "ooooo"
+    ],
+    [
+      426,
+      438.9,
+      "ooeoo"
+    ],
+    [
+      427,
+      440.6,
+      "ooeoo"
+    ],
+    [
+      428,
+      441.8,
+      "ooeoo"
+    ],
+    [
+      429,
+      438.8,
+      "ooooo"
+    ],
+    [
+      430,
+      435.7,
+      "oeeoo"
+    ],
+    [
+      431,
+      436.8,
+      "ooooo"
+    ],
+    [
+      432,
+      441.6,
+      "ooeoo"
+    ],
+    [
+      433,
+      440.5,
+      "ooeoo"
+    ],
+    [
+      434,
+      439.9,
+      "eeeoo"
+    ],
+    [
+      435,
+      435.2,
+      "eeeee"
+    ],
+    [
+      436,
+      427.2,
+      "ooooo"
+    ],
+    [
+      437,
+      423.2,
+      "ooooo"
+    ],
+    [
+      438,
+      419.8,
+      "ooooo"
+    ],
+    [
+      439,
+      419.4,
+      "eeeoo"
+    ],
+    [
+      440,
+      420.9,
+      "oeooo"
+    ],
+    [
+      441,
+      421.5,
+      "ooooo"
+    ],
+    [
+      442,
+      421.5,
+      "ooooo"
+    ],
+    [
+      443,
+      422.5,
+      "ooooo"
+    ],
+    [
+      444,
+      423.8,
+      "eoeoo"
+    ],
+    [
+      445,
+      427.7,
+      "ooooo"
+    ],
+    [
+      446,
+      433.2,
+      "ooooo"
+    ],
+    [
+      447,
+      433.8,
+      "ooooo"
+    ],
+    [
+      448,
+      434.8,
+      "oo-oo"
+    ]
+  ],
+  "video": {
+    "name": "How To Low Bar Squat Torso Angle Butt Wink Reaching Depth_6m00s-6m15s.mp4",
+    "width": 1920,
+    "height": 1080,
+    "duration": 14.981633
+  },
+  "link": {
+    "link": "https://www.youtube.com/watch?v=bbNA17KjBzU",
+    "from": "6:00",
+    "to": "6:15",
+    "savedAs": "evidence/raw/yt_bbNA17KjBzU_6m00-6m15/How To Low Bar Squat Torso Angle Butt Wink Reaching Depth_6m00s-6m15s.mp4"
+  },
+  "analysisSeconds": 86.952
+}

@@ -25,13 +25,25 @@ measurement:
   max_gap_fill_frames: 6              # gaps longer than this are left empty, never invented
   patella_top_above_knee_center: 0.15 # top of kneecap ≈ knee joint centre minus 15% of thigh length (calibrated by eye on the common sample; ~0.2 observed there)
   min_rep_depth_thigh_lengths: 0.35   # hip must drop at least this far for a movement to count as a rep
+  max_bottom_knee_angle_deg: 150      # ...and bend the knees: a "bottom" with straighter legs (hip, knee and ankle all seen) is a walk-out step, not a rep
   side_view_max_hip_separation: 0.45  # left/right hip horizontal gap ÷ thigh length; above = not a side view
+  side_view_oblique_hip_separation: 0.27 # ...above this = camera at an angle: only hip drive judged (square views measured 0.05–0.17, angled ones 0.29–0.31)
+  max_ankle_shift_thigh_lengths: 0.3 # within a rep the ankle moving up/down more than this = camera or feet moved → rep not judged (still camera: 0.02–0.14)
+  max_size_change: 1.3                # within a rep the shin or plate changing size more than this (90th ÷ 10th pct) = camera moved/zoomed or a cut (still camera: ≤ 1.15); plate only on square views
   min_thigh_px: 100                   # thigh shorter than this in video pixels → body-position checks not judged (verified: 51 px gave a false depth call)
   max_camera_tilt_deg: 6              # floor line under the feet (while standing) more than this off level → front-to-back checks not judged
   min_uncertainty:                    # floor on measurement uncertainty (landmark error is never zero)
     depth_pct: 8                      # % of thigh length; the hip point is a joint-centre estimate, not the crease (verified on the common sample)
     foot_lengths: 0.04
     degrees: 3
+  # "Foot length" in this file is the distance between the pose model's heel and toe points: about three quarters
+  # of the shoe's length (measured 0.71–0.77 on the evidence videos), so 0.1 foot lengths is roughly 2 cm.
+  bar_perspective:                    # the plate is ~0.6 m nearer the camera than the feet (it sits at the end of the bar)
+    k_min: 1.0                        # bar position in the plane of the feet = plate centre − k × (bar end − plate centre);
+    k_max: 1.9                        #   k from Olympic-bar geometry (sleeve 0.25–0.4 m beyond the plate, feet 0.5–0.75 m in, camera 2–4 m away)
+    allowance_without_bar_end_fl: 0.25 # bar end not found: camera angle unknown; ±0.25 foot lengths ≈ a 5° angle
+    drift_scale_uncertainty: 0.2      # bar end not found: bar travel looks 10–30% larger at the plate than at the feet → ±20% of the value
+    min_plate_radius_px: 60           # bar end only trusted on a plate at least this big (video pixels); below, it is a few pixels across
 
 # Shown when a value is within its measurement uncertainty of a threshold.
 borderline_feedback: "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty."
@@ -80,7 +92,7 @@ criteria:
       unit: "foot lengths (+ = toward the toes)"
       meets_when: { op: abs_lte, value: 0.15 }
       threshold_origin: app_tolerance
-      threshold_note: "The document says 'directly over' and gives no tolerance; it also notes that at light weights the bar may sit forward of the midfoot (ref p.8). 0.15 foot lengths (about 4 cm) is the app's allowance for landmark and perspective error."
+      threshold_note: "The document says 'directly over' and gives no tolerance; it also notes that at light weights the bar may sit forward of the midfoot (ref p.8). 0.15 foot lengths (about 3 cm) is the app's allowance for landmark error. Perspective (the plate is nearer the camera than the feet) is measured from the end of the bar and corrected, or added to the uncertainty when the bar end is not visible."
       allow_estimated_points: false
       max_uncertainty: 0.15            # app setting: noisier than this → cannot assess
     feedback:
@@ -102,7 +114,7 @@ criteria:
       unit: "foot lengths of side-to-side travel"
       meets_when: { op: lte, value: 0.25 }
       threshold_origin: app_tolerance
-      threshold_note: "The document calls a straight vertical path the most efficient but gives no tolerance. 0.25 foot lengths (about 7 cm) of total horizontal travel is the app's allowance."
+      threshold_note: "The document calls a straight vertical path the most efficient but gives no tolerance. 0.25 foot lengths (about 5 cm) of total horizontal travel is the app's allowance."
       allow_estimated_points: false
       max_uncertainty: 0.15            # app setting: noisier than this → cannot assess
     feedback:

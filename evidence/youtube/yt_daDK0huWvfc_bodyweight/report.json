@@ -1,0 +1,4197 @@
+{
+  "quality": {
+    "fatal": null,
+    "warnings": [
+      "A round object was tracked, but it did not move up and down with you, so it is not your barbell; bar checks are not judged. Make sure the weight plate on the bar is in view."
+    ],
+    "poseCoverage": 1,
+    "barCoverage": 0,
+    "sideViewRatio": 0.04570533904388016,
+    "floorTiltDeg": -2.0557619995815912,
+    "side": "left",
+    "facing": -1,
+    "thighPx": 115.1478339001383,
+    "footPx": 65.17141569865792,
+    "delegate": "CPU",
+    "analysisFps": 30
+  },
+  "timings": {
+    "load_model_s": 1.3685,
+    "pose_and_bar_s": 46.98690000000596,
+    "process_s": 0.0065,
+    "mirror_check_s": 1.794300000011921
+  },
+  "reps": [
+    {
+      "index": 1,
+      "start": 7,
+      "bottom": 55,
+      "end": 81,
+      "complete": true,
+      "bottomConfirmed": true,
+      "depthThighLengths": 1.5174066988521893,
+      "bottomTime": 1.85
+    },
+    {
+      "index": 2,
+      "start": 133,
+      "bottom": 175,
+      "end": 204,
+      "complete": true,
+      "bottomConfirmed": true,
+      "depthThighLengths": 1.480488674698081,
+      "bottomTime": 5.85
+    },
+    {
+      "index": 3,
+      "start": 252,
+      "bottom": 294,
+      "end": 326,
+      "complete": true,
+      "bottomConfirmed": true,
+      "depthThighLengths": 1.543767756145795,
+      "bottomTime": 9.816666666666666
+    }
+  ],
+  "metrics": {
+    "1": {
+      "hip_below_patella_top_pct": {
+        "value": 42.10028030588012,
+        "unit": "% of thigh length",
+        "frame": 55,
+        "time": 1.85,
+        "uncertainty": 8,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "kneecap top",
+            "source": "derived"
+          }
+        ],
+        "note": "Positive = hip below the estimated top of the kneecap.",
+        "extra": {
+          "hip_below_knee_center_pct": 27.10028030588011,
+          "knee_top_y": 460.44240912932594,
+          "hip_x": 757.7932448614212,
+          "hip_y": 508.9199699674334,
+          "knee_x": 647.9391334170385,
+          "knee_y": 477.7145842143467,
+          "mirror_check_delta": 1.0630832014732903
+        }
+      },
+      "bar_midfoot_worst_offset_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 55,
+        "time": 1.85,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The bar was tracked in only 0% of this rep."
+      },
+      "bar_path_drift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 55,
+        "time": 1.85,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The bar was tracked in only 0% of this rep."
+      },
+      "back_angle_bottom_deg": {
+        "value": 56.46489406276791,
+        "unit": "degrees above horizontal",
+        "frame": 55,
+        "time": 1.85,
+        "uncertainty": 3.64416628081264,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Torso line from hip to shoulder.",
+        "extra": {
+          "thigh_short_fraction": 0.008229098604824698,
+          "hip_slide_uncertainty_deg": 0.23192775445842528,
+          "mirror_check_delta": 0.20805695157476123
+        }
+      },
+      "early_ascent_back_angle_change_deg": {
+        "value": 4.445047556410735,
+        "unit": "degrees of torso rise",
+        "frame": 72,
+        "time": 2.4166666666666665,
+        "uncertainty": 4.24373266529675,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Back angle 56° at the bottom → 61° once the hips had risen 30%.",
+        "extra": {
+          "angle_bottom": 56.46489406276791,
+          "angle_early_ascent": 60.909941619178646,
+          "bottom_frame": 55
+        }
+      },
+      "knee_ahead_of_toe_fl": {
+        "value": 0.1813143305485839,
+        "unit": "foot lengths",
+        "frame": 55,
+        "time": 1.85,
+        "uncertainty": 0.10081773581063708,
+        "inputs": [
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          }
+        ],
+        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 0.10 foot lengths, so the uncertainty is at least that.",
+        "extra": {
+          "mirror_check_delta": 0.10081773581063708
+        }
+      },
+      "heel_lift_fl": {
+        "value": 0.136112880123201,
+        "unit": "foot lengths",
+        "frame": 32,
+        "time": 1.0833333333333333,
+        "uncertainty": 0.068375021605239,
+        "inputs": [
+          {
+            "name": "heel",
+            "source": "observed"
+          }
+        ],
+        "note": "Largest rise of the heel above its starting height during the rep."
+      }
+    },
+    "2": {
+      "hip_below_patella_top_pct": {
+        "value": 37.811314855861646,
+        "unit": "% of thigh length",
+        "frame": 175,
+        "time": 5.85,
+        "uncertainty": 8,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "kneecap top",
+            "source": "derived"
+          }
+        ],
+        "note": "Positive = hip below the estimated top of the kneecap.",
+        "extra": {
+          "hip_below_knee_center_pct": 22.811314855861625,
+          "knee_top_y": 461.130029428529,
+          "hip_x": 704.0570867629277,
+          "hip_y": 504.66893945421486,
+          "knee_x": 592.4616059802827,
+          "knee_y": 478.40220451354975,
+          "mirror_check_delta": -0.9910407169533073
+        }
+      },
+      "bar_midfoot_worst_offset_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 175,
+        "time": 5.85,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The bar was tracked in only 0% of this rep."
+      },
+      "bar_path_drift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 175,
+        "time": 5.85,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The bar was tracked in only 0% of this rep."
+      },
+      "back_angle_bottom_deg": {
+        "value": 52.988149767895074,
+        "unit": "degrees above horizontal",
+        "frame": 175,
+        "time": 5.85,
+        "uncertainty": 3.638724432160017,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Torso line from hip to shoulder.",
+        "extra": {
+          "thigh_short_fraction": 0.004366223645121254,
+          "hip_slide_uncertainty_deg": 0.11898779044311425,
+          "mirror_check_delta": 2.818778709469882
+        }
+      },
+      "early_ascent_back_angle_change_deg": {
+        "value": 5.211926950998496,
+        "unit": "degrees of torso rise",
+        "frame": 193,
+        "time": 6.45,
+        "uncertainty": 4.282398925088659,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Back angle 53° at the bottom → 58° once the hips had risen 30%.",
+        "extra": {
+          "angle_bottom": 52.988149767895074,
+          "angle_early_ascent": 58.20007671889357,
+          "bottom_frame": 175
+        }
+      },
+      "knee_ahead_of_toe_fl": {
+        "value": 0.3051660023618096,
+        "unit": "foot lengths",
+        "frame": 175,
+        "time": 5.85,
+        "uncertainty": 0.0792575843890799,
+        "inputs": [
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          }
+        ],
+        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 0.08 foot lengths, so the uncertainty is at least that.",
+        "extra": {
+          "mirror_check_delta": 0.0792575843890799
+        }
+      },
+      "heel_lift_fl": {
+        "value": 0.1771815494010419,
+        "unit": "foot lengths",
+        "frame": 149,
+        "time": 4.983333333333333,
+        "uncertainty": 0.07252042118099096,
+        "inputs": [
+          {
+            "name": "heel",
+            "source": "observed"
+          }
+        ],
+        "note": "Largest rise of the heel above its starting height during the rep."
+      }
+    },
+    "3": {
+      "hip_below_patella_top_pct": {
+        "value": 45.70769506587142,
+        "unit": "% of thigh length",
+        "frame": 294,
+        "time": 9.816666666666666,
+        "uncertainty": 8,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "kneecap top",
+            "source": "derived"
+          }
+        ],
+        "note": "Positive = hip below the estimated top of the kneecap.",
+        "extra": {
+          "hip_below_knee_center_pct": 30.707695065871405,
+          "knee_top_y": 459.3239678200782,
+          "hip_x": 758.9205206008183,
+          "hip_y": 511.95538861410955,
+          "knee_x": 652.126737322126,
+          "knee_y": 476.596142905099,
+          "mirror_check_delta": 0.06712287357500202
+        }
+      },
+      "bar_midfoot_worst_offset_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 294,
+        "time": 9.816666666666666,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The bar was tracked in only 0% of this rep."
+      },
+      "bar_path_drift_fl": {
+        "value": null,
+        "unit": "foot lengths",
+        "frame": 294,
+        "time": 9.816666666666666,
+        "uncertainty": 0,
+        "inputs": [],
+        "reason": "The bar was tracked in only 0% of this rep."
+      },
+      "back_angle_bottom_deg": {
+        "value": 58.47974943867809,
+        "unit": "degrees above horizontal",
+        "frame": 294,
+        "time": 9.816666666666666,
+        "uncertainty": 3.692373518112541,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Torso line from hip to shoulder.",
+        "extra": {
+          "thigh_short_fraction": 0.023036058198391402,
+          "hip_slide_uncertainty_deg": 0.6383296940728087,
+          "mirror_check_delta": 0.30082796136692025
+        }
+      },
+      "early_ascent_back_angle_change_deg": {
+        "value": 0.7793192302310032,
+        "unit": "degrees of torso rise",
+        "frame": 314,
+        "time": 10.483333333333333,
+        "uncertainty": 4.290392149714882,
+        "inputs": [
+          {
+            "name": "hip",
+            "source": "observed"
+          },
+          {
+            "name": "shoulder",
+            "source": "observed"
+          }
+        ],
+        "note": "Back angle 58° at the bottom → 59° once the hips had risen 30%.",
+        "extra": {
+          "angle_bottom": 58.47974943867809,
+          "angle_early_ascent": 59.259068668909094,
+          "bottom_frame": 294
+        }
+      },
+      "knee_ahead_of_toe_fl": {
+        "value": 0.1114172781364263,
+        "unit": "foot lengths",
+        "frame": 294,
+        "time": 9.816666666666666,
+        "uncertainty": 0.08648059216836035,
+        "inputs": [
+          {
+            "name": "knee",
+            "source": "observed"
+          },
+          {
+            "name": "toe",
+            "source": "observed"
+          }
+        ],
+        "note": "Re-checked on the mirrored picture, the pose model's answer moved by 0.09 foot lengths, so the uncertainty is at least that.",
+        "extra": {
+          "mirror_check_delta": 0.08648059216836035
+        }
+      },
+      "heel_lift_fl": {
+        "value": 0.1288950358161434,
+        "unit": "foot lengths",
+        "frame": 273,
+        "time": 9.116666666666667,
+        "uncertainty": 0.061175991174467904,
+        "inputs": [
+          {
+            "name": "heel",
+            "source": "observed"
+          }
+        ],
+        "note": "Largest rise of the heel above its starting height during the rep."
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "r1-depth",
+      "rep": 1,
+      "criterion": "depth",
+      "result": "meets",
+      "value": 42.10028030588012,
+      "uncertainty": 8,
+      "unit": "% of thigh length",
+      "time": 1.85,
+      "frame": 55,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "kneecap top",
+          "source": "derived"
+        }
+      ],
+      "standard": "greater than 0 % of thigh length (from the document)",
+      "explanation": "Measured 42 ± 8.0 % of thigh length at 1.85 s; the standard is greater than 0 % of thigh length (from the document).",
+      "feedback": "Your hip dropped below the top of your knee at the bottom, which is the document's definition of a full-depth squat.",
+      "notes": [
+        "Positive = hip below the estimated top of the kneecap."
+      ],
+      "pages": [
+        2,
+        15,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "r1-bar_over_midfoot",
+      "rep": 1,
+      "criterion": "bar_over_midfoot",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 1.85,
+      "frame": 55,
+      "inputs": [],
+      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
+      "explanation": "The bar was tracked in only 0% of this rep.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
+      "notes": [
+        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load."
+      ],
+      "pages": [
+        8,
+        8,
+        11,
+        32
+      ]
+    },
+    {
+      "id": "r1-bar_path_vertical",
+      "rep": 1,
+      "criterion": "bar_path_vertical",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 1.85,
+      "frame": 55,
+      "inputs": [],
+      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
+      "explanation": "The bar was tracked in only 0% of this rep.",
+      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
+      "notes": [],
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "r1-back_angle",
+      "rep": 1,
+      "criterion": "back_angle",
+      "result": "cannot_assess",
+      "value": 56.46489406276791,
+      "uncertainty": 3.64416628081264,
+      "unit": "degrees above horizontal",
+      "time": 1.85,
+      "frame": 55,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
+      "explanation": "Measured 56 ± 3.6 degrees above horizontal at 1.85 s; the standard is between 30 and 60 degrees above horizontal (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
+      "feedback": "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty.",
+      "notes": [
+        "Torso line from hip to shoulder."
+      ],
+      "pages": [
+        11,
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r1-knee_position",
+      "rep": 1,
+      "criterion": "knee_position",
+      "result": "cannot_assess",
+      "value": 0.1813143305485839,
+      "uncertainty": 0.10081773581063708,
+      "unit": "foot lengths",
+      "time": 1.85,
+      "frame": 55,
+      "inputs": [
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        }
+      ],
+      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
+      "explanation": "Measured 0.18 ± 0.10 foot lengths (+ = knee ahead of toe tip) at 1.85 s; the standard is between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
+      "feedback": "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty.",
+      "notes": [
+        "Re-checked on the mirrored picture, the pose model's answer moved by 0.10 foot lengths, so the uncertainty is at least that."
+      ],
+      "pages": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "r1-hip_drive",
+      "rep": 1,
+      "criterion": "hip_drive",
+      "result": "meets",
+      "value": 4.445047556410735,
+      "uncertainty": 4.24373266529675,
+      "unit": "degrees of torso rise",
+      "time": 2.4166666666666665,
+      "frame": 72,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
+      "explanation": "Measured 4.4 ± 4.2 degrees the torso rises in the first third of the ascent at 2.42 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule).",
+      "feedback": "Your back angle held as you came out of the bottom, consistent with driving the hips up rather than lifting the chest.",
+      "notes": [
+        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
+        "Indirect (proxy) measurement.",
+        "Back angle 56° at the bottom → 61° once the hips had risen 30%."
+      ],
+      "pages": [
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r2-depth",
+      "rep": 2,
+      "criterion": "depth",
+      "result": "meets",
+      "value": 37.811314855861646,
+      "uncertainty": 8,
+      "unit": "% of thigh length",
+      "time": 5.85,
+      "frame": 175,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "kneecap top",
+          "source": "derived"
+        }
+      ],
+      "standard": "greater than 0 % of thigh length (from the document)",
+      "explanation": "Measured 38 ± 8.0 % of thigh length at 5.85 s; the standard is greater than 0 % of thigh length (from the document).",
+      "feedback": "Your hip dropped below the top of your knee at the bottom, which is the document's definition of a full-depth squat.",
+      "notes": [
+        "Positive = hip below the estimated top of the kneecap."
+      ],
+      "pages": [
+        2,
+        15,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "r2-bar_over_midfoot",
+      "rep": 2,
+      "criterion": "bar_over_midfoot",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 5.85,
+      "frame": 175,
+      "inputs": [],
+      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
+      "explanation": "The bar was tracked in only 0% of this rep.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
+      "notes": [
+        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load."
+      ],
+      "pages": [
+        8,
+        8,
+        11,
+        32
+      ]
+    },
+    {
+      "id": "r2-bar_path_vertical",
+      "rep": 2,
+      "criterion": "bar_path_vertical",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 5.85,
+      "frame": 175,
+      "inputs": [],
+      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
+      "explanation": "The bar was tracked in only 0% of this rep.",
+      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
+      "notes": [],
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "r2-back_angle",
+      "rep": 2,
+      "criterion": "back_angle",
+      "result": "meets",
+      "value": 52.988149767895074,
+      "uncertainty": 3.638724432160017,
+      "unit": "degrees above horizontal",
+      "time": 5.85,
+      "frame": 175,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
+      "explanation": "Measured 53 ± 3.6 degrees above horizontal at 5.85 s; the standard is between 30 and 60 degrees above horizontal (app tolerance, not a document rule).",
+      "feedback": "Your back angle at the bottom was in the range the document describes (about 45°, clearly not vertical).",
+      "notes": [
+        "Torso line from hip to shoulder."
+      ],
+      "pages": [
+        11,
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r2-knee_position",
+      "rep": 2,
+      "criterion": "knee_position",
+      "result": "cannot_assess",
+      "value": 0.3051660023618096,
+      "uncertainty": 0.0792575843890799,
+      "unit": "foot lengths",
+      "time": 5.85,
+      "frame": 175,
+      "inputs": [
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        }
+      ],
+      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
+      "explanation": "Measured 0.31 ± 0.08 foot lengths (+ = knee ahead of toe tip) at 5.85 s; the standard is between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
+      "feedback": "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty.",
+      "notes": [
+        "Re-checked on the mirrored picture, the pose model's answer moved by 0.08 foot lengths, so the uncertainty is at least that."
+      ],
+      "pages": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "r2-hip_drive",
+      "rep": 2,
+      "criterion": "hip_drive",
+      "result": "meets",
+      "value": 5.211926950998496,
+      "uncertainty": 4.282398925088659,
+      "unit": "degrees of torso rise",
+      "time": 6.45,
+      "frame": 193,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
+      "explanation": "Measured 5.2 ± 4.3 degrees the torso rises in the first third of the ascent at 6.45 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule).",
+      "feedback": "Your back angle held as you came out of the bottom, consistent with driving the hips up rather than lifting the chest.",
+      "notes": [
+        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
+        "Indirect (proxy) measurement.",
+        "Back angle 53° at the bottom → 58° once the hips had risen 30%."
+      ],
+      "pages": [
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r3-depth",
+      "rep": 3,
+      "criterion": "depth",
+      "result": "meets",
+      "value": 45.70769506587142,
+      "uncertainty": 8,
+      "unit": "% of thigh length",
+      "time": 9.816666666666666,
+      "frame": 294,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "kneecap top",
+          "source": "derived"
+        }
+      ],
+      "standard": "greater than 0 % of thigh length (from the document)",
+      "explanation": "Measured 46 ± 8.0 % of thigh length at 9.82 s; the standard is greater than 0 % of thigh length (from the document).",
+      "feedback": "Your hip dropped below the top of your knee at the bottom, which is the document's definition of a full-depth squat.",
+      "notes": [
+        "Positive = hip below the estimated top of the kneecap."
+      ],
+      "pages": [
+        2,
+        15,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "r3-bar_over_midfoot",
+      "rep": 3,
+      "criterion": "bar_over_midfoot",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 9.816666666666666,
+      "frame": 294,
+      "inputs": [],
+      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
+      "explanation": "The bar was tracked in only 0% of this rep.",
+      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
+      "notes": [
+        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load."
+      ],
+      "pages": [
+        8,
+        8,
+        11,
+        32
+      ]
+    },
+    {
+      "id": "r3-bar_path_vertical",
+      "rep": 3,
+      "criterion": "bar_path_vertical",
+      "result": "cannot_assess",
+      "value": null,
+      "uncertainty": 0,
+      "unit": "foot lengths",
+      "time": 9.816666666666666,
+      "frame": 294,
+      "inputs": [],
+      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
+      "explanation": "The bar was tracked in only 0% of this rep.",
+      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
+      "notes": [],
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "r3-back_angle",
+      "rep": 3,
+      "criterion": "back_angle",
+      "result": "cannot_assess",
+      "value": 58.47974943867809,
+      "uncertainty": 3.692373518112541,
+      "unit": "degrees above horizontal",
+      "time": 9.816666666666666,
+      "frame": 294,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
+      "explanation": "Measured 58 ± 3.7 degrees above horizontal at 9.82 s; the standard is between 30 and 60 degrees above horizontal (app tolerance, not a document rule). The value is within measurement uncertainty of the threshold, so it is too close to call.",
+      "feedback": "This measurement landed within its uncertainty of the threshold, so the app will not call it either way. A steadier, square-on side view with your whole body in frame narrows the uncertainty.",
+      "notes": [
+        "Torso line from hip to shoulder."
+      ],
+      "pages": [
+        11,
+        22,
+        32,
+        35
+      ]
+    },
+    {
+      "id": "r3-knee_position",
+      "rep": 3,
+      "criterion": "knee_position",
+      "result": "meets",
+      "value": 0.1114172781364263,
+      "uncertainty": 0.08648059216836035,
+      "unit": "foot lengths",
+      "time": 9.816666666666666,
+      "frame": 294,
+      "inputs": [
+        {
+          "name": "knee",
+          "source": "observed"
+        },
+        {
+          "name": "toe",
+          "source": "observed"
+        }
+      ],
+      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
+      "explanation": "Measured 0.11 ± 0.09 foot lengths (+ = knee ahead of toe tip) at 9.82 s; the standard is between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule).",
+      "feedback": "Your knees finished roughly over the front of your toes, as the document describes for the bottom position.",
+      "notes": [
+        "Re-checked on the mirrored picture, the pose model's answer moved by 0.09 foot lengths, so the uncertainty is at least that."
+      ],
+      "pages": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "r3-hip_drive",
+      "rep": 3,
+      "criterion": "hip_drive",
+      "result": "meets",
+      "value": 0.7793192302310032,
+      "uncertainty": 4.290392149714882,
+      "unit": "degrees of torso rise",
+      "time": 10.483333333333333,
+      "frame": 314,
+      "inputs": [
+        {
+          "name": "hip",
+          "source": "observed"
+        },
+        {
+          "name": "shoulder",
+          "source": "observed"
+        }
+      ],
+      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
+      "explanation": "Measured 0.78 ± 4.3 degrees the torso rises in the first third of the ascent at 10.48 s; the standard is at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule).",
+      "feedback": "Your back angle held as you came out of the bottom, consistent with driving the hips up rather than lifting the chest.",
+      "notes": [
+        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
+        "Indirect (proxy) measurement.",
+        "Back angle 58° at the bottom → 59° once the hips had risen 30%."
+      ],
+      "pages": [
+        22,
+        32,
+        35
+      ]
+    }
+  ],
+  "coach": {
+    "status": "off",
+    "reason": "turned off in settings"
+  },
+  "bar": [
+    [
+      0,
+      null
+    ],
+    [
+      1,
+      null
+    ],
+    [
+      2,
+      null
+    ],
+    [
+      3,
+      null
+    ],
+    [
+      4,
+      null
+    ],
+    [
+      5,
+      null
+    ],
+    [
+      6,
+      null
+    ],
+    [
+      7,
+      null
+    ],
+    [
+      8,
+      null
+    ],
+    [
+      9,
+      null
+    ],
+    [
+      10,
+      null
+    ],
+    [
+      11,
+      null
+    ],
+    [
+      12,
+      null
+    ],
+    [
+      13,
+      null
+    ],
+    [
+      14,
+      null
+    ],
+    [
+      15,
+      null
+    ],
+    [
+      16,
+      null
+    ],
+    [
+      17,
+      null
+    ],
+    [
+      18,
+      null
+    ],
+    [
+      19,
+      null
+    ],
+    [
+      20,
+      null
+    ],
+    [
+      21,
+      null
+    ],
+    [
+      22,
+      null
+    ],
+    [
+      23,
+      null
+    ],
+    [
+      24,
+      null
+    ],
+    [
+      25,
+      null
+    ],
+    [
+      26,
+      null
+    ],
+    [
+      27,
+      null
+    ],
+    [
+      28,
+      null
+    ],
+    [
+      29,
+      null
+    ],
+    [
+      30,
+      null
+    ],
+    [
+      31,
+      null
+    ],
+    [
+      32,
+      null
+    ],
+    [
+      33,
+      null
+    ],
+    [
+      34,
+      null
+    ],
+    [
+      35,
+      null
+    ],
+    [
+      36,
+      null
+    ],
+    [
+      37,
+      null
+    ],
+    [
+      38,
+      null
+    ],
+    [
+      39,
+      null
+    ],
+    [
+      40,
+      null
+    ],
+    [
+      41,
+      null
+    ],
+    [
+      42,
+      null
+    ],
+    [
+      43,
+      null
+    ],
+    [
+      44,
+      null
+    ],
+    [
+      45,
+      null
+    ],
+    [
+      46,
+      null
+    ],
+    [
+      47,
+      null
+    ],
+    [
+      48,
+      null
+    ],
+    [
+      49,
+      null
+    ],
+    [
+      50,
+      null
+    ],
+    [
+      51,
+      null
+    ],
+    [
+      52,
+      null
+    ],
+    [
+      53,
+      null
+    ],
+    [
+      54,
+      null
+    ],
+    [
+      55,
+      null
+    ],
+    [
+      56,
+      null
+    ],
+    [
+      57,
+      null
+    ],
+    [
+      58,
+      null
+    ],
+    [
+      59,
+      null
+    ],
+    [
+      60,
+      null
+    ],
+    [
+      61,
+      null
+    ],
+    [
+      62,
+      null
+    ],
+    [
+      63,
+      null
+    ],
+    [
+      64,
+      null
+    ],
+    [
+      65,
+      null
+    ],
+    [
+      66,
+      null
+    ],
+    [
+      67,
+      null
+    ],
+    [
+      68,
+      null
+    ],
+    [
+      69,
+      null
+    ],
+    [
+      70,
+      null
+    ],
+    [
+      71,
+      null
+    ],
+    [
+      72,
+      null
+    ],
+    [
+      73,
+      null
+    ],
+    [
+      74,
+      null
+    ],
+    [
+      75,
+      null
+    ],
+    [
+      76,
+      null
+    ],
+    [
+      77,
+      null
+    ],
+    [
+      78,
+      null
+    ],
+    [
+      79,
+      null
+    ],
+    [
+      80,
+      null
+    ],
+    [
+      81,
+      null
+    ],
+    [
+      82,
+      null
+    ],
+    [
+      83,
+      null
+    ],
+    [
+      84,
+      null
+    ],
+    [
+      85,
+      null
+    ],
+    [
+      86,
+      null
+    ],
+    [
+      87,
+      null
+    ],
+    [
+      88,
+      null
+    ],
+    [
+      89,
+      null
+    ],
+    [
+      90,
+      null
+    ],
+    [
+      91,
+      null
+    ],
+    [
+      92,
+      null
+    ],
+    [
+      93,
+      null
+    ],
+    [
+      94,
+      null
+    ],
+    [
+      95,
+      null
+    ],
+    [
+      96,
+      null
+    ],
+    [
+      97,
+      null
+    ],
+    [
+      98,
+      null
+    ],
+    [
+      99,
+      null
+    ],
+    [
+      100,
+      null
+    ],
+    [
+      101,
+      null
+    ],
+    [
+      102,
+      null
+    ],
+    [
+      103,
+      null
+    ],
+    [
+      104,
+      null
+    ],
+    [
+      105,
+      null
+    ],
+    [
+      106,
+      null
+    ],
+    [
+      107,
+      null
+    ],
+    [
+      108,
+      null
+    ],
+    [
+      109,
+      null
+    ],
+    [
+      110,
+      null
+    ],
+    [
+      111,
+      null
+    ],
+    [
+      112,
+      null
+    ],
+    [
+      113,
+      null
+    ],
+    [
+      114,
+      null
+    ],
+    [
+      115,
+      null
+    ],
+    [
+      116,
+      null
+    ],
+    [
+      117,
+      null
+    ],
+    [
+      118,
+      null
+    ],
+    [
+      119,
+      null
+    ],
+    [
+      120,
+      null
+    ],
+    [
+      121,
+      null
+    ],
+    [
+      122,
+      null
+    ],
+    [
+      123,
+      null
+    ],
+    [
+      124,
+      null
+    ],
+    [
+      125,
+      null
+    ],
+    [
+      126,
+      null
+    ],
+    [
+      127,
+      null
+    ],
+    [
+      128,
+      null
+    ],
+    [
+      129,
+      null
+    ],
+    [
+      130,
+      null
+    ],
+    [
+      131,
+      null
+    ],
+    [
+      132,
+      null
+    ],
+    [
+      133,
+      null
+    ],
+    [
+      134,
+      null
+    ],
+    [
+      135,
+      null
+    ],
+    [
+      136,
+      null
+    ],
+    [
+      137,
+      null
+    ],
+    [
+      138,
+      null
+    ],
+    [
+      139,
+      null
+    ],
+    [
+      140,
+      null
+    ],
+    [
+      141,
+      null
+    ],
+    [
+      142,
+      null
+    ],
+    [
+      143,
+      null
+    ],
+    [
+      144,
+      null
+    ],
+    [
+      145,
+      null
+    ],
+    [
+      146,
+      null
+    ],
+    [
+      147,
+      null
+    ],
+    [
+      148,
+      null
+    ],
+    [
+      149,
+      null
+    ],
+    [
+      150,
+      null
+    ],
+    [
+      151,
+      null
+    ],
+    [
+      152,
+      null
+    ],
+    [
+      153,
+      null
+    ],
+    [
+      154,
+      null
+    ],
+    [
+      155,
+      null
+    ],
+    [
+      156,
+      null
+    ],
+    [
+      157,
+      null
+    ],
+    [
+      158,
+      null
+    ],
+    [
+      159,
+      null
+    ],
+    [
+      160,
+      null
+    ],
+    [
+      161,
+      null
+    ],
+    [
+      162,
+      null
+    ],
+    [
+      163,
+      null
+    ],
+    [
+      164,
+      null
+    ],
+    [
+      165,
+      null
+    ],
+    [
+      166,
+      null
+    ],
+    [
+      167,
+      null
+    ],
+    [
+      168,
+      null
+    ],
+    [
+      169,
+      null
+    ],
+    [
+      170,
+      null
+    ],
+    [
+      171,
+      null
+    ],
+    [
+      172,
+      null
+    ],
+    [
+      173,
+      null
+    ],
+    [
+      174,
+      null
+    ],
+    [
+      175,
+      null
+    ],
+    [
+      176,
+      null
+    ],
+    [
+      177,
+      null
+    ],
+    [
+      178,
+      null
+    ],
+    [
+      179,
+      null
+    ],
+    [
+      180,
+      null
+    ],
+    [
+      181,
+      null
+    ],
+    [
+      182,
+      null
+    ],
+    [
+      183,
+      null
+    ],
+    [
+      184,
+      null
+    ],
+    [
+      185,
+      null
+    ],
+    [
+      186,
+      null
+    ],
+    [
+      187,
+      null
+    ],
+    [
+      188,
+      null
+    ],
+    [
+      189,
+      null
+    ],
+    [
+      190,
+      null
+    ],
+    [
+      191,
+      null
+    ],
+    [
+      192,
+      null
+    ],
+    [
+      193,
+      null
+    ],
+    [
+      194,
+      null
+    ],
+    [
+      195,
+      null
+    ],
+    [
+      196,
+      null
+    ],
+    [
+      197,
+      null
+    ],
+    [
+      198,
+      null
+    ],
+    [
+      199,
+      null
+    ],
+    [
+      200,
+      null
+    ],
+    [
+      201,
+      null
+    ],
+    [
+      202,
+      null
+    ],
+    [
+      203,
+      null
+    ],
+    [
+      204,
+      null
+    ],
+    [
+      205,
+      null
+    ],
+    [
+      206,
+      null
+    ],
+    [
+      207,
+      null
+    ],
+    [
+      208,
+      null
+    ],
+    [
+      209,
+      null
+    ],
+    [
+      210,
+      null
+    ],
+    [
+      211,
+      null
+    ],
+    [
+      212,
+      null
+    ],
+    [
+      213,
+      null
+    ],
+    [
+      214,
+      null
+    ],
+    [
+      215,
+      null
+    ],
+    [
+      216,
+      null
+    ],
+    [
+      217,
+      null
+    ],
+    [
+      218,
+      null
+    ],
+    [
+      219,
+      null
+    ],
+    [
+      220,
+      null
+    ],
+    [
+      221,
+      null
+    ],
+    [
+      222,
+      null
+    ],
+    [
+      223,
+      null
+    ],
+    [
+      224,
+      null
+    ],
+    [
+      225,
+      null
+    ],
+    [
+      226,
+      null
+    ],
+    [
+      227,
+      null
+    ],
+    [
+      228,
+      null
+    ],
+    [
+      229,
+      null
+    ],
+    [
+      230,
+      null
+    ],
+    [
+      231,
+      null
+    ],
+    [
+      232,
+      null
+    ],
+    [
+      233,
+      null
+    ],
+    [
+      234,
+      null
+    ],
+    [
+      235,
+      null
+    ],
+    [
+      236,
+      null
+    ],
+    [
+      237,
+      null
+    ],
+    [
+      238,
+      null
+    ],
+    [
+      239,
+      null
+    ],
+    [
+      240,
+      null
+    ],
+    [
+      241,
+      null
+    ],
+    [
+      242,
+      null
+    ],
+    [
+      243,
+      null
+    ],
+    [
+      244,
+      null
+    ],
+    [
+      245,
+      null
+    ],
+    [
+      246,
+      null
+    ],
+    [
+      247,
+      null
+    ],
+    [
+      248,
+      null
+    ],
+    [
+      249,
+      null
+    ],
+    [
+      250,
+      null
+    ],
+    [
+      251,
+      null
+    ],
+    [
+      252,
+      null
+    ],
+    [
+      253,
+      null
+    ],
+    [
+      254,
+      null
+    ],
+    [
+      255,
+      null
+    ],
+    [
+      256,
+      null
+    ],
+    [
+      257,
+      null
+    ],
+    [
+      258,
+      null
+    ],
+    [
+      259,
+      null
+    ],
+    [
+      260,
+      null
+    ],
+    [
+      261,
+      null
+    ],
+    [
+      262,
+      null
+    ],
+    [
+      263,
+      null
+    ],
+    [
+      264,
+      null
+    ],
+    [
+      265,
+      null
+    ],
+    [
+      266,
+      null
+    ],
+    [
+      267,
+      null
+    ],
+    [
+      268,
+      null
+    ],
+    [
+      269,
+      null
+    ],
+    [
+      270,
+      null
+    ],
+    [
+      271,
+      null
+    ],
+    [
+      272,
+      null
+    ],
+    [
+      273,
+      null
+    ],
+    [
+      274,
+      null
+    ],
+    [
+      275,
+      null
+    ],
+    [
+      276,
+      null
+    ],
+    [
+      277,
+      null
+    ],
+    [
+      278,
+      null
+    ],
+    [
+      279,
+      null
+    ],
+    [
+      280,
+      null
+    ],
+    [
+      281,
+      null
+    ],
+    [
+      282,
+      null
+    ],
+    [
+      283,
+      null
+    ],
+    [
+      284,
+      null
+    ],
+    [
+      285,
+      null
+    ],
+    [
+      286,
+      null
+    ],
+    [
+      287,
+      null
+    ],
+    [
+      288,
+      null
+    ],
+    [
+      289,
+      null
+    ],
+    [
+      290,
+      null
+    ],
+    [
+      291,
+      null
+    ],
+    [
+      292,
+      null
+    ],
+    [
+      293,
+      null
+    ],
+    [
+      294,
+      null
+    ],
+    [
+      295,
+      null
+    ],
+    [
+      296,
+      null
+    ],
+    [
+      297,
+      null
+    ],
+    [
+      298,
+      null
+    ],
+    [
+      299,
+      null
+    ],
+    [
+      300,
+      null
+    ],
+    [
+      301,
+      null
+    ],
+    [
+      302,
+      null
+    ],
+    [
+      303,
+      null
+    ],
+    [
+      304,
+      null
+    ],
+    [
+      305,
+      null
+    ],
+    [
+      306,
+      null
+    ],
+    [
+      307,
+      null
+    ],
+    [
+      308,
+      null
+    ],
+    [
+      309,
+      null
+    ],
+    [
+      310,
+      null
+    ],
+    [
+      311,
+      null
+    ],
+    [
+      312,
+      null
+    ],
+    [
+      313,
+      null
+    ],
+    [
+      314,
+      null
+    ],
+    [
+      315,
+      null
+    ],
+    [
+      316,
+      null
+    ],
+    [
+      317,
+      null
+    ],
+    [
+      318,
+      null
+    ],
+    [
+      319,
+      null
+    ],
+    [
+      320,
+      null
+    ],
+    [
+      321,
+      null
+    ],
+    [
+      322,
+      null
+    ],
+    [
+      323,
+      null
+    ],
+    [
+      324,
+      null
+    ],
+    [
+      325,
+      null
+    ],
+    [
+      326,
+      null
+    ],
+    [
+      327,
+      null
+    ],
+    [
+      328,
+      null
+    ],
+    [
+      329,
+      null
+    ],
+    [
+      330,
+      null
+    ],
+    [
+      331,
+      null
+    ],
+    [
+      332,
+      null
+    ],
+    [
+      333,
+      null
+    ],
+    [
+      334,
+      null
+    ],
+    [
+      335,
+      null
+    ],
+    [
+      336,
+      null
+    ],
+    [
+      337,
+      null
+    ],
+    [
+      338,
+      null
+    ],
+    [
+      339,
+      null
+    ],
+    [
+      340,
+      null
+    ],
+    [
+      341,
+      null
+    ],
+    [
+      342,
+      null
+    ],
+    [
+      343,
+      null
+    ],
+    [
+      344,
+      null
+    ],
+    [
+      345,
+      null
+    ],
+    [
+      346,
+      null
+    ],
+    [
+      347,
+      null
+    ],
+    [
+      348,
+      null
+    ],
+    [
+      349,
+      null
+    ],
+    [
+      350,
+      null
+    ],
+    [
+      351,
+      null
+    ],
+    [
+      352,
+      null
+    ],
+    [
+      353,
+      null
+    ]
+  ],
+  "track": [
+    [
+      0,
+      336.4,
+      "ooooo"
+    ],
+    [
+      1,
+      336.3,
+      "ooooo"
+    ],
+    [
+      2,
+      337,
+      "ooooo"
+    ],
+    [
+      3,
+      339.6,
+      "ooooo"
+    ],
+    [
+      4,
+      341.7,
+      "ooooo"
+    ],
+    [
+      5,
+      344.7,
+      "ooooo"
+    ],
+    [
+      6,
+      346,
+      "ooooo"
+    ],
+    [
+      7,
+      347,
+      "oeooo"
+    ],
+    [
+      8,
+      348.1,
+      "ooooo"
+    ],
+    [
+      9,
+      348.6,
+      "ooooo"
+    ],
+    [
+      10,
+      349.9,
+      "ooooo"
+    ],
+    [
+      11,
+      353.2,
+      "ooooo"
+    ],
+    [
+      12,
+      356.8,
+      "ooooo"
+    ],
+    [
+      13,
+      360.7,
+      "ooooo"
+    ],
+    [
+      14,
+      364.6,
+      "ooooo"
+    ],
+    [
+      15,
+      367.8,
+      "ooooo"
+    ],
+    [
+      16,
+      370.7,
+      "ooooo"
+    ],
+    [
+      17,
+      373.3,
+      "ooooo"
+    ],
+    [
+      18,
+      376.3,
+      "ooooo"
+    ],
+    [
+      19,
+      380.1,
+      "ooooo"
+    ],
+    [
+      20,
+      384.7,
+      "ooooo"
+    ],
+    [
+      21,
+      391,
+      "ooooo"
+    ],
+    [
+      22,
+      396.7,
+      "ooooo"
+    ],
+    [
+      23,
+      402.7,
+      "ooooo"
+    ],
+    [
+      24,
+      408.1,
+      "ooooo"
+    ],
+    [
+      25,
+      413.3,
+      "ooooo"
+    ],
+    [
+      26,
+      418.4,
+      "ooooo"
+    ],
+    [
+      27,
+      424,
+      "ooooo"
+    ],
+    [
+      28,
+      429.7,
+      "ooooo"
+    ],
+    [
+      29,
+      435.8,
+      "ooooo"
+    ],
+    [
+      30,
+      441.4,
+      "ooooo"
+    ],
+    [
+      31,
+      446.7,
+      "ooooo"
+    ],
+    [
+      32,
+      451.8,
+      "ooooo"
+    ],
+    [
+      33,
+      456.3,
+      "ooooo"
+    ],
+    [
+      34,
+      461.9,
+      "ooooo"
+    ],
+    [
+      35,
+      466.8,
+      "ooooo"
+    ],
+    [
+      36,
+      471.8,
+      "ooooo"
+    ],
+    [
+      37,
+      476.9,
+      "ooooo"
+    ],
+    [
+      38,
+      481.4,
+      "ooooo"
+    ],
+    [
+      39,
+      484.6,
+      "ooooo"
+    ],
+    [
+      40,
+      488,
+      "ooooo"
+    ],
+    [
+      41,
+      489.9,
+      "ooooo"
+    ],
+    [
+      42,
+      491.9,
+      "ooooo"
+    ],
+    [
+      43,
+      494.3,
+      "ooooo"
+    ],
+    [
+      44,
+      497.2,
+      "ooooo"
+    ],
+    [
+      45,
+      499.5,
+      "ooooo"
+    ],
+    [
+      46,
+      501.9,
+      "ooooo"
+    ],
+    [
+      47,
+      503.3,
+      "ooooo"
+    ],
+    [
+      48,
+      504.6,
+      "ooooo"
+    ],
+    [
+      49,
+      505.3,
+      "ooooo"
+    ],
+    [
+      50,
+      506.1,
+      "ooooo"
+    ],
+    [
+      51,
+      506.7,
+      "ooooo"
+    ],
+    [
+      52,
+      507.5,
+      "ooooo"
+    ],
+    [
+      53,
+      508.1,
+      "ooooo"
+    ],
+    [
+      54,
+      508.8,
+      "ooooo"
+    ],
+    [
+      55,
+      508.9,
+      "ooooo"
+    ],
+    [
+      56,
+      508.9,
+      "ooooo"
+    ],
+    [
+      57,
+      508.5,
+      "ooooo"
+    ],
+    [
+      58,
+      507.6,
+      "ooooo"
+    ],
+    [
+      59,
+      507.1,
+      "ooooo"
+    ],
+    [
+      60,
+      506.4,
+      "ooooo"
+    ],
+    [
+      61,
+      505.5,
+      "ooooo"
+    ],
+    [
+      62,
+      504.5,
+      "ooooo"
+    ],
+    [
+      63,
+      501.8,
+      "ooooo"
+    ],
+    [
+      64,
+      498.2,
+      "ooooo"
+    ],
+    [
+      65,
+      494.8,
+      "ooooo"
+    ],
+    [
+      66,
+      490.1,
+      "ooooo"
+    ],
+    [
+      67,
+      484.9,
+      "ooooo"
+    ],
+    [
+      68,
+      479.5,
+      "ooooo"
+    ],
+    [
+      69,
+      473.3,
+      "ooooo"
+    ],
+    [
+      70,
+      464.9,
+      "ooooo"
+    ],
+    [
+      71,
+      456.8,
+      "ooooo"
+    ],
+    [
+      72,
+      448.1,
+      "ooooo"
+    ],
+    [
+      73,
+      437.8,
+      "ooooo"
+    ],
+    [
+      74,
+      426.9,
+      "ooooo"
+    ],
+    [
+      75,
+      415.8,
+      "ooooo"
+    ],
+    [
+      76,
+      403.6,
+      "ooooo"
+    ],
+    [
+      77,
+      391.9,
+      "ooooo"
+    ],
+    [
+      78,
+      381.1,
+      "ooooo"
+    ],
+    [
+      79,
+      368.6,
+      "ooooo"
+    ],
+    [
+      80,
+      356.8,
+      "ooooo"
+    ],
+    [
+      81,
+      347.5,
+      "ooooo"
+    ],
+    [
+      82,
+      342.7,
+      "ooooo"
+    ],
+    [
+      83,
+      340,
+      "oooeo"
+    ],
+    [
+      84,
+      338.8,
+      "ooooo"
+    ],
+    [
+      85,
+      338.3,
+      "ooooo"
+    ],
+    [
+      86,
+      337.8,
+      "ooooo"
+    ],
+    [
+      87,
+      337.1,
+      "ooooo"
+    ],
+    [
+      88,
+      337.5,
+      "ooooo"
+    ],
+    [
+      89,
+      337.3,
+      "ooooo"
+    ],
+    [
+      90,
+      336.4,
+      "ooooo"
+    ],
+    [
+      91,
+      336.9,
+      "ooooo"
+    ],
+    [
+      92,
+      336.1,
+      "oooeo"
+    ],
+    [
+      93,
+      335.5,
+      "ooooo"
+    ],
+    [
+      94,
+      335.3,
+      "ooooo"
+    ],
+    [
+      95,
+      334.9,
+      "oooeo"
+    ],
+    [
+      96,
+      334.6,
+      "ooooo"
+    ],
+    [
+      97,
+      334.9,
+      "ooooo"
+    ],
+    [
+      98,
+      334.8,
+      "ooooo"
+    ],
+    [
+      99,
+      335.7,
+      "ooooo"
+    ],
+    [
+      100,
+      336.8,
+      "ooooo"
+    ],
+    [
+      101,
+      337.7,
+      "ooooo"
+    ],
+    [
+      102,
+      338,
+      "ooooo"
+    ],
+    [
+      103,
+      337.5,
+      "ooooo"
+    ],
+    [
+      104,
+      337.3,
+      "ooooo"
+    ],
+    [
+      105,
+      338.6,
+      "ooooo"
+    ],
+    [
+      106,
+      339.1,
+      "ooooo"
+    ],
+    [
+      107,
+      340.3,
+      "ooooo"
+    ],
+    [
+      108,
+      341.2,
+      "ooooo"
+    ],
+    [
+      109,
+      341.3,
+      "ooooo"
+    ],
+    [
+      110,
+      342.3,
+      "ooooo"
+    ],
+    [
+      111,
+      344,
+      "ooooo"
+    ],
+    [
+      112,
+      345.4,
+      "ooooo"
+    ],
+    [
+      113,
+      347.1,
+      "ooooo"
+    ],
+    [
+      114,
+      347.5,
+      "ooooo"
+    ],
+    [
+      115,
+      346.1,
+      "ooooo"
+    ],
+    [
+      116,
+      344,
+      "ooooo"
+    ],
+    [
+      117,
+      341.4,
+      "ooooo"
+    ],
+    [
+      118,
+      340.6,
+      "ooooo"
+    ],
+    [
+      119,
+      340.1,
+      "ooooo"
+    ],
+    [
+      120,
+      339.8,
+      "ooooo"
+    ],
+    [
+      121,
+      339.2,
+      "ooooo"
+    ],
+    [
+      122,
+      338.8,
+      "ooooo"
+    ],
+    [
+      123,
+      338.5,
+      "ooooo"
+    ],
+    [
+      124,
+      338.6,
+      "oeoeo"
+    ],
+    [
+      125,
+      338.5,
+      "ooooo"
+    ],
+    [
+      126,
+      339.4,
+      "ooooo"
+    ],
+    [
+      127,
+      339.8,
+      "ooooo"
+    ],
+    [
+      128,
+      340.5,
+      "ooooo"
+    ],
+    [
+      129,
+      341.6,
+      "ooooo"
+    ],
+    [
+      130,
+      341.8,
+      "ooooo"
+    ],
+    [
+      131,
+      342.4,
+      "ooooo"
+    ],
+    [
+      132,
+      344.5,
+      "ooooo"
+    ],
+    [
+      133,
+      346.5,
+      "ooooo"
+    ],
+    [
+      134,
+      348.8,
+      "ooooo"
+    ],
+    [
+      135,
+      351.6,
+      "ooooo"
+    ],
+    [
+      136,
+      354.3,
+      "ooooo"
+    ],
+    [
+      137,
+      357.6,
+      "ooooo"
+    ],
+    [
+      138,
+      362,
+      "ooooo"
+    ],
+    [
+      139,
+      366.3,
+      "ooooo"
+    ],
+    [
+      140,
+      370.9,
+      "ooooo"
+    ],
+    [
+      141,
+      375,
+      "ooooo"
+    ],
+    [
+      142,
+      379.2,
+      "ooooo"
+    ],
+    [
+      143,
+      384.4,
+      "ooooo"
+    ],
+    [
+      144,
+      389.7,
+      "ooooo"
+    ],
+    [
+      145,
+      396.1,
+      "ooooo"
+    ],
+    [
+      146,
+      402.3,
+      "ooooo"
+    ],
+    [
+      147,
+      406.9,
+      "ooooo"
+    ],
+    [
+      148,
+      410.9,
+      "ooooo"
+    ],
+    [
+      149,
+      415.3,
+      "ooooo"
+    ],
+    [
+      150,
+      419.2,
+      "ooooo"
+    ],
+    [
+      151,
+      424.6,
+      "ooooo"
+    ],
+    [
+      152,
+      430.9,
+      "ooooo"
+    ],
+    [
+      153,
+      437.2,
+      "ooooo"
+    ],
+    [
+      154,
+      443.7,
+      "ooooo"
+    ],
+    [
+      155,
+      450.2,
+      "ooooo"
+    ],
+    [
+      156,
+      455.1,
+      "ooooo"
+    ],
+    [
+      157,
+      459.4,
+      "ooooo"
+    ],
+    [
+      158,
+      464.2,
+      "ooooo"
+    ],
+    [
+      159,
+      469.1,
+      "ooooo"
+    ],
+    [
+      160,
+      473.8,
+      "ooooo"
+    ],
+    [
+      161,
+      478,
+      "ooooo"
+    ],
+    [
+      162,
+      481.4,
+      "ooooo"
+    ],
+    [
+      163,
+      483.9,
+      "ooooo"
+    ],
+    [
+      164,
+      486.9,
+      "ooooo"
+    ],
+    [
+      165,
+      489,
+      "ooooo"
+    ],
+    [
+      166,
+      491.1,
+      "ooooo"
+    ],
+    [
+      167,
+      493.1,
+      "ooooo"
+    ],
+    [
+      168,
+      495.3,
+      "ooooo"
+    ],
+    [
+      169,
+      497.3,
+      "ooooo"
+    ],
+    [
+      170,
+      499.3,
+      "ooooo"
+    ],
+    [
+      171,
+      500.6,
+      "ooooo"
+    ],
+    [
+      172,
+      502,
+      "ooooo"
+    ],
+    [
+      173,
+      503.4,
+      "ooooo"
+    ],
+    [
+      174,
+      504.2,
+      "ooooo"
+    ],
+    [
+      175,
+      504.7,
+      "ooooo"
+    ],
+    [
+      176,
+      503.7,
+      "ooooo"
+    ],
+    [
+      177,
+      502.9,
+      "ooooo"
+    ],
+    [
+      178,
+      503.4,
+      "ooooo"
+    ],
+    [
+      179,
+      503.8,
+      "ooooo"
+    ],
+    [
+      180,
+      504.2,
+      "ooooo"
+    ],
+    [
+      181,
+      504.5,
+      "ooooo"
+    ],
+    [
+      182,
+      503.4,
+      "ooooo"
+    ],
+    [
+      183,
+      501.8,
+      "ooooo"
+    ],
+    [
+      184,
+      500,
+      "oooeo"
+    ],
+    [
+      185,
+      496.7,
+      "ooooo"
+    ],
+    [
+      186,
+      492.9,
+      "ooooo"
+    ],
+    [
+      187,
+      488.2,
+      "ooooo"
+    ],
+    [
+      188,
+      482.6,
+      "ooooo"
+    ],
+    [
+      189,
+      476.4,
+      "ooooo"
+    ],
+    [
+      190,
+      469.9,
+      "ooooo"
+    ],
+    [
+      191,
+      463.8,
+      "ooooo"
+    ],
+    [
+      192,
+      457,
+      "ooooo"
+    ],
+    [
+      193,
+      447.6,
+      "ooooo"
+    ],
+    [
+      194,
+      437.5,
+      "eoooo"
+    ],
+    [
+      195,
+      427.7,
+      "ooooo"
+    ],
+    [
+      196,
+      417.9,
+      "ooooo"
+    ],
+    [
+      197,
+      409.5,
+      "ooooo"
+    ],
+    [
+      198,
+      400.8,
+      "ooooo"
+    ],
+    [
+      199,
+      390.7,
+      "ooooo"
+    ],
+    [
+      200,
+      380.9,
+      "ooooo"
+    ],
+    [
+      201,
+      370.8,
+      "ooooo"
+    ],
+    [
+      202,
+      360.7,
+      "ooooo"
+    ],
+    [
+      203,
+      352.3,
+      "ooooo"
+    ],
+    [
+      204,
+      345.6,
+      "ooooo"
+    ],
+    [
+      205,
+      341.2,
+      "ooooo"
+    ],
+    [
+      206,
+      339.5,
+      "ooooo"
+    ],
+    [
+      207,
+      338.1,
+      "ooooo"
+    ],
+    [
+      208,
+      337,
+      "ooooo"
+    ],
+    [
+      209,
+      336.3,
+      "ooooo"
+    ],
+    [
+      210,
+      336,
+      "ooooo"
+    ],
+    [
+      211,
+      336.2,
+      "ooooo"
+    ],
+    [
+      212,
+      336.6,
+      "ooooo"
+    ],
+    [
+      213,
+      335.9,
+      "oooeo"
+    ],
+    [
+      214,
+      333.9,
+      "oooeo"
+    ],
+    [
+      215,
+      332.5,
+      "oooeo"
+    ],
+    [
+      216,
+      332.1,
+      "oooeo"
+    ],
+    [
+      217,
+      332.9,
+      "oooeo"
+    ],
+    [
+      218,
+      334.4,
+      "oooeo"
+    ],
+    [
+      219,
+      336.2,
+      "oooeo"
+    ],
+    [
+      220,
+      336.7,
+      "ooooo"
+    ],
+    [
+      221,
+      337,
+      "ooooo"
+    ],
+    [
+      222,
+      336.9,
+      "ooooo"
+    ],
+    [
+      223,
+      336,
+      "ooooo"
+    ],
+    [
+      224,
+      335.7,
+      "ooooo"
+    ],
+    [
+      225,
+      335.5,
+      "ooooo"
+    ],
+    [
+      226,
+      333.8,
+      "ooooo"
+    ],
+    [
+      227,
+      333.7,
+      "ooooo"
+    ],
+    [
+      228,
+      333.7,
+      "ooooo"
+    ],
+    [
+      229,
+      333.3,
+      "ooooo"
+    ],
+    [
+      230,
+      333.8,
+      "ooooo"
+    ],
+    [
+      231,
+      334.3,
+      "ooooo"
+    ],
+    [
+      232,
+      333.1,
+      "ooooo"
+    ],
+    [
+      233,
+      333.5,
+      "ooooo"
+    ],
+    [
+      234,
+      334.8,
+      "ooooo"
+    ],
+    [
+      235,
+      336.3,
+      "ooooo"
+    ],
+    [
+      236,
+      338.7,
+      "ooooo"
+    ],
+    [
+      237,
+      341.8,
+      "ooooo"
+    ],
+    [
+      238,
+      343.6,
+      "ooooo"
+    ],
+    [
+      239,
+      344.2,
+      "ooooo"
+    ],
+    [
+      240,
+      344.5,
+      "ooooo"
+    ],
+    [
+      241,
+      343.4,
+      "ooooo"
+    ],
+    [
+      242,
+      342,
+      "ooooo"
+    ],
+    [
+      243,
+      340.9,
+      "ooooo"
+    ],
+    [
+      244,
+      340.1,
+      "ooooo"
+    ],
+    [
+      245,
+      339.7,
+      "ooooo"
+    ],
+    [
+      246,
+      340.1,
+      "ooooo"
+    ],
+    [
+      247,
+      340.5,
+      "ooooo"
+    ],
+    [
+      248,
+      341.3,
+      "ooooo"
+    ],
+    [
+      249,
+      341.7,
+      "ooooo"
+    ],
+    [
+      250,
+      342.7,
+      "ooooo"
+    ],
+    [
+      251,
+      344.9,
+      "ooooo"
+    ],
+    [
+      252,
+      347.9,
+      "ooooo"
+    ],
+    [
+      253,
+      351.2,
+      "ooooo"
+    ],
+    [
+      254,
+      354.7,
+      "ooooo"
+    ],
+    [
+      255,
+      357.5,
+      "ooooo"
+    ],
+    [
+      256,
+      360.8,
+      "ooooo"
+    ],
+    [
+      257,
+      364.7,
+      "ooooo"
+    ],
+    [
+      258,
+      369,
+      "ooooo"
+    ],
+    [
+      259,
+      374,
+      "ooooo"
+    ],
+    [
+      260,
+      379.7,
+      "ooooo"
+    ],
+    [
+      261,
+      385.3,
+      "ooooo"
+    ],
+    [
+      262,
+      392.5,
+      "ooooo"
+    ],
+    [
+      263,
+      399.7,
+      "ooooo"
+    ],
+    [
+      264,
+      407.4,
+      "ooooo"
+    ],
+    [
+      265,
+      414.3,
+      "ooooo"
+    ],
+    [
+      266,
+      421,
+      "ooooo"
+    ],
+    [
+      267,
+      427.1,
+      "ooooo"
+    ],
+    [
+      268,
+      433,
+      "ooooo"
+    ],
+    [
+      269,
+      438.8,
+      "ooooo"
+    ],
+    [
+      270,
+      445.4,
+      "ooooo"
+    ],
+    [
+      271,
+      451.3,
+      "ooooo"
+    ],
+    [
+      272,
+      457.3,
+      "ooooo"
+    ],
+    [
+      273,
+      462.1,
+      "ooooo"
+    ],
+    [
+      274,
+      466.6,
+      "ooooo"
+    ],
+    [
+      275,
+      470.2,
+      "ooooo"
+    ],
+    [
+      276,
+      474.3,
+      "ooooo"
+    ],
+    [
+      277,
+      478.7,
+      "ooooo"
+    ],
+    [
+      278,
+      483,
+      "ooooo"
+    ],
+    [
+      279,
+      487,
+      "ooooo"
+    ],
+    [
+      280,
+      492.2,
+      "ooooo"
+    ],
+    [
+      281,
+      495.6,
+      "ooooo"
+    ],
+    [
+      282,
+      498.6,
+      "ooooo"
+    ],
+    [
+      283,
+      501.1,
+      "ooooo"
+    ],
+    [
+      284,
+      502.6,
+      "ooooo"
+    ],
+    [
+      285,
+      504.2,
+      "ooooo"
+    ],
+    [
+      286,
+      506.2,
+      "ooooo"
+    ],
+    [
+      287,
+      507.6,
+      "ooooo"
+    ],
+    [
+      288,
+      509.1,
+      "ooooo"
+    ],
+    [
+      289,
+      510.1,
+      "ooooo"
+    ],
+    [
+      290,
+      510.9,
+      "ooooo"
+    ],
+    [
+      291,
+      511.4,
+      "ooooo"
+    ],
+    [
+      292,
+      511.6,
+      "ooooo"
+    ],
+    [
+      293,
+      511.6,
+      "ooooo"
+    ],
+    [
+      294,
+      512,
+      "ooooo"
+    ],
+    [
+      295,
+      511.8,
+      "ooooo"
+    ],
+    [
+      296,
+      511.8,
+      "ooooo"
+    ],
+    [
+      297,
+      511.6,
+      "ooooe"
+    ],
+    [
+      298,
+      511,
+      "ooooe"
+    ],
+    [
+      299,
+      509.8,
+      "ooooo"
+    ],
+    [
+      300,
+      508.9,
+      "ooooe"
+    ],
+    [
+      301,
+      508.4,
+      "ooooo"
+    ],
+    [
+      302,
+      508,
+      "ooooo"
+    ],
+    [
+      303,
+      507.1,
+      "oooee"
+    ],
+    [
+      304,
+      505.7,
+      "ooooo"
+    ],
+    [
+      305,
+      503,
+      "ooooo"
+    ],
+    [
+      306,
+      499.4,
+      "ooooo"
+    ],
+    [
+      307,
+      495.6,
+      "ooooo"
+    ],
+    [
+      308,
+      490.6,
+      "ooooo"
+    ],
+    [
+      309,
+      485.3,
+      "ooooo"
+    ],
+    [
+      310,
+      479.8,
+      "ooooo"
+    ],
+    [
+      311,
+      473.8,
+      "ooooo"
+    ],
+    [
+      312,
+      466.8,
+      "ooooo"
+    ],
+    [
+      313,
+      459.4,
+      "ooooo"
+    ],
+    [
+      314,
+      451.3,
+      "ooooo"
+    ],
+    [
+      315,
+      443,
+      "ooooo"
+    ],
+    [
+      316,
+      434.5,
+      "ooooo"
+    ],
+    [
+      317,
+      425.4,
+      "ooooo"
+    ],
+    [
+      318,
+      415.6,
+      "ooooo"
+    ],
+    [
+      319,
+      405.4,
+      "ooooo"
+    ],
+    [
+      320,
+      394.9,
+      "ooooo"
+    ],
+    [
+      321,
+      385,
+      "ooooo"
+    ],
+    [
+      322,
+      376.2,
+      "ooooo"
+    ],
+    [
+      323,
+      367.1,
+      "ooooo"
+    ],
+    [
+      324,
+      358,
+      "ooooo"
+    ],
+    [
+      325,
+      352.1,
+      "ooooo"
+    ],
+    [
+      326,
+      347.4,
+      "ooooo"
+    ],
+    [
+      327,
+      344.9,
+      "ooooo"
+    ],
+    [
+      328,
+      342.7,
+      "ooooo"
+    ],
+    [
+      329,
+      339.9,
+      "ooooo"
+    ],
+    [
+      330,
+      336.2,
+      "ooooo"
+    ],
+    [
+      331,
+      334.2,
+      "ooooo"
+    ],
+    [
+      332,
+      332.3,
+      "oooeo"
+    ],
+    [
+      333,
+      331.9,
+      "oooeo"
+    ],
+    [
+      334,
+      331.9,
+      "oooeo"
+    ],
+    [
+      335,
+      331.7,
+      "oooeo"
+    ],
+    [
+      336,
+      332.3,
+      "ooooo"
+    ],
+    [
+      337,
+      332.8,
+      "ooooo"
+    ],
+    [
+      338,
+      333.5,
+      "ooooo"
+    ],
+    [
+      339,
+      335.2,
+      "ooooo"
+    ],
+    [
+      340,
+      337.7,
+      "ooooo"
+    ],
+    [
+      341,
+      338.8,
+      "ooooo"
+    ],
+    [
+      342,
+      340.2,
+      "ooooo"
+    ],
+    [
+      343,
+      340.5,
+      "ooooo"
+    ],
+    [
+      344,
+      340.4,
+      "ooooo"
+    ],
+    [
+      345,
+      339.7,
+      "ooooo"
+    ],
+    [
+      346,
+      338.9,
+      "ooooo"
+    ],
+    [
+      347,
+      337.5,
+      "ooooo"
+    ],
+    [
+      348,
+      336.7,
+      "ooooo"
+    ],
+    [
+      349,
+      335.8,
+      "ooooo"
+    ],
+    [
+      350,
+      336.7,
+      "ooooo"
+    ],
+    [
+      351,
+      337.7,
+      "ooooo"
+    ],
+    [
+      352,
+      338.3,
+      "ooooo"
+    ],
+    [
+      353,
+      334.7,
+      "ooooo"
+    ]
+  ],
+  "video": {
+    "name": "Deep Squat - Side View - JET Coaching.mp4",
+    "width": 1280,
+    "height": 720,
+    "duration": 11.8
+  },
+  "link": {
+    "link": "https://youtu.be/daDK0huWvfc",
+    "from": "",
+    "to": "",
+    "savedAs": "evidence/raw/yt_daDK0huWvfc_bodyweight/Deep Squat - Side View - JET Coaching.mp4"
+  },
+  "analysisSeconds": 51.72
+}

@@ -30,9 +30,11 @@ describe('skill edits change the assessment of the recorded sample', () => {
     ['depth threshold -30', (d: Doc) => { crit(d, 'depth').rule!.meets_when.value = -30; }, 'r1-depth', 'cannot_assess'],
     ['bar tolerance 0.5', (d: Doc) => { crit(d, 'bar_over_midfoot').rule!.meets_when.value = 0.5; }, 'r1-bar_over_midfoot', 'meets'],
     ['back angle 30-80 (r1)', (d: Doc) => { crit(d, 'back_angle').rule!.meets_when.value = [30, 80]; }, 'r1-back_angle', 'meets'],
-    ['back angle 30-80 (r2)', (d: Doc) => { crit(d, 'back_angle').rule!.meets_when.value = [30, 80]; }, 'r2-back_angle', 'meets'],
+    // rep 2's back angle is 68° ± 23° (the hip point slipped at the bottom), so the window alone can't make it meet
+    ['back angle 30-95 (r2)', (d: Doc) => { crit(d, 'back_angle').rule!.meets_when.value = [30, 95]; }, 'r2-back_angle', 'cannot_assess'],
+    ['back angle 30-95, max_uncertainty 25 (r2)', (d: Doc) => { const r = crit(d, 'back_angle').rule!; r.meets_when.value = [30, 95]; r.max_uncertainty = 25; }, 'r2-back_angle', 'meets'],
     ['knee window ±0.05', (d: Doc) => { crit(d, 'knee_position').rule!.meets_when.value = [-0.05, 0.05]; }, 'r2-knee_position', 'does_not_meet'],
-    ['back angle max_uncertainty 5', (d: Doc) => { crit(d, 'back_angle').rule!.max_uncertainty = 5; }, 'r2-back_angle', 'cannot_assess'],
+    ['hip drive max_uncertainty 5', (d: Doc) => { crit(d, 'hip_drive').rule!.max_uncertainty = 5; }, 'r2-hip_drive', 'cannot_assess'],
   ])('%s', (_name, edit, id, expected) => {
     expect(resultOf(withEdit(edit), id)).toBe(expected);
   });

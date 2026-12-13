@@ -191,6 +191,19 @@ function interiorUniformity(gray: Float32Array, W: number, H: number, cx: number
   return 1 / (1 + sd / 25);
 }
 
+/**
+ * The end of the bar's sleeve: a small circle near the plate's centre. Both it and the plate centre lie on the bar's
+ * axis, so the offset between them shows how far the camera is from square to the bar (0 = looking straight down
+ * the bar). `gray` may be a full-resolution crop; `plate` must be in the same coordinates.
+ */
+export function detectHub(gray: Float32Array, W: number, H: number, plate: { x: number; y: number; r: number }): Circle | null {
+  // the sleeve end lies along the bar's axis; with the plate well above or below the camera it is up to ~0.45 R from
+  // the plate centre (measured on the common sample while standing), so search a little beyond that
+  const m = 0.55 * plate.r;
+  const c = detectCircle(gray, W, H, { x0: plate.x - m, y0: plate.y - m, x1: plate.x + m, y1: plate.y + m }, 0.05 * plate.r, 0.2 * plate.r, 'coverage');
+  return c && c.coverage >= 0.45 ? c : null;
+}
+
 export interface PoseHint {
   upper: Region; // where the plate should be (around the lifter's upper body)
   legLen: number; // hip-to-ankle length in canvas pixels, used to size the plate search

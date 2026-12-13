@@ -38,7 +38,7 @@ export function LiveCamera(props: { skill: Skill; maxSeconds: number; onRecorded
   const analyserRef = useRef<LiveAnalyser | null>(null);
   const recRef = useRef<{ rec: MediaRecorder; chunks: Blob[]; start: number; mime: string } | null>(null);
   const timersRef = useRef<number[]>([]);
-  const metaRef = useRef({ fps: 0, delegate: '', size: '', countdown: 0 });
+  const metaRef = useRef({ fps: 0, dt: 0, delegate: '', size: '', countdown: 0 });
   const togglesRef = useRef({ skeleton: true, plate: true });
 
   const [status, setStatus] = useState<CamStatus>('off');
@@ -130,7 +130,7 @@ export function LiveCamera(props: { skill: Skill; maxSeconds: number; onRecorded
       v.muted = true;
       await v.play();
       setAspect(v.videoWidth / v.videoHeight || 16 / 9);
-      metaRef.current = { fps: 0, delegate, size: `${v.videoWidth}×${v.videoHeight}`, countdown: 0 };
+      metaRef.current = { fps: 0, dt: 0, delegate, size: `${v.videoWidth}×${v.videoHeight}`, countdown: 0 };
       analyserRef.current = new LiveAnalyser(cfg);
       runLoop(lm, v);
       setStatus('on');
@@ -171,7 +171,8 @@ export function LiveCamera(props: { skill: Skill; maxSeconds: number; onRecorded
         }
         drawTrace();
         const dt = (now - last) / 1000; last = now;
-        if (dt > 0) metaRef.current.fps = metaRef.current.fps ? metaRef.current.fps * 0.9 + 0.1 / dt : 1 / dt;
+        // average the time between frames, not 1/dt: two callbacks close together would read as hundreds of fps
+        if (dt > 0) { const m = metaRef.current; m.dt = m.dt ? m.dt * 0.9 + 0.1 * dt : dt; m.fps = 1 / m.dt; }
       }
       if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(step); else requestAnimationFrame(step);
     };

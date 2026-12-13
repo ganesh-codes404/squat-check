@@ -7,15 +7,19 @@ import { Results, type CoachState } from './ui/Results';
 import { SkillPage } from './ui/SkillPage';
 import { LiveCamera } from './ui/Live';
 import { Hero } from './ui/Hero';
+import { LinkForm } from './ui/LinkForm';
+import { checkHelper, DEFAULT_HELPER_URL, fetchLinkedVideo, LinkError, normaliseRange, parseLink, parseTimeField, type HelperStatus, type LinkProgress } from './analysis/links';
 import { SecHead, TopBar, type Tab } from './ui/chrome';
 
+type Origin = 'upload' | 'live' | 'link';
 type View =
   | { kind: 'idle' }
-  | { kind: 'processing'; stage: Stage | 'assess'; fraction: number; fileName: string }
-  | { kind: 'error'; message: string }
+  | { kind: 'processing'; stage: Stage | 'assess' | 'download'; fraction: number; fileName: string; origin: Origin; detail?: string }
+  | { kind: 'error'; message: string; title?: string }
   | { kind: 'done' };
 
-const STEPS: { key: Stage | 'assess'; label: string }[] = [
+const DOWNLOAD_STEP: { key: 'download'; label: string } = { key: 'download', label: 'Getting the video from the link' };
+const STEPS: { key: Stage | 'assess' | 'download'; label: string }[] = [
   { key: 'load', label: 'Reading your video' },
   { key: 'model', label: 'Loading the body-tracking model (first time only, ~45 MB)' },
   { key: 'pose', label: 'Tracking your body and the barbell, frame by frame' },
@@ -33,7 +37,9 @@ export default function App() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [assessment, setAssessment] = useState<Assessment | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [source, setSource] = useState<{ file: File; live: boolean } | null>(null);
+  const [source, setSource] = useState<{ file: File; origin: Origin } | null>(null);
+  const [helperUrl, setHelperUrl] = useState(() => localStorage.getItem('linkHelperUrl') ?? DEFAULT_HELPER_URL);
+  const [helperStatus, setHelperStatus] = useState<HelperStatus | null>(null);
   const [coach, setCoach] = useState<CoachState>({ status: 'off', reason: 'not checked yet' });
   const [coachUrl, setCoachUrl] = useState(() => localStorage.getItem('coachUrl') ?? DEFAULT_COACH_URL);
   const [coachEnabled, setCoachEnabled] = useState(() => localStorage.getItem('coachEnabled') !== 'false');
@@ -48,6 +54,16 @@ export default function App() {
     if (!coachEnabled) { setCoachStatus(null); return; }
     checkCoach(coachUrl).then(setCoachStatus);
   }, [coachUrl, coachEnabled]);
+
+  // The link helper is optional: check it on load, when its address changes and when the window regains focus.
+  useEffect(() => {
+    localStorage.setItem('linkHelperUrl', helperUrl);
+    let alive = true;
+    const check = () => checkHelper(helperUrl).then((st) => { if (alive) setHelperStatus(st); });
+    check();
+    window.addEventListener('focus', check);
+    return () => { alive = false; window.removeEventListener('focus', check); };
+  }, [helperUrl]);
 
   // Expose state for automated end-to-end checks (Playwright) and debugging.
   useEffect(() => {
@@ -67,16 +83,16 @@ export default function App() {
     }
   }, [coachEnabled, coachUrl]);
 
-  const onFile = async (file: File, live = false) => {
+  const onFile = async (file: File, origin: Origin = 'upload') => {
     const id = ++runId.current;
     setTab('analyse');
     window.scrollTo({ top: 0 });
-    setResult(null); setAssessment(null); setSource({ file, live });
-    setView({ kind: 'processing', stage: 'load', fraction: 0, fileName: file.name });
+    setResult(null); setAssessment(null); setSource({ file, origin });
+    setView({ kind: 'processing', stage: 'load', fraction: 0, fileName: file.name, origin });
     try {
-      const r = await analyzeVideo(file, skill, (stage, fraction = 0) => setView({ kind: 'processing', stage, fraction, fileName: file.name }));
+      const r = await analyzeVideo(file, skill, (stage, fraction = 0) => setView({ kind: 'processing', stage, fraction, fileName: file.name, origin }));
       if (r.quality.fatal) throw new UserFacingError(r.quality.fatal);
-      setView({ kind: 'processing', stage: 'assess', fraction: 0.5, fileName: file.name });
+      setView({ kind: 'processing', stage: 'assess', fraction: 0.5, fileName: file.name, origin });
       const a = assess(r, skill);
       if (videoUrl) URL.revokeObjectURL(videoUrl);
       setVideoUrl(URL.createObjectURL(file));
@@ -85,6 +101,40 @@ export default function App() {
       startCoach(a, skill, id);
     } catch (e) {
       setView({ kind: 'error', message: e instanceof UserFacingError ? e.message : `Something went wrong while analysing: ${String((e as Error).message ?? e)}` });
+    }
+  };
+
+  // A pasted link: download it (directly or through the link helper), then analyse it like an upload.
+  const onLink = async (text: string, fromText: string, toText: string) => {
+    let link, range;
+    try {
+      link = parseLink(text);
+      range = normaliseRange({ from: parseTimeField(fromText), to: parseTimeField(toText) });
+    } catch (e) {
+      setView({ kind: 'error', title: "WE COULDN'T USE THAT LINK", message: (e as Error).message });
+      return;
+    }
+    const id = ++runId.current;
+    setTab('analyse');
+    window.scrollTo({ top: 0 });
+    setResult(null); setAssessment(null);
+    const label = `${link.label} link${range.from !== null ? ` · ${fmtClock(range.from)}–${fmtClock(range.to!)}` : ''}`;
+    const show = (p: LinkProgress) => {
+      if (runId.current !== id) return;
+      const detail = p.phase === 'helper'
+        ? `${link.kind === 'youtube' ? 'yt-dlp is downloading it' : 'downloading'}${range.from !== null ? ' and trimming' : ''} · ${Math.round(p.seconds)} s`
+        : `${(p.received / 1048576).toFixed(1)}${p.total ? ` of ${(p.total / 1048576).toFixed(1)}` : ''} MB`;
+      setView({ kind: 'processing', stage: 'download', fraction: p.phase === 'download' && p.total ? p.received / p.total : 0, fileName: label, origin: 'link', detail });
+    };
+    setView({ kind: 'processing', stage: 'download', fraction: 0, fileName: label, origin: 'link', detail: 'starting' });
+    try {
+      const file = await fetchLinkedVideo(link, range, helperUrl, show);
+      if (runId.current !== id) return;
+      await onFile(file, 'link');
+    } catch (e) {
+      if (runId.current !== id) return;
+      setView({ kind: 'error', title: "WE COULDN'T GET THAT VIDEO", message: e instanceof LinkError ? e.message : `Downloading failed: ${String((e as Error).message ?? e)}` });
+      checkHelper(helperUrl).then(setHelperStatus);
     }
   };
 
@@ -136,26 +186,30 @@ export default function App() {
       <main>
         {tab === 'skill' && <div className={`${pad} py-8`}><SkillPage skill={skill} yaml={skillYaml} onApply={applySkill} canReassess={!!result} /></div>}
         {tab === 'about' && <div className={`${pad} py-8`}><About /></div>}
-        {tab === 'live' && <LiveCamera skill={skill} maxSeconds={LIMITS.maxSeconds} onRecorded={(f) => onFile(f, true)} />}
+        {tab === 'live' && <LiveCamera skill={skill} maxSeconds={LIMITS.maxSeconds} onRecorded={(f) => onFile(f, 'live')} />}
         {tab === 'analyse' && (
           view.kind === 'done' && result && assessment && videoUrl ? (
             <Results videoUrl={videoUrl} result={result} assessment={assessment} coach={coach}
               onReset={() => setView({ kind: 'idle' })}
-              actions={source?.live && <>
+              actions={source?.origin === 'live' ? <>
                 <button className="btn btn-sm btn-ghost" onClick={saveRecording} data-testid="save-recording">Save the recording</button>
                 <button className="btn btn-sm btn-ghost" onClick={() => setTab('live')}><span className="live-dot" /> Record again</button>
-              </>} />
+              </> : source?.origin === 'link' ? (
+                <button className="btn btn-sm btn-ghost" onClick={saveRecording} data-testid="save-recording">Save the video</button>
+              ) : undefined} />
           ) : view.kind === 'processing' ? (
-            <Processing view={view} live={!!source?.live} />
+            <Processing view={view} />
           ) : (
             <>
               <Hero skill={skill} maxSeconds={LIMITS.maxSeconds} onUpload={() => fileInput.current?.click()} onLive={() => setTab('live')}
+                link={<LinkForm onSubmit={onLink} helper={helperStatus} maxSeconds={LIMITS.maxSeconds} />}
                 notice={view.kind === 'error' && (
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 bg-bad-bg px-4 py-3 text-[14px] text-bad shadow-[inset_3px_0_0_var(--bad)]" data-testid="error">
-                    <b className="font-mono text-[12px]">WE COULDN'T ANALYSE THAT VIDEO</b><span>{view.message}</span>
+                    <b className="font-mono text-[12px]">{view.title ?? "WE COULDN'T ANALYSE THAT VIDEO"}</b><span>{view.message}</span>
                   </div>
                 )} />
-              <Requirements coach={{ url: coachUrl, setUrl: setCoachUrl, enabled: coachEnabled, setEnabled: setCoachEnabled, status: coachStatus }} />
+              <Requirements coach={{ url: coachUrl, setUrl: setCoachUrl, enabled: coachEnabled, setEnabled: setCoachEnabled, status: coachStatus }}
+                helper={{ url: helperUrl, setUrl: setHelperUrl, status: helperStatus }} />
             </>
           )
         )}
@@ -175,12 +229,16 @@ export default function App() {
   );
 }
 
-function Requirements(props: { coach: { url: string; setUrl: (s: string) => void; enabled: boolean; setEnabled: (b: boolean) => void; status: { ok: boolean; model?: string } | null } }) {
-  const { coach } = props;
+function Requirements(props: {
+  coach: { url: string; setUrl: (s: string) => void; enabled: boolean; setEnabled: (b: boolean) => void; status: { ok: boolean; model?: string } | null };
+  helper: { url: string; setUrl: (s: string) => void; status: HelperStatus | null };
+}) {
+  const { coach, helper } = props;
+  const hChip = helper.status === null ? ['checking…', 'bg-input text-ink-2'] : helper.status.ok ? [`connected${helper.status.ytDlp ? ` · yt-dlp ${helper.status.ytDlp}` : ' · no yt-dlp'}`, 'bg-ok-bg text-ok'] : ['not running', 'bg-input text-ink-3'];
   const reqs: [string, ReactNode][] = [
     ['Film from the side', 'Camera square to you (90°), at about hip height.'],
     ['Whole body in frame', 'The entire time, including your feet and the weight plates.'],
-    ['Still and level', 'A tripod, or prop the phone up. Record at 720p or higher.'],
+    ['Still and level', 'A tripod, or prop the phone up; no moving or zooming during the set. Record at 720p or higher, unedited.'],
     ['One lifter', 'Good light, clothing that shows your hips and knees.'],
     [`Up to ${LIMITS.maxSeconds} seconds`, 'Trim to the set you want checked. Multiple reps are fine.'],
   ];
@@ -224,30 +282,54 @@ function Requirements(props: { coach: { url: string; setUrl: (s: string) => void
           )}
         </div>
       </section>
+
+      <section className="grid gap-6 lg:grid-cols-12" id="video-links">
+        <div className="lg:col-span-5">
+          <SecHead n="03" name="Video links" sheet="optional helper" />
+          <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-ink-2">Paste a link instead of uploading. Dropbox and direct video-file links download straight into this page. YouTube and Google Drive don't let web pages download their videos, so those go through a small helper that runs on your own computer; it also trims a long video to the part you want checked. Nothing passes through anyone else's server.</p>
+        </div>
+        <div className="card p-4 lg:col-span-7 lg:mt-[37px]" data-testid="helper-settings">
+          <div className="flex items-center gap-2">
+            <h3 className="mono-label">Link helper</h3>
+            <span className={`badge ml-auto ${hChip[1]}`}>{hChip[0]}</span>
+          </div>
+          <div className="mt-3 flex items-center gap-2">
+            <input value={helper.url} onChange={(e) => helper.setUrl(e.target.value)} className="field flex-1 font-mono text-[12.5px]" aria-label="Link helper address" />
+          </div>
+          <p className="mt-3 text-[12.5px] leading-relaxed text-ink-2">
+            Start it from the project folder with{' '}
+            <code className="bg-input px-1.5 py-0.5 font-mono text-[12px] text-accent-ink">npm run link-helper</code>{' '}
+            (Node.js; YouTube also needs <code className="font-mono text-[12px]">yt-dlp</code>, trimming needs <code className="font-mono text-[12px]">ffmpeg</code>). Then come back to this tab.
+            If this page is opened from the web, your browser may ask to allow access to devices on your local network; allow it.
+            Only analyse videos you have the right to download.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
 
-function Processing({ view, live }: { view: Extract<View, { kind: 'processing' }>; live: boolean }) {
-  const idx = STEPS.findIndex((s) => s.key === view.stage);
-  const overall = (idx + (view.stage === 'pose' ? view.fraction : 0.5)) / STEPS.length;
+function Processing({ view }: { view: Extract<View, { kind: 'processing' }> }) {
+  const steps = view.origin === 'link' ? [DOWNLOAD_STEP, ...STEPS] : STEPS;
+  const idx = steps.findIndex((s) => s.key === view.stage);
+  const overall = (idx + (view.stage === 'pose' || view.stage === 'download' ? view.fraction : 0.5)) / steps.length;
   return (
     <section className="relative isolate min-h-[calc(100svh-52px)]">
       <div className="blueprint blueprint-fade absolute inset-0 -z-10" />
       <div className="mx-auto max-w-2xl px-6 py-[clamp(40px,10vh,120px)]" data-testid="processing">
-        <p className="eyebrow">{live ? 'Live recording' : 'Upload'} · {view.fileName}</p>
+        <p className="eyebrow">{view.origin === 'live' ? 'Live recording' : view.origin === 'link' ? 'Link' : 'Upload'} · {view.fileName}</p>
         <h2 className="display mt-4 text-[clamp(56px,9vw,120px)] text-ink">Analysing<span className="text-accent">.</span></h2>
         <p className="mt-3 text-[15px] text-ink-2">This runs on your device and usually takes under a minute. Keep this tab open.</p>
         <div className="relative mt-8 h-0.5 bg-line"><span className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-300" style={{ width: `${Math.round(overall * 100)}%` }} /></div>
         <ol className="mt-6 divide-y divide-line-soft border-y border-line-soft">
-          {STEPS.map((s, i) => {
+          {steps.map((s, i) => {
             const state = i < idx ? 'done' : i === idx ? 'active' : 'todo';
             return (
               <li key={s.key} className="flex items-center gap-4 py-3 text-[14px]">
                 <span className={`font-mono text-[12px] ${state === 'todo' ? 'text-ink-3' : 'text-accent-ink'}`}>{String(i + 1).padStart(2, '0')}</span>
                 <span className={state === 'todo' ? 'text-ink-3' : 'text-ink'}>{s.label}</span>
                 <span className="ml-auto font-mono text-[12px] tabular-nums">
-                  {state === 'done' ? <span className="text-ok">done</span> : state === 'active' ? <span className="flex items-center gap-2 text-ink-2"><span className="h-3 w-3 animate-spin rounded-full border-2 border-line border-t-accent" />{s.key === 'pose' ? `${Math.round(view.fraction * 100)}%` : 'working'}</span> : <span className="text-ink-3">—</span>}
+                  {state === 'done' ? <span className="text-ok">done</span> : state === 'active' ? <span className="flex items-center gap-2 text-ink-2"><span className="h-3 w-3 animate-spin rounded-full border-2 border-line border-t-accent" />{s.key === 'pose' ? `${Math.round(view.fraction * 100)}%` : s.key === 'download' ? view.detail ?? 'working' : 'working'}</span> : <span className="text-ink-3">—</span>}
                 </span>
               </li>
             );
@@ -309,4 +391,8 @@ function About() {
       </section>
     </div>
   );
+}
+
+function fmtClock(s: number): string {
+  return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 }
