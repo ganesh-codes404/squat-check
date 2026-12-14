@@ -17,7 +17,9 @@ video file ──► capture.ts ──────────────► pr
                plate tracker (bar position) noise → uncertainty,       → meets / does not /         │
                                             reps, bottoms, metrics      cannot assess               ▼
                                                     ▲                        ▲               coach.ts (optional)
-                                     skill/criteria.yaml (measurement block + rules + feedback)  local Qwen rewrites text;
+                                     skill/criteria.yaml (measurement block + rules + feedback)  local Qwen (else hosted
+                                                                                             backup: Worker → OpenRouter)
+                                                                                             rewrites text;
                                                                                              validator rejects invented
                                                                                              numbers / contradictions
 
@@ -85,6 +87,7 @@ Chrome asks for local-network access when the hosted page calls it, as it alread
 | Live counter | Hip drop in thigh lengths with a 0.1 s exponential average (frame-rate independent); standing = 5th percentile of the last 20 s; counts a rep at ≥ 0.35, ends it below 0.12 | Live frames arrive at an uneven rate (about 7–9 fps on a laptop CPU, uneven from frame to frame), so it can't use the fixed-rate smoothing of the analysis. |
 | Recording | `MediaRecorder` at 8 Mbps, MP4 (H.264) if the browser supports it, else WebM. WebM files report no duration, so the app seeks to the end once to read it. | MP4 plays and uploads almost everywhere; WebM is the fallback for browsers that can only record WebM. |
 | Coach | Qwen3.5-9B Q4_K_M via `llama-server` on the user's machine, OpenAI-compatible API with a JSON schema | It's the model the user asked for. It runs locally, so it's free and the video data stays private. |
+| Coach backup | OpenRouter free models (`z-ai/glm-5.3:free` at low reasoning, then `nvidia/nemotron-3.5-super-vl:free` with reasoning off, then `google/gemma-4-31b-it:free`), through a Cloudflare Worker ([worker/coach-proxy](worker/coach-proxy/src/index.ts)) that holds the key, fixes the models, caps the reply length and accepts only the app's origins | Most reviewers won't run a 9B model locally, so without a backup the hosted link would show no coach. OpenRouter and Cloudflare are free at this volume, and the Worker keeps the key out of the static site. These were the strongest free models on 14 Dec 2026 that accept a JSON schema. Reasoning is set per model because hidden reasoning used up the token allowance before any answer (see evidence section 5); the Worker moves to the next model when a reply is refused, empty or cut off. OpenRouter is asked to route only to providers that honour the schema, the Worker retries once without strict if a provider rejects its own output, and the app's validator still checks every reply. Groq was the first choice, but its sign-in failed for this account; the Worker works with any OpenAI-compatible API, so switching back is a settings change. Only measurements and text are sent, never the video. |
 
 ## Time
 
@@ -112,6 +115,8 @@ Total: about 1.5 hours of agent wall-clock time, plus the user's review time. Mo
 - then, on request, a fix to the rep count on hand-held slow motion (18:25–18:45), with a unit test.
 - three full re-runs of every evidence video, docs.
 
+**Hosted coach backup** (session clock, 13 Dec, finished at about 22:50): the Cloudflare Worker (first for Groq, switched to OpenRouter on 14 Dec when Groq's sign-in failed), the local-first fallback in the app, nine proxy unit tests, and an end-to-end run of the sample with no local model and a stand-in upstream behind the Worker (run locally with `wrangler dev`). That run checked the plumbing (model, key, strict JSON and reply length reach the upstream; the reply is shown as **HOSTED BACKUP**), not the quality of the hosted model's text. Then, on 14 Dec (finished at about 22:05), live runs of the sample through OpenRouter: two failures from hidden reasoning using up the token allowance, fixed with per-model reasoning settings and moving on to the next model; the final run is in evidence section 5.
+
 Most of the time went on looking at frames and re-running videos, not on code.
 
 ## Costs
@@ -120,6 +125,7 @@ Most of the time went on looking at frames and re-running videos, not on code.
 |---|---|
 | Per analysed video | **$0.** Pose and bar tracking run in the user's browser. |
 | AI coach | **$0.** A local model on the user's machine (about 20 s per video on an Apple-silicon laptop). |
+| AI coach backup | **$0** within free limits: OpenRouter's free models (about 50 requests a day on an account without credits; one per video) behind a Cloudflare Worker on the free plan. Over the limit, the app falls back to the skill's wording rather than paying. |
 | Hosting | **$0.** Static files on GitHub Pages. The 31 MB pose model is served as a static file. |
 | Development | Claude Code session (AI pair programmer). *[Fill in from your Claude usage page.]* |
 
@@ -169,3 +175,4 @@ The common sample is 7.9 s long, 1080×1920, 237 frames analysed. Timings are fr
 15. **Angled cameras.** The hip-gap ratio separates square side views (0.05–0.17 on every evidence video) from views 30–45° off the side (0.29–0.31), and between 0.27 and 0.45 only hip drive is judged. A view in front of the side and from above can still read as square: on one YouTube video (ratio 0.14) only the camera-tilt check stopped it, and its message says "tilted" when the real cause is the angle.
 16. **Hand-held, slow-motion and edited videos.** A rep where the camera or the feet moved isn't judged; if every rep moved, nothing is judged but the reps are still counted. On a hand-held slow-motion clip of one squat, pose glitches during the 35 s ascent split it into five reps. A rep now needs the knees seen straight in between, and the clip gives one rep. That rep's window still ends at a glitch (27 s) rather than at the real stand-up (59 s). Nothing in it is judged, so only the timeline is off. Speed isn't detected: hip drive is a change of angle, so slow motion doesn't change it, and no check uses time.
 17. **Video links depend on outside services.** YouTube and Google Drive need the local link helper, plus yt-dlp for YouTube. YouTube changes break yt-dlp from time to time (update it with `brew upgrade yt-dlp`). Private Drive files and Drive's download quota come back as a clear error, not a video.
+18. **The hosted coach backup runs on free models that change.** It's deployed and checked on the sample (evidence section 5: 12 of 12 texts accepted, numbers and pages correct, one explanation blames visibility when the real reason was the mirror check). OpenRouter's free models and limits change (about 50 requests a day without credits), and on these runs the first choice (GLM-5.3) never gave a complete reply, so the second (Nemotron) answered. When every model fails, the app shows "AI coach failed" and uses the skill's wording. Its replies come from a different model than the local Qwen, so wording and how often the validator hides text may differ.

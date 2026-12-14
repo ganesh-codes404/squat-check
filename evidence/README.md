@@ -133,6 +133,27 @@ Each video was run twice: **before** the fixes in this round, and **after**. "Co
   - **Known wrong: none.** The last one, hip drive on a fake rep of the slow-motion clip, went when that clip's rep count was fixed.
 - **Still missing:** the split screen's knee fault isn't caught, and the slow-motion clip's single rep ends at a glitch (27 s) instead of the real stand-up (59 s).
 
+## 5. Hosted coach backup ([`hosted_coach/`](hosted_coach/))
+
+The common sample run with no local model, so the coach request went to the hosted backup (the Cloudflare Worker in front of OpenRouter's free models). Run on 14 Dec 2026 with `--coach-url=http://127.0.0.1:8099` (nothing listening) and the default backup address.
+
+| File | What it shows |
+|---|---|
+| `report.json` | The full report: the same 0 meet / 3 don't meet / 9 can't assess as section 1 (the coach can't change results), plus the coach output with `"where": "hosted"` |
+| `coach_request.json` | Exactly what the browser sent: the findings, measurements and skill quotes as text. No video, no frames. |
+| `coach_reply.json` | The hosted model's raw reply, before the app's checks |
+| `results_page.jpg` | The results page, with the coach card labelled **HOSTED BACKUP** and the model that answered |
+
+**Result:** `nvidia/nemotron-3.5-super-vl:free` answered in about 10 s; the validator accepted all 12 texts and hid none. The first choice, `z-ai/glm-5.3:free`, didn't give a complete reply on any of these runs, so the Worker moved on to the second.
+
+**What was checked by hand:** every number in the coach text against `report.json` (for example back angle 64 ± 13°, bar travel 0.37 foot lengths, rep 2 depth −15 ± 31% of thigh length), and every page reference against the skill. All matched. One explanation is wrong in a way the validator doesn't catch: for rep 1 knee position it says the knee or toe points "were not clear enough", but the points were seen; the call was withheld because the pose model's answer moved by 0.31 foot lengths when the picture was mirrored. The finding's own note, shown under it, gives the real reason.
+
+**Two failures found and fixed on the way:**
+- First run: an empty reply, cut off at the 2,000-token limit. Nemotron is a reasoning model and spent the whole allowance on hidden reasoning. The Worker now gives every request a fixed 8,000 tokens.
+- Second run: 7,352 of 8,000 tokens still went on reasoning (Nemotron ignores "low" effort), and the reply was cut off mid-way through the findings. The Worker now sets reasoning per model (GLM-5.3 can't turn it off but accepts "low"; Nemotron can turn it off; Gemma doesn't reason by default) and moves to the next model when a reply is empty, cut off or refused. With reasoning off, Nemotron used 967 tokens.
+
+In both cases the app did what it should with a bad reply: it showed "AI coach failed" and kept the standard's own wording.
+
 ## How the difficult videos were made
 
 ```bash

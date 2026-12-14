@@ -2,7 +2,7 @@
 
 Upload a side-view video of your back squat, film one with your camera, or paste a link to one (YouTube, Google Drive, Dropbox or a direct video link), and get a rep-by-rep check against a written coaching standard. For each rep you get: the criterion and its source page, the result (**meets / does not meet / cannot assess**), when it happened, what was measured (± uncertainty), why, and what to fix.
 
-Everything runs in your browser. The video never leaves your computer (a linked video is downloaded to it, by the browser or by a small helper you run yourself, and analysed there like an upload). There are no accounts, no API keys and no server costs. The fonts are bundled with the app, so the page makes no third-party requests.
+The analysis runs in your browser. The video never leaves your computer (a linked video is downloaded to it, by the browser or by a small helper you run yourself, and analysed there like an upload). There are no accounts and no API keys for users. The only server-side part is the optional hosted backup for the AI coach, which receives measurements and text, never the video. The fonts are bundled with the app, so the page itself makes no third-party requests.
 
 - **Live app:** https://ganesh-codes404.github.io/squat-check/
 - **Repository:** https://github.com/ganesh-codes404/squat-check
@@ -20,9 +20,9 @@ npm run dev        # http://localhost:5173
 
 The first `dev` or `build` copies the MediaPipe WASM files into `public/mediapipe/` and downloads the pose model (about 31 MB) into `public/models/`. Both folders are gitignored.
 
-No environment variables are needed.
+No environment variables are needed for the app. The optional hosted coach backup has its own settings on the Worker (below).
 
-## Optional: the AI coach (local Qwen)
+## Optional: the AI coach (local Qwen, with a hosted backup)
 
 Results come from a deterministic rule engine. The optional coach only rewrites the explanations and feedback in plainer words, using the skill's quotes, and it can't change any result. Without it, you get the same results with wording taken from the skill file.
 
@@ -33,6 +33,34 @@ llama-server -m /path/to/Qwen3.5-9B-Q4_K_M.gguf -c 16384 -ngl 99 --parallel 1 \
 ```
 
 The app looks for it at `http://127.0.0.1:8080`; you can change this under **AI coach** on the upload screen. If you open the app from GitHub Pages, Chrome may ask to allow access to devices on your local network. Allow it, or run the app locally instead.
+
+### Hosted backup (OpenRouter, free models)
+
+When no local model answers, the app sends the same request to a hosted backup: [worker/coach-proxy](worker/coach-proxy/src/index.ts), a small Cloudflare Worker that forwards it to OpenRouter's free models. The OpenRouter key is a Worker secret, so it never reaches the browser or this repo. The Worker fixes the models, caps the reply length, accepts calls only from the app's own pages, asks OpenRouter to route only to providers that honour the JSON schema, and retries once without strict JSON if a provider rejects its own schema output. Free models come and go, and they differ in whether their hidden reasoning can be turned down, so the Worker lists three, each with its own reasoning setting, and moves to the next when a reply is refused, empty or cut off. The same validator checks the reply, and the results card says **HOSTED BACKUP** when this path was used. Only the measurements and the skill's text are sent; the video stays in the browser. You can turn the backup off, or change its address, under **AI coach** on the upload screen.
+
+To deploy your own (free OpenRouter and Cloudflare accounts):
+
+```bash
+cd worker/coach-proxy
+npx wrangler login
+npx wrangler secret put COACH_API_KEY  # paste the key from openrouter.ai/settings/keys when asked
+npx wrangler deploy                    # prints https://squat-coach.<your-subdomain>.workers.dev
+```
+
+Then put that address in `DEFAULT_HOSTED_COACH_URL` in [src/coach/coach.ts](src/coach/coach.ts), or paste it into the app's **Hosted backup** field. This project's own backup runs at `https://squat-coach.ganesh-codes404.workers.dev` and is the app's default.
+
+Worker settings (names only; values in [wrangler.toml](worker/coach-proxy/wrangler.toml), except the secret):
+
+| Name | Kind | Default |
+|---|---|---|
+| `COACH_API_KEY` | secret (`wrangler secret put`) | none: required |
+| `COACH_MODEL` | variable: comma-separated, in order of preference, each with an optional `@off`/`@low`/`@medium`/`@high` reasoning setting | `z-ai/glm-5.3:free@low`, `nvidia/nemotron-3.5-super-vl:free@off`, `google/gemma-4-31b-it:free@off` |
+| `REASONING_EFFORT` | variable: reasoning setting for models listed without `@` | `low` |
+| `ALLOWED_ORIGINS` | variable | the GitHub Pages origin and localhost ports 5173/4173 |
+| `UPSTREAM` | variable | `https://openrouter.ai/api` (any OpenAI-compatible API works, e.g. Groq's `https://api.groq.com/openai`) |
+| `KEY_CHECK_PATH` | variable | `/v1/key` on OpenRouter, none elsewhere |
+
+OpenRouter's free models are limited to about 20 requests a minute and 50 a day on an account that hasn't bought credits (each video uses one). When the limit is reached or the models are unavailable, the app falls back to the skill's own wording, as it does with no coach at all.
 
 ## Live camera
 
@@ -83,9 +111,10 @@ If the video isn't usable (no person, wrong angle, no reps found), the app says 
 ## Tests and checks
 
 ```bash
-npm test                 # unit tests: signal processing, rep detection, rule engine, coach validator, plate detector, live counter
+npm test                 # unit tests: signal processing, rep detection, rule engine, coach validator, coach proxy, plate detector, live counter
 npm run verify-skill     # checks that every quote in the skill appears on its cited page (needs the PDF, see below)
 npm run e2e -- <video> <outDir> --cpu   # runs the real app headless on a video; writes report.json + screenshots
+                         #   coach options: --no-coach, --coach-url=<local>, --hosted-coach=<proxy>, --no-hosted
 npm run e2e -- <camera.y4m> <outDir> --cpu --live=16   # live mode: the file is played as a fake camera
 npm run e2e -- '<link>' <outDir> --cpu --link [--from=6:00 --to=6:15]   # link mode: pastes the link (needs the helper for YouTube/Drive)
 ```
@@ -113,7 +142,8 @@ src/analysis/        capture (MediaPipe pose + plate tracking), signal processin
                      live.ts: per-frame readings, framing checks and the live rep counter;
                      links.ts: link parsing (YouTube, Drive, Dropbox, direct) and fetching
 src/skill/skill.ts   loads the skill and runs the rule engine (meets / does not meet / cannot assess)
-src/coach/coach.ts   optional local LLM rewrite + validator
+src/coach/coach.ts   optional AI coach (local model first, hosted backup second) + validator
+worker/coach-proxy/  hosted backup: Cloudflare Worker in front of OpenRouter's free models (key held as a Worker secret)
 src/ui/              home (Hero), live camera, results page, video overlay, skill editor; index.css holds the design tokens
 scripts/             asset fetch, skill quote verifier, headless end-to-end runner, link helper
 tests/               unit tests

@@ -1,0 +1,14 @@
+# Backup AI coach proxy (Cloudflare Workers free plan). Deploy from this folder:
+#   npx wrangler login
+#   npx wrangler secret put COACH_API_KEY    # paste your OpenRouter key when asked; it is never stored in the repo
+#   npx wrangler deploy
+name = "squat-coach"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# OpenRouter free models (checked 14 Dec 2026), tried in order, each with its reasoning setting:
+# GLM-5.3 cannot turn reasoning off but takes "low"; Nemotron ignores "low" but can turn it off; Gemma is a non-reasoning fallback.
+COACH_MODEL = "z-ai/glm-5.3:free@low,nvidia/nemotron-3.5-super-vl:free@off,google/gemma-4-31b-it:free@off"
+REASONING_EFFORT = "low"
+ALLOWED_ORIGINS = "https://ganesh-codes404.github.io,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"

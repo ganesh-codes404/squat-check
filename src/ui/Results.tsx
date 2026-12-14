@@ -7,7 +7,7 @@ import { SecHead } from './chrome';
 
 export type CoachState =
   | { status: 'off'; reason: string }
-  | { status: 'running' }
+  | { status: 'running'; where?: 'local' | 'hosted' }
   | { status: 'done'; output: CoachOutput }
   | { status: 'error'; message: string };
 
@@ -266,15 +266,15 @@ function RepTimeline({ result, assessment, duration, onSeek, t }: { result: Anal
 
 function CoachSummary({ coach }: { coach: CoachState }) {
   const wrap = (body: ReactNode, cls = '') => <div className={`border-t border-line-soft px-4 py-3 text-[13px] ${cls}`}>{body}</div>;
-  if (coach.status === 'running') return wrap(<p className="flex items-center gap-2 text-ink-2"><span className="h-3 w-3 animate-spin rounded-full border-2 border-line border-t-accent" />AI coach is writing your feedback (about a minute on a laptop)…</p>);
+  if (coach.status === 'running') return wrap(<p className="flex items-center gap-2 text-ink-2"><span className="h-3 w-3 animate-spin rounded-full border-2 border-line border-t-accent" />{coach.where === 'hosted' ? 'No local model found; the hosted backup coach is writing your feedback (a few seconds)…' : 'AI coach is writing your feedback (about a minute on a laptop)…'}</p>);
   if (coach.status === 'off') return wrap(<p className="text-ink-3"><span className="font-mono text-[11.5px]">AI COACH OFF</span> · {coach.reason}. Feedback below uses the standard's own wording.</p>);
   if (coach.status === 'error') return wrap(<p className="text-warn">AI coach failed ({coach.message}). Feedback below uses the standard's own wording.</p>);
   const o = coach.output;
   return wrap(
     <>
-      <p className="font-mono text-[11.5px] text-accent-ink">AI COACH · {o.model}</p>
+      <p className="font-mono text-[11.5px] text-accent-ink">AI COACH · {o.model}{o.where === 'hosted' ? ' · HOSTED BACKUP' : ''}</p>
       {o.summary ? <p className="mt-1 text-[14px] leading-relaxed text-ink">{o.summary}</p> : <p className="mt-1 text-ink-2">The coach's summary failed a check and was hidden.</p>}
-      <p className="mt-1.5 text-[12px] text-ink-3">Written on your computer in {o.seconds.toFixed(0)} s, using only the skill's quotes. {o.rejected.length > 0 && `${o.rejected.length} item(s) failed a check and fell back to the standard's wording.`}</p>
+      <p className="mt-1.5 text-[12px] text-ink-3">{o.where === 'hosted' ? 'Written by the hosted backup model' : 'Written on your computer'} in {o.seconds.toFixed(0)} s, using only the skill's quotes. {o.rejected.length > 0 && `${o.rejected.length} item(s) failed a check and fell back to the standard's wording.`}</p>
     </>,
     'shadow-[inset_3px_0_0_var(--accent-1)]',
   );

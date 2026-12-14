@@ -1,15 +1,23 @@
 // AI coach: a local LLM (Qwen3.5-9B via llama.cpp's llama-server, OpenAI-compatible API)
-// turns rule-engine findings into plain-language coaching using SKILL.md.
+// turns rule-engine findings into plain-language coaching using SKILL.md. When no local model is
+// running, a hosted backup (worker/coach-proxy: a Cloudflare Worker in front of OpenRouter's free models)
+// takes the same request. Either way the same checks below apply.
 // The model never decides results. Every response is checked; anything that fails a check
 // is discarded and the skill's own template text is shown instead.
 import type { Assessment, Finding, Skill } from '../skill/skill';
 import { SKILL_MD } from '../skill/skill';
 
 export const DEFAULT_COACH_URL = 'http://127.0.0.1:8080';
+// The deployed worker/coach-proxy address (public, not a secret: the API key stays on the Worker).
+// Can be changed on the upload screen; empty there means no hosted backup.
+export const DEFAULT_HOSTED_COACH_URL = 'https://squat-coach.ganesh-codes404.workers.dev';
+
+export type CoachWhere = 'local' | 'hosted';
 
 export interface CoachText { explanation: string; feedback: string }
 export interface CoachOutput {
   model: string;
+  where: CoachWhere;
   summary: string | null; // null = summary rejected, use template
   topPriority: string | null;
   perFinding: Record<string, CoachText>;
@@ -17,9 +25,10 @@ export interface CoachOutput {
   seconds: number;
 }
 
-export async function checkCoach(url: string): Promise<{ ok: boolean; model?: string; error?: string }> {
+export async function checkCoach(url: string, timeoutMs = 2500): Promise<{ ok: boolean; model?: string; error?: string }> {
+  if (!url.trim()) return { ok: false, error: 'no address' };
   try {
-    const res = await fetch(`${url}/v1/models`, { signal: AbortSignal.timeout(2500) });
+    const res = await fetch(`${url.replace(/\/$/, '')}/v1/models`, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
     const j = await res.json();
     const id: string = j.data?.[0]?.id ?? j.models?.[0]?.name ?? 'local model';
@@ -108,7 +117,7 @@ export function validateCoach(
   raw: { summary: string; top_priority: string; findings: { id: string; explanation: string; feedback: string }[] },
   toExplain: Finding[],
   promptText: string,
-): Omit<CoachOutput, 'model' | 'seconds'> {
+): Omit<CoachOutput, 'model' | 'seconds' | 'where'> {
   const allowed = allowedNumbers(promptText);
   const byId = new Map(toExplain.map((f) => [f.id, f]));
   const rejected: { id: string; reason: string; text?: string }[] = [];
@@ -145,10 +154,11 @@ export function validateCoach(
   return { summary, topPriority, perFinding, rejected };
 }
 
-export async function runCoach(url: string, assessment: Assessment, skill: Skill): Promise<CoachOutput> {
+export async function runCoach(url: string, assessment: Assessment, skill: Skill, where: CoachWhere = 'local'): Promise<CoachOutput> {
   const t0 = performance.now();
   const { system, user, toExplain } = buildPrompt(assessment, skill);
-  const status = await checkCoach(url);
+  url = url.replace(/\/$/, '');
+  const status = await checkCoach(url, where === 'hosted' ? 8000 : 2500);
   const res = await fetch(`${url}/v1/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -169,5 +179,7 @@ export async function runCoach(url: string, assessment: Assessment, skill: Skill
     throw new Error('The coach returned malformed JSON.');
   }
   const v = validateCoach(parsed, toExplain, system + user);
-  return { ...v, model: status.model ?? 'local model', seconds: (performance.now() - t0) / 1000 };
+  // The reply names the model that actually answered (the hosted backup may fall through to its second choice).
+  const replied: string | undefined = typeof j.model === 'string' && j.model ? j.model.split('/').pop() : undefined;
+  return { ...v, model: replied ?? status.model ?? (where === 'local' ? 'local model' : 'hosted model'), where, seconds: (performance.now() - t0) / 1000 };
 }

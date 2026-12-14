@@ -9,3 +9,7 @@ evidence/raw/
 *.log
 .DS_Store
 test-results/
+
+# Backup coach proxy (Cloudflare Worker): local state and secrets
+.wrangler/
+.dev.vars

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { analyzeVideo, LIMITS, UserFacingError, type Stage } from './analysis/pipeline';
 import type { AnalysisResult } from './analysis/types';
 import { assess, DEFAULT_SKILL_YAML, parseSkill, type Assessment, type Skill } from './skill/skill';
-import { checkCoach, DEFAULT_COACH_URL, runCoach } from './coach/coach';
+import { checkCoach, DEFAULT_COACH_URL, DEFAULT_HOSTED_COACH_URL, runCoach, type CoachWhere } from './coach/coach';
 import { Results, type CoachState } from './ui/Results';
 import { SkillPage } from './ui/SkillPage';
 import { LiveCamera } from './ui/Live';
@@ -44,6 +44,10 @@ export default function App() {
   const [coachUrl, setCoachUrl] = useState(() => localStorage.getItem('coachUrl') ?? DEFAULT_COACH_URL);
   const [coachEnabled, setCoachEnabled] = useState(() => localStorage.getItem('coachEnabled') !== 'false');
   const [coachStatus, setCoachStatus] = useState<{ ok: boolean; model?: string } | null>(null);
+  // Hosted backup: used only when the local model isn't reachable or fails.
+  const [hostedUrl, setHostedUrl] = useState(() => localStorage.getItem('hostedCoachUrl') ?? DEFAULT_HOSTED_COACH_URL);
+  const [hostedEnabled, setHostedEnabled] = useState(() => localStorage.getItem('hostedCoachEnabled') !== 'false');
+  const [hostedStatus, setHostedStatus] = useState<{ ok: boolean; model?: string } | null>(null);
   const [drag, setDrag] = useState(false);
   const runId = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -54,6 +58,15 @@ export default function App() {
     if (!coachEnabled) { setCoachStatus(null); return; }
     checkCoach(coachUrl).then(setCoachStatus);
   }, [coachUrl, coachEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('hostedCoachUrl', hostedUrl);
+    localStorage.setItem('hostedCoachEnabled', String(hostedEnabled));
+    if (!coachEnabled || !hostedEnabled || !hostedUrl.trim()) { setHostedStatus(null); return; }
+    let alive = true;
+    const t = setTimeout(() => checkCoach(hostedUrl, 8000).then((st) => { if (alive) setHostedStatus(st); }), 400);
+    return () => { alive = false; clearTimeout(t); };
+  }, [hostedUrl, hostedEnabled, coachEnabled]);
 
   // The link helper is optional: check it on load, when its address changes and when the window regains focus.
   useEffect(() => {
@@ -72,16 +85,27 @@ export default function App() {
 
   const startCoach = useCallback(async (a: Assessment, s: Skill, id: number) => {
     if (!coachEnabled) { setCoach({ status: 'off', reason: 'turned off in settings' }); return; }
-    const st = await checkCoach(coachUrl);
-    if (!st.ok) { setCoach({ status: 'off', reason: `no local model at ${coachUrl}` }); return; }
-    setCoach({ status: 'running' });
-    try {
-      const out = await runCoach(coachUrl, a, s);
-      if (runId.current === id) setCoach({ status: 'done', output: out });
-    } catch (e) {
-      if (runId.current === id) setCoach({ status: 'error', message: String((e as Error).message) });
+    // Local model first; the hosted backup only when the local one isn't running or fails.
+    const tries: { url: string; where: CoachWhere; timeout: number }[] = [{ url: coachUrl, where: 'local', timeout: 2500 }];
+    if (hostedEnabled && hostedUrl.trim()) tries.push({ url: hostedUrl, where: 'hosted', timeout: 8000 });
+    const failed: string[] = [];
+    for (const t of tries) {
+      const st = await checkCoach(t.url, t.timeout);
+      if (runId.current !== id) return;
+      if (!st.ok) { failed.push(t.where === 'local' ? `no local model at ${coachUrl}` : 'hosted backup not reachable'); continue; }
+      setCoach({ status: 'running', where: t.where });
+      try {
+        const out = await runCoach(t.url, a, s, t.where);
+        if (runId.current === id) setCoach({ status: 'done', output: out });
+        return;
+      } catch (e) {
+        failed.push(`${t.where === 'local' ? 'local model' : 'hosted backup'} failed: ${String((e as Error).message)}`);
+      }
     }
-  }, [coachEnabled, coachUrl]);
+    if (runId.current !== id) return;
+    const ranAny = failed.some((f) => f.includes('failed:'));
+    setCoach(ranAny ? { status: 'error', message: failed.join('; ') } : { status: 'off', reason: failed.join('; ') || 'no coach configured' });
+  }, [coachEnabled, coachUrl, hostedEnabled, hostedUrl]);
 
   const onFile = async (file: File, origin: Origin = 'upload') => {
     const id = ++runId.current;
@@ -209,6 +233,7 @@ export default function App() {
                   </div>
                 )} />
               <Requirements coach={{ url: coachUrl, setUrl: setCoachUrl, enabled: coachEnabled, setEnabled: setCoachEnabled, status: coachStatus }}
+                hosted={{ url: hostedUrl, setUrl: setHostedUrl, enabled: hostedEnabled, setEnabled: setHostedEnabled, status: hostedStatus }}
                 helper={{ url: helperUrl, setUrl: setHelperUrl, status: helperStatus }} />
             </>
           )
@@ -231,9 +256,10 @@ export default function App() {
 
 function Requirements(props: {
   coach: { url: string; setUrl: (s: string) => void; enabled: boolean; setEnabled: (b: boolean) => void; status: { ok: boolean; model?: string } | null };
+  hosted: { url: string; setUrl: (s: string) => void; enabled: boolean; setEnabled: (b: boolean) => void; status: { ok: boolean; model?: string } | null };
   helper: { url: string; setUrl: (s: string) => void; status: HelperStatus | null };
 }) {
-  const { coach, helper } = props;
+  const { coach, hosted, helper } = props;
   const hChip = helper.status === null ? ['checking…', 'bg-input text-ink-2'] : helper.status.ok ? [`connected${helper.status.ytDlp ? ` · yt-dlp ${helper.status.ytDlp}` : ' · no yt-dlp'}`, 'bg-ok-bg text-ok'] : ['not running', 'bg-input text-ink-3'];
   const reqs: [string, ReactNode][] = [
     ['Film from the side', 'Camera square to you (90°), at about hip height.'],
@@ -243,6 +269,7 @@ function Requirements(props: {
     [`Up to ${LIMITS.maxSeconds} seconds`, 'Trim to the set you want checked. Multiple reps are fine.'],
   ];
   const chip = !coach.enabled ? ['off', 'bg-input text-ink-3'] : coach.status === null ? ['checking…', 'bg-input text-ink-2'] : coach.status.ok ? [`connected · ${coach.status.model}`, 'bg-ok-bg text-ok'] : ['not found', 'bg-warn-bg text-warn'];
+  const hostedChip = !coach.enabled || !hosted.enabled ? ['off', 'bg-input text-ink-3'] : !hosted.url.trim() ? ['no address', 'bg-input text-ink-3'] : hosted.status === null ? ['checking…', 'bg-input text-ink-2'] : hosted.status.ok ? [`ready · ${hosted.status.model}`, 'bg-ok-bg text-ok'] : ['not reachable', 'bg-warn-bg text-warn'];
   return (
     <div className={`${pad} space-y-14 py-[clamp(48px,7vw,96px)]`}>
       <section>
@@ -262,7 +289,7 @@ function Requirements(props: {
       <section className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SecHead n="02" name="AI coach" sheet="optional" />
-          <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-ink-2">Writes friendlier feedback with a local model (e.g. Qwen3.5-9B in llama.cpp) running on your own computer. It can only rephrase; results never depend on it. Without it you get the same results in the standard's own words.</p>
+          <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-ink-2">Writes friendlier feedback with a local model (e.g. Qwen3.5-9B in llama.cpp) running on your own computer. If none is running, a hosted backup model is used instead. It can only rephrase; results never depend on it. Without either you get the same results in the standard's own words.</p>
         </div>
         <div className="card p-4 lg:col-span-7 lg:mt-[37px]" data-testid="coach-settings">
           <div className="flex items-center gap-2">
@@ -280,6 +307,19 @@ function Requirements(props: {
               If this page is opened from the web, your browser may ask to allow access to devices on your local network; allow it.
             </p>
           )}
+          <div className="mt-4 border-t border-line-soft pt-4" data-testid="hosted-coach-settings">
+            <div className="flex items-center gap-2">
+              <h3 className="mono-label">Hosted backup</h3>
+              <span className={`badge ml-auto ${hostedChip[1]}`}>{hostedChip[0]}</span>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <label className="flex items-center gap-2 text-[13px] text-ink-2"><input type="checkbox" checked={hosted.enabled} onChange={(e) => hosted.setEnabled(e.target.checked)} disabled={!coach.enabled} /> Use</label>
+              <input value={hosted.url} onChange={(e) => hosted.setUrl(e.target.value)} placeholder="https://…workers.dev" className="field flex-1 font-mono text-[12.5px]" aria-label="Hosted coach address" />
+            </div>
+            <p className="mt-3 text-[12.5px] leading-relaxed text-ink-2">
+              Used only when the local model isn't running. It sends the measurements and the standard's text to a free hosted model (OpenRouter, through this app's own proxy); your video never leaves this page.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -348,7 +388,7 @@ function About() {
     ['Measurements', <>Depth, bar-to-midfoot distance, bar drift, back angle, knee-vs-toe and torso rise early in the ascent. Each comes with an uncertainty band estimated from how much the points jitter.</>],
     ['The standard', <>Rules live in a separate skill file (<code className="font-mono text-[12.5px] text-accent-ink">skill/criteria.yaml</code>) extracted from <i>The Squat</i>, each citing its page. A script checks every quote against the PDF.</>],
     ['Decision', <>Code applies the rules: <i>meets</i>, <i>does not meet</i>, or <i>cannot assess</i> when points were estimated or the value is within the uncertainty band.</>],
-    ['AI coach (optional)', <>A local Qwen model rewrites the explanation using only the skill's quotes. It cannot change results; any text with numbers not in the measurements, unknown ids or contradictions is discarded.</>],
+    ['AI coach (optional)', <>A local Qwen model (or, when none is running, a hosted backup model) rewrites the explanation using only the skill's quotes. It cannot change results; any text with numbers not in the measurements, unknown ids or contradictions is discarded.</>],
     ['Live camera', <>The live view runs the same pose model and plate tracker on each camera frame to show framing checks and count reps while you set up. It gives no verdicts: when you stop, the recording is analysed exactly like an uploaded video.</>],
   ];
   const limits = [
@@ -361,7 +401,7 @@ function About() {
     'Plates that are hidden, unusually coloured or blend into the background may not be tracked; bar checks then report "cannot assess".',
     'Load is unknown: the document allows the bar slightly forward of the midfoot at light weights.',
     'Live camera: the rep count and framing checks on screen use raw, unsmoothed points and can be a frame or two behind on a slow device; they are guidance only. A recording made in the browser is usually lower quality than the phone\'s own camera app.',
-    'No part of the analysis is mocked. Manual step: the AI coach needs a local model server started by the user.',
+    'No part of the analysis is mocked. The AI coach uses a local model server started by the user, or the hosted backup when none is running.',
   ];
   return (
     <div className="space-y-14">

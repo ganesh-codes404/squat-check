@@ -2,6 +2,7 @@
 // analysis (and the AI coach if a local model is running), then save the report and
 // screenshots of the overlay at each rep's bottom for manual verification.
 // Usage: npm run build && node scripts/e2e-run.mjs <video> <outDir> [--chrome] [--cpu] [--no-coach]
+//        [--coach-url=<local model address>] [--hosted-coach=<backup proxy address> | --no-hosted]
 //        node scripts/e2e-run.mjs <camera.y4m> <outDir> --live=16 [--cpu]   (live camera mode: the file is fed
 //        in as Chromium's fake camera; the run starts the camera, waits for a warm-up rep, records 16 s, stops)
 //        E2E_URL=https://<user>.github.io/<repo>/ node scripts/e2e-run.mjs ...   (test the deployed site)
@@ -18,7 +19,7 @@ const liveSecs = Number([...flags].find((f) => f.startsWith('--live='))?.split('
 if (!video) { console.error('usage: e2e-run.mjs <video> <outDir>'); process.exit(2); }
 mkdirSync(outDir, { recursive: true });
 // Clear screenshots from an earlier run so a run with fewer reps leaves no stale images.
-for (const f of readdirSync(outDir)) if (f.endsWith('.png') || f === 'report.json' || f === 'keypoints.json') rmSync(resolve(outDir, f));
+for (const f of readdirSync(outDir)) if (f.endsWith('.png') || f === 'report.json' || f === 'keypoints.json' || f === 'coach_reply.json' || f === 'coach_request.json') rmSync(resolve(outDir, f));
 const linkMode = flags.has('--link');
 const flagValue = (name) => [...flags].find((f) => f.startsWith(`--${name}=`))?.split('=')[1] ?? '';
 
@@ -35,7 +36,17 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 1000
 if (process.env.E2E_URL) await context.grantPermissions(['local-network-access'], { origin: new URL(url).origin });
 const page = await context.newPage();
 page.on('console', (m) => { if (m.type() === 'error') console.log('[browser]', m.text().slice(0, 200)); });
-await page.addInitScript((coach) => { localStorage.setItem('coachEnabled', coach ? 'true' : 'false'); }, !flags.has('--no-coach'));
+// Keep the coach's raw reply (local or hosted) next to the report, for checking what the model actually wrote.
+page.on('response', async (r) => {
+  if (!r.url().endsWith('/v1/chat/completions') || r.request().method() !== 'POST') return;
+  try { writeFileSync(resolve(outDir, 'coach_request.json'), r.request().postData() ?? ''); writeFileSync(resolve(outDir, 'coach_reply.json'), await r.text()); } catch { /* body unavailable */ }
+});
+await page.addInitScript(({ coach, coachUrl, hosted, hostedUrl }) => {
+  localStorage.setItem('coachEnabled', coach ? 'true' : 'false');
+  if (coachUrl) localStorage.setItem('coachUrl', coachUrl);
+  localStorage.setItem('hostedCoachEnabled', hosted ? 'true' : 'false');
+  if (hostedUrl) localStorage.setItem('hostedCoachUrl', hostedUrl);
+}, { coach: !flags.has('--no-coach'), coachUrl: flagValue('coach-url'), hosted: !flags.has('--no-hosted'), hostedUrl: flagValue('hosted-coach') });
 await page.goto(url + (flags.has('--cpu') ? '?delegate=CPU' : ''));
 
 let live = null;
