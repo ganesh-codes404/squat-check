@@ -119,6 +119,8 @@ Total: about 1.5 hours of agent wall-clock time, plus the user's review time. Mo
 
 Most of the time went on looking at frames and re-running videos, not on code.
 
+**Total:** roughly 5½ hours of agent working time across the four sessions (about 1.5 + 1¼ + 1¾ + 1 for the hosted backup), plus the user's review time and the wait while accounts were set up. Within the brief's 4–6 hour time box.
+
 ## Costs
 
 | Item | Cost |

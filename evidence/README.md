@@ -7,7 +7,7 @@ Each folder contains:
 - `results_page.jpg`: the full results page.
 - `rep{n}_{start|bottom|ascent}.jpg`: the video with the overlay at three moments of each rep.
 
-The deployed site (https://ganesh-codes404.github.io/squat-check/) was also run on the common sample with `E2E_URL=… npm run e2e` before the accuracy round: it gave the same 12 findings as a local run of that build, and the coach answered once local-network access was allowed.
+The deployed site (https://ganesh-codes404.github.io/squat-check/) was also run on the common sample with `E2E_URL=… npm run e2e` before the accuracy round: it gave the same 12 findings as a local run of that build, and the coach answered once local-network access was allowed. After the hosted coach backup was pushed (14 Dec), the deployed site was run again on the common sample with no local model running: the same 0 meet / 3 don't meet / 9 can't assess, and the hosted backup wrote all 12 coach texts in about 9 s, none rejected. That is what a reviewer opening the link sees.
 
 The input videos aren't committed (third-party content). The difficult videos are made from the common sample with ffmpeg (commands below), so the right answer is known for each one.
 

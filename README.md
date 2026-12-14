@@ -9,6 +9,15 @@ The analysis runs in your browser. The video never leaves your computer (a linke
 - **The skill (the coaching standard as data):** [skill/criteria.yaml](skill/criteria.yaml) + [skill/SKILL.md](skill/SKILL.md)
 - **How it was built, costs, limits:** [BUILD_NOTE.md](BUILD_NOTE.md) · **Evidence and accuracy testing:** [evidence/](evidence/README.md)
 
+## For reviewers
+
+- **Open the live app in Chrome or Edge on a desktop** and upload a side-view squat video. Analysis takes about a minute on a laptop; the results page shows each rep, each criterion with its page, the measurement ± uncertainty, and what to fix.
+- **The AI coach works without any setup.** With no local model running, the hosted backup (free models via OpenRouter) rewrites the feedback in a few seconds; the card says **HOSTED BACKUP**. It can only rephrase: every result comes from the rule engine and the skill file. Chrome may ask to allow access to devices on your local network, because the page first looks for a local model; either answer works.
+- **Pasting a YouTube or Google Drive link needs the local link helper** (`npm run link-helper`, with yt-dlp and ffmpeg). Dropbox and direct video links work without it. Uploading a file always works.
+- **To change a rule:** open **The standard** tab, edit the YAML and press **Apply and re-assess**. The results update without re-processing the video.
+- **Nothing is mocked.** Manual steps: starting the optional local model or link helper.
+- **Where things are:** what was verified and how is in [evidence/](evidence/README.md); architecture, costs, time and known limits are in [BUILD_NOTE.md](BUILD_NOTE.md).
+
 ## Run it locally
 
 Needs Node 22.12+ and a desktop Chromium browser (Chrome or Edge). Safari and Firefox are untested.
