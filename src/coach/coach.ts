@@ -99,7 +99,7 @@ export function buildPrompt(assessment: Assessment, skill: Skill) {
     '- Use ONLY the document quotes and cues above. No other squat advice.',
     '- Do not write any number that is not in the input. Do not restate results differently from the input.',
     '- One sentence for explanation, one or two sentences for feedback. Cite pages as (ref p.N).',
-    '- top_priority must be one criterion id from the input, or "none".',
+    '- top_priority must be the criterion id of a finding whose result is "does not meet standard", or "none" if there is none.',
     '- For a cannot-assess finding, give exactly the reason in why_cannot_assess. Never guess another reason (e.g. visibility) and never imply a pass or a fail.',
   ].join('\n');
   const user = JSON.stringify({ findings_to_explain: toExplain.map(findingForPrompt), checks_that_met_the_standard: met }, null, 1);
@@ -149,7 +149,8 @@ export function validateCoach(
     const bad = badNumber(summary);
     if (bad !== undefined) { rejected.push({ id: 'summary', reason: `number ${bad} is not in the input`, text: summary }); summary = null; }
   }
-  const validIds = new Set(toExplain.map((f) => f.criterion.id));
+  // only a check that failed can be the thing to fix first; a cannot-assess one is not a fault
+  const validIds = new Set(toExplain.filter((f) => f.result === 'does_not_meet').map((f) => f.criterion.id));
   const topPriority = validIds.has(raw.top_priority) ? raw.top_priority : null;
   return { summary, topPriority, perFinding, rejected };
 }

@@ -83,8 +83,8 @@ export function Results(props: {
     return c;
   }, [assessment]);
   const topIssue = useMemo(() => {
-    if (coachOut?.topPriority) return coachOut.topPriority;
     const failing = new Set(assessment.findings.filter((f) => f.result === 'does_not_meet').map((f) => f.criterion.id));
+    if (coachOut?.topPriority && failing.has(coachOut.topPriority)) return coachOut.topPriority;
     return PRIORITY.find((p) => failing.has(p)) ?? null;
   }, [assessment, coachOut]);
   const topTitle = topIssue ? assessment.findings.find((f) => f.criterion.id === topIssue)?.criterion.title : null;

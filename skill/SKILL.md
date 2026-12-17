@@ -37,5 +37,5 @@ only through links the document itself makes.
 
 ## Output
 Return JSON matching the schema you are given: an overall `summary`, a `top_priority`
-criterion id (or null if everything meets the standard), and one `explanation` +
+criterion id (one that does not meet the standard, or "none" if none fails), and one `explanation` +
 `feedback` pair per finding id you were given. Do not invent finding ids.

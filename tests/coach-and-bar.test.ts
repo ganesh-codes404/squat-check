@@ -45,6 +45,11 @@ describe('coach output validation', () => {
     expect(out.summary).toBeNull();
     expect(out.topPriority).toBeNull();
   });
+
+  it('never makes a check that could not be assessed the top priority', () => {
+    const out = validateCoach({ summary: '', top_priority: 'back_angle', findings: [] }, findings, prompt);
+    expect(out.topPriority).toBeNull();
+  });
 });
 
 describe('coach explanation of a borderline result', () => {

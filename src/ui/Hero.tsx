@@ -45,7 +45,7 @@ export function Hero(props: { skill: Skill; onUpload: () => void; onLive: () => 
                 <span className="live-dot" /> Use live camera
               </button>
             </div>
-            <p className="mono-label mt-4">MP4 · MOV · WebM — up to {props.maxSeconds} s and 200 MB — or drop a file anywhere on this page. Nothing leaves this device.</p>
+            <p className="mono-label mt-4">MP4 · MOV · WebM — up to {props.maxSeconds} s and 200 MB — or drop a file anywhere on this page. Your video never leaves this device.</p>
             {props.link}
           </div>
         </div>
