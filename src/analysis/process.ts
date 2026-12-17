@@ -35,6 +35,9 @@ export interface MeasurementConfig {
   bar_perspective?: { k_min: number; k_max: number; allowance_without_bar_end_fl: number; drift_scale_uncertainty: number; min_plate_radius_px?: number };
   /** a "bottom" with the knee straighter than this (all three leg points seen) is not a squat: walking the bar out */
   max_bottom_knee_angle_deg?: number;
+  /** a squat tips the thigh at least this far from vertical, or bends the knee to max_fold_knee_angle_deg, somewhere in the rep */
+  min_fold_thigh_tilt_deg?: number;
+  max_fold_knee_angle_deg?: number;
 }
 
 const DEFAULT_PERSPECTIVE = { k_min: 1.0, k_max: 1.9, allowance_without_bar_end_fl: 0.25, drift_scale_uncertainty: 0.2, min_plate_radius_px: 60 };
@@ -265,15 +268,35 @@ export function processFrames(
       const ux = h.x - k.x, uy = h.y - k.y, vx = a.x - k.x, vy = a.y - k.y;
       return deg(Math.acos(Math.max(-1, Math.min(1, (ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy))))));
     };
-    let straightLegged = 0;
+    // Taking the bar out of the rack is a shallow knee dip: deep enough for the hip-drop limit, but the legs never fold
+    // (thigh 24–30° from vertical on two YouTube clips; every real squat reached 45° or more). The whole movement counts,
+    // not just the bottom, where a plate can hide the hip: one real squat read 37° there and 53° on the way up.
+    const minTilt = cfg.min_fold_thigh_tilt_deg ?? 40, maxFold = cfg.max_fold_knee_angle_deg ?? 110;
+    const thighTiltAt = (i: number): number | null => {
+      const h = pt('hip', i), k = pt('knee', i);
+      return h?.source === 'observed' && k?.source === 'observed' ? deg(Math.atan2(Math.abs(h.x - k.x), k.y - h.y)) : null;
+    };
+    const neverFolds = (rep: Rep): boolean => {
+      let seenAtBottom = 0, folded = 0;
+      for (let i = rep.start; i <= rep.end; i++) {
+        const tilt = thighTiltAt(i);
+        if (tilt === null) continue;
+        if (Math.abs(i - rep.bottom) <= 3) seenAtBottom++;
+        if (tilt >= minTilt || (kneeAngleAt(i) ?? 180) <= maxFold) folded++;
+      }
+      return seenAtBottom >= 4 && folded < Math.max(2, Math.round(0.1 * meta.fps)); // hip or knee hidden at the bottom: can't tell, keep it
+    };
+    let straightLegged = 0, shallow = 0;
     const upright = Array.from({ length: n }, (_, i) => { const a = kneeAngleAt(i); return a === null ? null : a >= maxKnee; });
     for (const rep of findReps(d, cfg.min_rep_depth_thigh_lengths, Math.round(0.25 * meta.fps), Math.round(1.0 * meta.fps), upright, Math.round(0.2 * meta.fps))) {
       const angles: number[] = [];
       for (let i = Math.max(0, rep.bottom - 3); i <= Math.min(n - 1, rep.bottom + 3); i++) { const a = kneeAngleAt(i); if (a !== null) angles.push(a); }
       if (angles.length >= 4 && median(angles) > maxKnee) { straightLegged++; continue; }
+      if (neverFolds(rep)) { shallow++; continue; }
       reps.push({ ...rep, index: reps.length + 1 });
     }
     if (straightLegged) warnings.push(`Ignored ${straightLegged} movement${straightLegged > 1 ? 's' : ''} where the knees stayed nearly straight (such as walking the bar out of the rack); ${straightLegged > 1 ? 'they are' : 'it is'} not counted as squat reps.`);
+    if (shallow) warnings.push(`Ignored ${shallow} small dip${shallow > 1 ? 's' : ''} where the legs never folded into a squat (such as taking the bar out of the rack, or a squat cut off by the start or end of the video); ${shallow > 1 ? 'they are' : 'it is'} not counted as squat reps.`);
     if (!reps.length) fatal = 'No squat repetitions were found. The hips need to travel down and back up clearly during the video.';
     // The feet stay planted through a rep, and a still camera sees the shin and the plate at one size. An ankle that
     // moves up or down in the picture, or a shin or plate that changes size, means the camera moved or zoomed, the

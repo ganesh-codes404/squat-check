@@ -28,10 +28,6 @@ export type CheckId = 'lifter' | 'body' | 'side' | 'size' | 'plate' | 'level';
 export interface LiveCheck { id: CheckId; label: string; state: 'ok' | 'warn' | 'bad' | 'pending'; detail: string }
 
 const BODY: JointName[] = ['shoulder', 'hip', 'knee', 'ankle', 'heel', 'toe'];
-// What separates a squat from a walking step: a step swings the thigh up to about 35° from vertical and bends the
-// knee to about 120°; squats measured 45–65° and 70–105° (live readings of a clip with a walk-out and squats).
-const MIN_THIGH_TILT = 40;
-const MAX_BENT_KNEE = 110;
 const deg = (r: number) => (r * 180) / Math.PI;
 
 export function readFrame(t: number, pose: Landmark[] | null, w: number, h: number, cfg: MeasurementConfig, plate: boolean): LiveReading {
@@ -131,12 +127,14 @@ export class LiveAnalyser {
   }
 
   /**
-   * Somewhere in the movement the legs must really fold: two frames with the thigh tipped past MIN_THIGH_TILT, or
-   * the knee bent past MAX_BENT_KNEE. Any part of it counts, because a plate often hides the hip or knee at the bottom.
+   * Somewhere in the movement the legs must really fold: two frames with the thigh tipped far enough from vertical, or
+   * the knee bent far enough (same limits as the full analysis). A walking step does neither: it swings the thigh up to
+   * about 35° and bends the knee to about 120°. Any part counts, because a plate often hides the hip at the bottom.
    */
   private isSquat(start: number, end: number): boolean {
+    const minTilt = this.cfg.min_fold_thigh_tilt_deg ?? 40, maxKnee = this.cfg.max_fold_knee_angle_deg ?? 110;
     return this.readings.filter((r) => r.t >= start && r.t <= end
-      && ((r.thighTiltDeg ?? 0) >= MIN_THIGH_TILT || (r.kneeDeg ?? 180) <= MAX_BENT_KNEE)).length >= 2;
+      && ((r.thighTiltDeg ?? 0) >= minTilt || (r.kneeDeg ?? 180) <= maxKnee)).length >= 2;
   }
 
   /**

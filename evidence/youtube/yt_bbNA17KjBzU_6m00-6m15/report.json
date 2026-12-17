@@ -2,7 +2,8 @@
   "quality": {
     "fatal": null,
     "warnings": [
-      "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture, so only hip drive (a change of angle) is judged. Place the camera directly to your side, at about hip height."
+      "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture, so only hip drive (a change of angle) is judged. Place the camera directly to your side, at about hip height.",
+      "Ignored 1 small dip where the legs never folded into a squat (such as taking the bar out of the rack, or a squat cut off by the start or end of the video); it is not counted as squat reps."
     ],
     "poseCoverage": 1,
     "barCoverage": 0.9599109131403119,
@@ -16,24 +17,14 @@
     "analysisFps": 30
   },
   "timings": {
-    "load_model_s": 1.1140999999940395,
-    "pose_and_bar_s": 72.28370000001789,
-    "process_s": 0.008199999988079071,
-    "mirror_check_s": 1.8021999999880791
+    "load_model_s": 2.305,
+    "pose_and_bar_s": 71.802,
+    "process_s": 0.008599999999860301,
+    "mirror_check_s": 1.4995
   },
   "reps": [
     {
       "index": 1,
-      "start": 0,
-      "bottom": 1,
-      "end": 13,
-      "complete": false,
-      "bottomConfirmed": false,
-      "depthThighLengths": 0.5575417912502578,
-      "bottomTime": 0.05
-    },
-    {
-      "index": 2,
       "start": 117,
       "bottom": 147,
       "end": 183,
@@ -43,7 +34,7 @@
       "bottomTime": 4.916666666666667
     },
     {
-      "index": 3,
+      "index": 2,
       "start": 286,
       "bottom": 312,
       "end": 352,
@@ -55,138 +46,6 @@
   ],
   "metrics": {
     "1": {
-      "hip_below_patella_top_pct": {
-        "value": null,
-        "unit": "% of thigh length",
-        "frame": 1,
-        "time": 0.05,
-        "uncertainty": 8,
-        "inputs": [
-          {
-            "name": "hip",
-            "source": "observed"
-          },
-          {
-            "name": "knee",
-            "source": "observed"
-          },
-          {
-            "name": "kneecap top",
-            "source": "derived"
-          }
-        ],
-        "note": "Positive = hip below the estimated top of the kneecap.",
-        "extra": {
-          "hip_below_knee_center_pct": -64.90699533547911,
-          "knee_top_y": 686.8516425263688,
-          "hip_x": 759.3387794494629,
-          "hip_y": 562.3718118667603,
-          "knee_x": 834.1436004638672,
-          "knee_y": 724.2651844024658
-        },
-        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
-      },
-      "bar_midfoot_worst_offset_fl": {
-        "value": null,
-        "unit": "foot lengths",
-        "frame": 1,
-        "time": 0.05,
-        "uncertainty": 0,
-        "inputs": [],
-        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
-      },
-      "bar_path_drift_fl": {
-        "value": null,
-        "unit": "foot lengths",
-        "frame": 1,
-        "time": 0.05,
-        "uncertainty": 0,
-        "inputs": [],
-        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
-      },
-      "back_angle_bottom_deg": {
-        "value": null,
-        "unit": "degrees above horizontal",
-        "frame": 1,
-        "time": 0.05,
-        "uncertainty": 24.057567173449865,
-        "inputs": [
-          {
-            "name": "hip",
-            "source": "observed"
-          },
-          {
-            "name": "shoulder",
-            "source": "observed"
-          }
-        ],
-        "note": "Torso line from hip to shoulder. Your thigh measured 28% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±12°.",
-        "extra": {
-          "thigh_short_fraction": 0.2849907285408532,
-          "hip_slide_uncertainty_deg": 12.25283999416456
-        },
-        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
-      },
-      "early_ascent_back_angle_change_deg": {
-        "value": null,
-        "unit": "degrees of torso rise",
-        "frame": 6,
-        "time": 0.21666666666666667,
-        "uncertainty": 12.456401699747959,
-        "inputs": [
-          {
-            "name": "hip",
-            "source": "observed"
-          },
-          {
-            "name": "shoulder",
-            "source": "observed"
-          }
-        ],
-        "note": "Back angle 58° at the bottom → 50° once the hips had risen 30%.",
-        "extra": {
-          "angle_bottom": 57.959793366910326,
-          "angle_early_ascent": 50.19951026769721,
-          "bottom_frame": 1
-        },
-        "reason": "The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing."
-      },
-      "knee_ahead_of_toe_fl": {
-        "value": null,
-        "unit": "foot lengths",
-        "frame": 1,
-        "time": 0.05,
-        "uncertainty": 0.05317338626526886,
-        "inputs": [
-          {
-            "name": "knee",
-            "source": "observed"
-          },
-          {
-            "name": "toe",
-            "source": "observed"
-          }
-        ],
-        "note": "Knee joint centre relative to the toe tip (+ = knee in front).",
-        "reason": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side."
-      },
-      "heel_lift_fl": {
-        "value": null,
-        "unit": "foot lengths",
-        "frame": 4,
-        "time": 0.15,
-        "uncertainty": 0.041598508735177106,
-        "inputs": [
-          {
-            "name": "heel",
-            "source": "observed"
-          }
-        ],
-        "note": "Largest rise of the heel above its starting height during the rep.",
-        "reason": "The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing."
-      }
-    },
-    "2": {
       "hip_below_patella_top_pct": {
         "value": null,
         "unit": "% of thigh length",
@@ -362,7 +221,7 @@
         "note": "Largest rise of the heel above its starting height during the rep."
       }
     },
-    "3": {
+    "2": {
       "hip_below_patella_top_pct": {
         "value": null,
         "unit": "% of thigh length",
@@ -548,191 +407,6 @@
       "value": null,
       "uncertainty": 8,
       "unit": "% of thigh length",
-      "time": 0.05,
-      "frame": 1,
-      "inputs": [
-        {
-          "name": "hip",
-          "source": "observed"
-        },
-        {
-          "name": "knee",
-          "source": "observed"
-        },
-        {
-          "name": "kneecap top",
-          "source": "derived"
-        }
-      ],
-      "standard": "greater than 0 % of thigh length (from the document)",
-      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
-      "feedback": "Depth was too close to the line (or the hip/knee points were not clearly visible) to call it either way from this video.",
-      "notes": [
-        "This rep was cut off by the start or end of the video.",
-        "Positive = hip below the estimated top of the kneecap."
-      ],
-      "pages": [
-        2,
-        15,
-        33,
-        35
-      ]
-    },
-    {
-      "id": "r1-bar_over_midfoot",
-      "rep": 1,
-      "criterion": "bar_over_midfoot",
-      "result": "cannot_assess",
-      "value": null,
-      "uncertainty": 0,
-      "unit": "foot lengths",
-      "time": 0.05,
-      "frame": 1,
-      "inputs": [],
-      "standard": "within ±0.15 foot lengths (+ = toward the toes) (app tolerance, not a document rule)",
-      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
-      "feedback": "The bar or the foot points were not tracked clearly enough during this rep to measure their alignment.",
-      "notes": [
-        "At light weights the document allows the bar to sit slightly forward of the midfoot (ref p.8); the app does not know the load.",
-        "This rep was cut off by the start or end of the video."
-      ],
-      "pages": [
-        8,
-        8,
-        11,
-        32
-      ]
-    },
-    {
-      "id": "r1-bar_path_vertical",
-      "rep": 1,
-      "criterion": "bar_path_vertical",
-      "result": "cannot_assess",
-      "value": null,
-      "uncertainty": 0,
-      "unit": "foot lengths",
-      "time": 0.05,
-      "frame": 1,
-      "inputs": [],
-      "standard": "at most 0.25 foot lengths of side-to-side travel (app tolerance, not a document rule)",
-      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
-      "feedback": "The bar was not tracked through enough of this rep to measure its path.",
-      "notes": [
-        "This rep was cut off by the start or end of the video."
-      ],
-      "pages": [
-        6
-      ]
-    },
-    {
-      "id": "r1-back_angle",
-      "rep": 1,
-      "criterion": "back_angle",
-      "result": "cannot_assess",
-      "value": null,
-      "uncertainty": 24.057567173449865,
-      "unit": "degrees above horizontal",
-      "time": 0.05,
-      "frame": 1,
-      "inputs": [
-        {
-          "name": "hip",
-          "source": "observed"
-        },
-        {
-          "name": "shoulder",
-          "source": "observed"
-        }
-      ],
-      "standard": "between 30 and 60 degrees above horizontal (app tolerance, not a document rule)",
-      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
-      "feedback": "The hip or upper-back point was not visible enough at the bottom to measure the back angle.",
-      "notes": [
-        "This rep was cut off by the start or end of the video.",
-        "Torso line from hip to shoulder. Your thigh measured 28% shorter here than its usual length, so the hip point may have slipped forward toward the hip crease; that adds ±12°."
-      ],
-      "pages": [
-        11,
-        22,
-        32,
-        35
-      ]
-    },
-    {
-      "id": "r1-knee_position",
-      "rep": 1,
-      "criterion": "knee_position",
-      "result": "cannot_assess",
-      "value": null,
-      "uncertainty": 0.05317338626526886,
-      "unit": "foot lengths",
-      "time": 0.05,
-      "frame": 1,
-      "inputs": [
-        {
-          "name": "knee",
-          "source": "observed"
-        },
-        {
-          "name": "toe",
-          "source": "observed"
-        }
-      ],
-      "standard": "between -0.25 and 0.25 foot lengths (+ = knee ahead of toe tip) (app tolerance, not a document rule)",
-      "explanation": "The camera is at an angle to your side rather than square to it, which distorts positions and angles in the picture. Place the camera directly to your side.",
-      "feedback": "The knee or toe points were not clear enough at the bottom to measure this.",
-      "notes": [
-        "This rep was cut off by the start or end of the video.",
-        "Knee joint centre relative to the toe tip (+ = knee in front)."
-      ],
-      "pages": [
-        22,
-        17
-      ]
-    },
-    {
-      "id": "r1-hip_drive",
-      "rep": 1,
-      "criterion": "hip_drive",
-      "result": "cannot_assess",
-      "value": null,
-      "uncertainty": 12.456401699747959,
-      "unit": "degrees of torso rise",
-      "time": 0.21666666666666667,
-      "frame": 6,
-      "inputs": [
-        {
-          "name": "hip",
-          "source": "observed"
-        },
-        {
-          "name": "shoulder",
-          "source": "observed"
-        }
-      ],
-      "standard": "at most 12 degrees the torso rises in the first third of the ascent (app tolerance, not a document rule)",
-      "explanation": "The video starts or ends partway through this rep, so its bottom was not seen clearly (the hips were not seen going down to it and back up). Record each rep from standing to standing.",
-      "feedback": "The torso line was not tracked clearly enough during the ascent to judge hip drive.",
-      "notes": [
-        "Proxy measure: hip drive is a muscular action; the app can only see its effect on the back angle.",
-        "Indirect (proxy) measurement.",
-        "This rep was cut off by the start or end of the video.",
-        "Back angle 58° at the bottom → 50° once the hips had risen 30%."
-      ],
-      "pages": [
-        22,
-        32,
-        35
-      ]
-    },
-    {
-      "id": "r2-depth",
-      "rep": 2,
-      "criterion": "depth",
-      "result": "cannot_assess",
-      "value": null,
-      "uncertainty": 8,
-      "unit": "% of thigh length",
       "time": 4.916666666666667,
       "frame": 147,
       "inputs": [
@@ -763,8 +437,8 @@
       ]
     },
     {
-      "id": "r2-bar_over_midfoot",
-      "rep": 2,
+      "id": "r1-bar_over_midfoot",
+      "rep": 1,
       "criterion": "bar_over_midfoot",
       "result": "cannot_assess",
       "value": null,
@@ -809,8 +483,8 @@
       ]
     },
     {
-      "id": "r2-bar_path_vertical",
-      "rep": 2,
+      "id": "r1-bar_path_vertical",
+      "rep": 1,
       "criterion": "bar_path_vertical",
       "result": "cannot_assess",
       "value": null,
@@ -839,8 +513,8 @@
       ]
     },
     {
-      "id": "r2-back_angle",
-      "rep": 2,
+      "id": "r1-back_angle",
+      "rep": 1,
       "criterion": "back_angle",
       "result": "cannot_assess",
       "value": null,
@@ -872,8 +546,8 @@
       ]
     },
     {
-      "id": "r2-knee_position",
-      "rep": 2,
+      "id": "r1-knee_position",
+      "rep": 1,
       "criterion": "knee_position",
       "result": "cannot_assess",
       "value": null,
@@ -903,8 +577,8 @@
       ]
     },
     {
-      "id": "r2-hip_drive",
-      "rep": 2,
+      "id": "r1-hip_drive",
+      "rep": 1,
       "criterion": "hip_drive",
       "result": "meets",
       "value": -8.874327708893325,
@@ -937,8 +611,8 @@
       ]
     },
     {
-      "id": "r3-depth",
-      "rep": 3,
+      "id": "r2-depth",
+      "rep": 2,
       "criterion": "depth",
       "result": "cannot_assess",
       "value": null,
@@ -974,8 +648,8 @@
       ]
     },
     {
-      "id": "r3-bar_over_midfoot",
-      "rep": 3,
+      "id": "r2-bar_over_midfoot",
+      "rep": 2,
       "criterion": "bar_over_midfoot",
       "result": "cannot_assess",
       "value": null,
@@ -1020,8 +694,8 @@
       ]
     },
     {
-      "id": "r3-bar_path_vertical",
-      "rep": 3,
+      "id": "r2-bar_path_vertical",
+      "rep": 2,
       "criterion": "bar_path_vertical",
       "result": "cannot_assess",
       "value": null,
@@ -1050,8 +724,8 @@
       ]
     },
     {
-      "id": "r3-back_angle",
-      "rep": 3,
+      "id": "r2-back_angle",
+      "rep": 2,
       "criterion": "back_angle",
       "result": "cannot_assess",
       "value": null,
@@ -1083,8 +757,8 @@
       ]
     },
     {
-      "id": "r3-knee_position",
-      "rep": 3,
+      "id": "r2-knee_position",
+      "rep": 2,
       "criterion": "knee_position",
       "result": "cannot_assess",
       "value": null,
@@ -1114,8 +788,8 @@
       ]
     },
     {
-      "id": "r3-hip_drive",
-      "rep": 3,
+      "id": "r2-hip_drive",
+      "rep": 2,
       "criterion": "hip_drive",
       "result": "meets",
       "value": -5.640603479820754,
@@ -6065,11 +5739,11 @@
     "height": 1080,
     "duration": 14.981633
   },
+  "analysisSeconds": 76.043,
   "link": {
     "link": "https://www.youtube.com/watch?v=bbNA17KjBzU",
     "from": "6:00",
     "to": "6:15",
     "savedAs": "evidence/raw/yt_bbNA17KjBzU_6m00-6m15/How To Low Bar Squat Torso Angle Butt Wink Reaching Depth_6m00s-6m15s.mp4"
-  },
-  "analysisSeconds": 86.952
+  }
 }

@@ -9,7 +9,7 @@ const W = 1080, H = 1920, FPS = 30;
 const cfg = parseSkill(DEFAULT_SKILL_YAML).measurement;
 
 /** Two slow reps: hips drop 1.0 thigh lengths. The plate (r = 150 px) rides on the shoulder. */
-function squatVideo(opts: { plateOnShoulder: boolean; straightLegDipAt?: number; staticCircle?: boolean; zoom?: number; hipGap?: number; otherLifter?: boolean; sleeveEnd?: 'steady' | 'strayAtBottom'; hipSlide?: number }): RawFrame[] {
+function squatVideo(opts: { plateOnShoulder: boolean; straightLegDipAt?: number; unrackDipAt?: number; staticCircle?: boolean; zoom?: number; hipGap?: number; otherLifter?: boolean; sleeveEnd?: 'steady' | 'strayAtBottom'; hipSlide?: number }): RawFrame[] {
   const frames: RawFrame[] = [];
   const n = 9 * FPS;
   for (let i = 0; i < n; i++) {
@@ -24,6 +24,12 @@ function squatVideo(opts: { plateOnShoulder: boolean; straightLegDipAt?: number;
     if (opts.straightLegDipAt !== undefined) {
       const a = opts.straightLegDipAt, dip = t > a && t < a + 1.2 ? Math.sin(((t - a) / 1.2) * Math.PI) : 0;
       hip.y += 0.5 * thigh * dip;
+    }
+    // taking the bar out of the rack: a shallow dip, knees forward and thigh about 28° from vertical
+    if (opts.unrackDipAt !== undefined) {
+      const a = opts.unrackDipAt, dip = t > a && t < a + 0.9 ? Math.sin(((t - a) / 0.9) * Math.PI) : 0;
+      knee.x -= 40 * dip; knee.y += 70 * dip;
+      if (dip) { hip.x = knee.x + thigh * Math.sin(0.49 * dip); hip.y = knee.y - thigh * Math.cos(0.49 * dip); }
     }
     const sh = { x: hip.x - 120 * dep, y: hip.y - 420 + 60 * dep };
     // the pose model putting the hip point forward along the thigh near the bottom (toward the hip crease)
@@ -106,6 +112,15 @@ describe('processFrames', () => {
     const r = processFrames(squatVideo({ plateOnShoulder: false, straightLegDipAt: 4.0 }), video, cfg, meta);
     expect(r.reps.length).toBe(2);
     expect(r.quality.warnings.some((w) => /knees stayed nearly straight/.test(w))).toBe(true);
+  });
+
+  it('does not count the dip under the bar when unracking as a rep', () => {
+    const r = processFrames(squatVideo({ plateOnShoulder: false, unrackDipAt: 0.05 }), video, cfg, meta);
+    expect(r.reps.map((x) => Math.round((x.bottom / FPS) * 2) / 2)).toEqual([2.5, 6.5]);
+    expect(r.quality.warnings.some((w) => /legs never folded into a squat/.test(w))).toBe(true);
+    // without the rule it would be listed
+    const off = processFrames(squatVideo({ plateOnShoulder: false, unrackDipAt: 0.05 }), video, { ...cfg, min_fold_thigh_tilt_deg: 0 }, meta);
+    expect(off.reps.length).toBe(3);
   });
 
   it('ignores a "plate" that does not move with the lifter (something in the background)', () => {

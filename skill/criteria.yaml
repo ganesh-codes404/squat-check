@@ -26,6 +26,8 @@ measurement:
   patella_top_above_knee_center: 0.15 # top of kneecap ≈ knee joint centre minus 15% of thigh length (calibrated by eye on the common sample; ~0.2 observed there)
   min_rep_depth_thigh_lengths: 0.35   # hip must drop at least this far for a movement to count as a rep
   max_bottom_knee_angle_deg: 150      # ...and bend the knees: a "bottom" with straighter legs (hip, knee and ankle all seen) is a walk-out step, not a rep
+  min_fold_thigh_tilt_deg: 40         # ...and fold the legs: somewhere in the rep the thigh tips this far from vertical (unrack dips: 24–30°, squats: 45°+)
+  max_fold_knee_angle_deg: 110        # ...or the knee bends to this (walking steps: about 120°, squats: 105° or less); also used by the live counter
   side_view_max_hip_separation: 0.45  # left/right hip horizontal gap ÷ thigh length; above = not a side view
   side_view_oblique_hip_separation: 0.27 # ...above this = camera at an angle: only hip drive judged (square views measured 0.05–0.17, angled ones 0.29–0.31)
   max_ankle_shift_thigh_lengths: 0.3 # within a rep the ankle moving up/down more than this = camera or feet moved → rep not judged (still camera: 0.02–0.14)
