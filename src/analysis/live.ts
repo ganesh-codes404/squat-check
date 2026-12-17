@@ -17,6 +17,10 @@ export interface LiveReading {
   sideRatio: number | null; // gap between left and right hip, in thigh lengths (0 = perfectly side-on)
   hipY: number | null;
   footTiltDeg: number | null; // heel→toe line vs horizontal
+  ankle: { x: number; y: number } | null;
+  shinPx: number | null;
+  kneeDeg: number | null; // hip–knee–ankle angle, 180 = straight leg
+  thighTiltDeg: number | null; // thigh vs vertical, 0 = hip straight above the knee
   plate: boolean;
 }
 
@@ -24,10 +28,14 @@ export type CheckId = 'lifter' | 'body' | 'side' | 'size' | 'plate' | 'level';
 export interface LiveCheck { id: CheckId; label: string; state: 'ok' | 'warn' | 'bad' | 'pending'; detail: string }
 
 const BODY: JointName[] = ['shoulder', 'hip', 'knee', 'ankle', 'heel', 'toe'];
+// What separates a squat from a walking step: a step swings the thigh up to about 35° from vertical and bends the
+// knee to about 120°; squats measured 45–65° and 70–105° (live readings of a clip with a walk-out and squats).
+const MIN_THIGH_TILT = 40;
+const MAX_BENT_KNEE = 110;
 const deg = (r: number) => (r * 180) / Math.PI;
 
 export function readFrame(t: number, pose: Landmark[] | null, w: number, h: number, cfg: MeasurementConfig, plate: boolean): LiveReading {
-  const empty: LiveReading = { t, found: false, side: 0, missing: BODY, thighPx: null, sideRatio: null, hipY: null, footTiltDeg: null, plate };
+  const empty: LiveReading = { t, found: false, side: 0, missing: BODY, thighPx: null, sideRatio: null, hipY: null, footTiltDeg: null, ankle: null, shinPx: null, kneeDeg: null, thighTiltDeg: null, plate };
   if (!pose) return empty;
   const vis = (k: number) => pose[k]?.visibility ?? 0;
   const score = (si: 0 | 1) => (['shoulder', 'hip', 'knee', 'ankle'] as JointName[]).reduce((s, j) => s + vis(LANDMARK_INDEX[j][si]), 0);
@@ -47,27 +55,38 @@ export function readFrame(t: number, pose: Landmark[] | null, w: number, h: numb
     const he = P('heel'), to = P('toe');
     footTiltDeg = deg(Math.atan2(to.y - he.y, Math.abs(to.x - he.x)));
   }
-  return { t, found: true, side, missing, thighPx, sideRatio, hipY: seen('hip') ? hip.y : null, footTiltDeg, plate };
+  const ankle = seen('ankle') ? P('ankle') : null;
+  const shinPx = ankle && seen('knee') ? Math.hypot(ankle.x - knee.x, ankle.y - knee.y) : null;
+  let kneeDeg: number | null = null;
+  if (ankle && thighPx && shinPx) {
+    const cos = ((hip.x - knee.x) * (ankle.x - knee.x) + (hip.y - knee.y) * (ankle.y - knee.y)) / (thighPx * shinPx);
+    kneeDeg = deg(Math.acos(Math.max(-1, Math.min(1, cos))));
+  }
+  const thighTiltDeg = thighPx ? deg(Math.atan2(Math.abs(hip.x - knee.x), knee.y - hip.y)) : null;
+  return { t, found: true, side, missing, thighPx, sideRatio, hipY: seen('hip') ? hip.y : null, footTiltDeg, ankle, shinPx, kneeDeg, thighTiltDeg, plate };
 }
 
 /**
  * Counts reps from the hip's drop below standing height, in thigh lengths, using the same
  * thresholds as the full analysis: a rep must go deeper than `minDepth` (0.35) and it ends when
- * the hips are back within 0.12 of standing.
+ * the hips are back within 0.12 of standing. `accept` has the last word on a finished movement
+ * (walking also lowers and raises the hips in the picture).
  */
 export class RepCounter {
   reps = 0;
   phase: 'standing' | 'descending' | 'ascending' = 'standing';
   bottoms: number[] = [];
   maxDrop = 0;
+  private startT = 0;
   private bottomT = 0;
-  constructor(private minDepth = 0.35, private endDepth = 0.12, private turn = 0.08) {}
+  constructor(private minDepth = 0.35, private endDepth = 0.12, private turn = 0.08,
+    private accept: (startT: number, endT: number) => boolean = () => true) {}
 
   update(t: number, drop: number | null): void {
     if (drop === null) return;
     switch (this.phase) {
       case 'standing':
-        if (drop > this.endDepth) { this.phase = 'descending'; this.maxDrop = drop; this.bottomT = t; }
+        if (drop > this.endDepth) { this.phase = 'descending'; this.maxDrop = drop; this.startT = t; this.bottomT = t; }
         break;
       case 'descending':
         if (drop > this.maxDrop) { this.maxDrop = drop; this.bottomT = t; }
@@ -76,7 +95,10 @@ export class RepCounter {
         break;
       case 'ascending':
         if (drop > this.maxDrop) { this.phase = 'descending'; this.maxDrop = drop; this.bottomT = t; }
-        else if (drop < this.endDepth) { this.reps++; this.bottoms.push(this.bottomT); this.phase = 'standing'; }
+        else if (drop < this.endDepth) {
+          if (this.accept(this.startT, t)) { this.reps++; this.bottoms.push(this.bottomT); }
+          this.phase = 'standing';
+        }
         break;
     }
   }
@@ -87,6 +109,9 @@ export class RepCounter {
     return this.phase;
   }
 
+  /** Drop the movement in progress without counting it. */
+  cancel(): void { this.phase = 'standing'; this.maxDrop = 0; }
+
   reset(): void { this.reps = 0; this.bottoms = []; this.phase = 'standing'; this.maxDrop = 0; }
 }
 
@@ -96,21 +121,73 @@ export class LiveAnalyser {
   readonly reps: RepCounter;
   private smoothY: number | null = null;
   private lastT = 0;
+  private planted: { x: number; y: number; shin: number } | null = null; // where the feet are standing
+  private plantedSince = 0;
   lastDrop: number | null = null;
   readonly trace: { t: number; drop: number | null }[] = [];
 
   constructor(private cfg: MeasurementConfig) {
-    this.reps = new RepCounter(cfg.min_rep_depth_thigh_lengths);
+    this.reps = new RepCounter(cfg.min_rep_depth_thigh_lengths, undefined, undefined, (start, end) => this.isSquat(start, end));
+  }
+
+  /**
+   * Somewhere in the movement the legs must really fold: two frames with the thigh tipped past MIN_THIGH_TILT, or
+   * the knee bent past MAX_BENT_KNEE. Any part of it counts, because a plate often hides the hip or knee at the bottom.
+   */
+  private isSquat(start: number, end: number): boolean {
+    return this.readings.filter((r) => r.t >= start && r.t <= end
+      && ((r.thighTiltDeg ?? 0) >= MIN_THIGH_TILT || (r.kneeDeg ?? 180) <= MAX_BENT_KNEE)).length >= 2;
+  }
+
+  /**
+   * Walking moves the ankles or changes the shin's size in the picture; a squat does neither (same limits as the
+   * full analysis). When the feet move, the movement in progress is not a rep, and standing height is learned
+   * again at the new spot. Medians over 0.4 s, so one bad frame can't cancel a real rep.
+   */
+  private checkFeet(thigh: number | null, dt: number): void {
+    const w = this.readings.filter((r) => r.t >= this.lastT - 0.4 && r.ankle && r.shinPx);
+    if (w.length < 3 || !thigh) return;
+    const now = { x: median(w.map((r) => r.ankle!.x)), y: median(w.map((r) => r.ankle!.y)), shin: median(w.map((r) => r.shinPx!)) };
+    if (!this.planted) { this.planted = now; return; }
+    const shift = Math.max(Math.abs(now.x - this.planted.x), Math.abs(now.y - this.planted.y)) / thigh;
+    const size = Math.max(now.shin / this.planted.shin, this.planted.shin / now.shin);
+    const walked = shift > (this.cfg.max_ankle_shift_thigh_lengths ?? 0.3) || size > (this.cfg.max_size_change ?? 1.3);
+    const since = walked ? w[0].t : this.settledSince(thigh);
+    if (since === null) {
+      // while standing, follow small drift (pose noise, shuffling) so it can't add up to a "step" mid-squat
+      if (this.reps.phase === 'standing') {
+        const a = 1 - Math.exp(-dt / 1.5), p = this.planted;
+        this.planted = { x: p.x + a * (now.x - p.x), y: p.y + a * (now.y - p.y), shin: p.shin + a * (now.shin - p.shin) };
+      }
+      return;
+    }
+    this.planted = now;
+    this.plantedSince = since;
+    this.reps.cancel();
+  }
+
+  /**
+   * Standing still on straight legs, but below the standing height learned so far: that height came from the last
+   * steps of a walk, so it is learned again from here. Null when there is nothing to correct.
+   */
+  private settledSince(thigh: number): number | null {
+    const standing = this.standingY();
+    const w = this.readings.filter((r) => r.t >= this.lastT - 1 && r.hipY !== null && r.kneeDeg !== null);
+    if (standing === null || w.length < 5 || w[w.length - 1].t - w[0].t < 0.7) return null;
+    const hips = w.map((r) => r.hipY as number);
+    const still = (Math.max(...hips) - Math.min(...hips)) / thigh < 0.1;
+    const straight = median(w.map((r) => r.kneeDeg as number)) > (this.cfg.max_bottom_knee_angle_deg ?? 150);
+    return still && straight && (median(hips) - standing) / thigh > 0.1 ? w[0].t : null;
   }
 
   /** Standing hip height: 5th percentile of recent hip heights (the highest the hips get), as in the full analysis. */
   private standingY(): number | null {
-    const ys = this.readings.filter((r) => r.hipY !== null && r.t >= this.lastT - 20).map((r) => r.hipY as number);
+    const ys = this.readings.filter((r) => r.hipY !== null && r.t >= Math.max(this.lastT - 20, this.plantedSince)).map((r) => r.hipY as number);
     return ys.length >= 5 ? percentile(ys, 5) : null;
   }
 
   private thigh(): number | null {
-    const th = this.readings.filter((r) => r.thighPx !== null && r.t >= this.lastT - 10).map((r) => r.thighPx as number);
+    const th = this.readings.filter((r) => r.thighPx !== null && r.t >= Math.max(this.lastT - 10, this.plantedSince)).map((r) => r.thighPx as number);
     return th.length >= 3 ? median(th) : null;
   }
 
@@ -124,6 +201,7 @@ export class LiveAnalyser {
       const a = this.smoothY === null ? 1 : 1 - Math.exp(-dt / 0.1);
       this.smoothY = this.smoothY === null ? r.hipY : this.smoothY + a * (r.hipY - this.smoothY);
     }
+    this.checkFeet(this.thigh(), dt);
     const standing = this.standingY(), thigh = this.thigh();
     const drop = r.hipY !== null && this.smoothY !== null && standing !== null && thigh ? (this.smoothY - standing) / thigh : null;
     this.lastDrop = drop;
